@@ -1,4 +1,4 @@
-# AnalystVarun cinematic portfolio V11
+# AnalystVarun cinematic portfolio V12
 
 The Cloudflare deployment uses only `public/` for browser assets. Edit those files for the current site. The top-level HTML, legacy assets and SETUP.md belong to the previous GitHub Pages version. The main branch remains available for fallback.
 
@@ -19,3 +19,15 @@ The www CNAME and apex GitHub Pages A records need Cloudflare proxying for the t
 ## Enquiries
 
 The private inbox is at /admin. Treat submissions as personal data. Sessions last eight hours. Email notifications stay queued until MAIL_FROM and RESEND_API_KEY are configured. The scheduled handler then processes queued references including older ones. It never sends the visitor's message in email.
+
+## Studio V12
+
+Run migrations 0002 and 0003 before deploying V12. They extend the leads table in place. Roll back the Worker independently if needed. Preserve the D1 database during rollback.
+
+Use /admin for Analytics, Inbox, Content and Email. Dates for the analytics range use UTC. Daily counts estimate people by daily keyed hash of address and screen class. Browser blocking, repeat days and shared networks affect totals. No client messages or identities go into the analytics table. A scheduled task removes old events. CSV export follows the current inbox filters.
+
+Content overrides are plain text stored in D1. Clearing an override restores the original HTML. The résumé uploaded in Content takes precedence over the repository PDF. Save a copy before replacing it. Only use authorised public documents under 1.5 MB. No CMS changes are committed to GitHub.
+
+Use Worker secrets for RESEND_API_KEY and MAIL_FROM after verifying a sender and checking provider limits. New submissions received with these configured queue a transactional receipt. Older submissions never generate a visitor receipt. Domain forwarding is independent. Run node tests/notifications.mjs to check both paths with mocked delivery.
+
+The Campaign Booster chart uses illustrative weekly figures and anonymous brand labels. Keep non-public audit documents out of this repository. Absolute Barbecues and Channelplay artwork comes from https://www.absolutebarbecues.com/images/logo.webp and https://www.channelplay.in/images/logo.svg respectively.

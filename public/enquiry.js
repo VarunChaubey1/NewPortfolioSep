@@ -35,11 +35,11 @@
     dialog.scrollTop = 0;
     if (dialog.open) find("#enquiry-title").focus({ preventScroll: true });
   }
-  function open(kind) {
+  function open(kind, plan) {
     if (dialog.open) return;
     fields.intent.value = kind;
     if (kind === "client") {
-      fields.service.value = document.querySelector("#scope").value;
+      fields.service.value = plan || document.querySelector("#scope").value;
       drafts.set("client", document.querySelector("#brief").value);
     }
     switchKind();
@@ -49,7 +49,10 @@
   }
   document.querySelectorAll("[data-enquiry]").forEach((button) => {
     button.hidden = false;
-    button.addEventListener("click", () => open(button.dataset.enquiry));
+    button.addEventListener("click", (event) => {
+      event.preventDefault();
+      open(button.dataset.enquiry, button.dataset.plan);
+    });
   });
   form.addEventListener("change", (e) => {
     if (e.target.name === "intent") switchKind();

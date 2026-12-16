@@ -1,0 +1,304 @@
+const dashboard = (() => {
+  const $ = (id) => document.getElementById(id);
+  const elem = (tag, text, cls) => {
+    const e = document.createElement(tag);
+    if (text != null) e.textContent = text;
+    if (cls) e.className = cls;
+    return e;
+  };
+  let state,
+    request,
+    visible,
+    fileURL,
+    version = 0;
+  const names = {
+    availability: "Hero availability",
+    joining: "Recruiter joining time",
+    testimonial: "Authorised testimonial",
+  };
+  for (const [prefix, titles] of Object.entries({
+    project: ["ATM", "Elections", "Zomato", "Education"],
+    client: ["Absolute Barbecues", "Channelplay", "Campaign Booster"],
+    role: ["TCS", "Gleuhr", "AGL", "Varahe"],
+    price: [
+      "Power BI",
+      "DAX",
+      "ETL",
+      "Modeling",
+      "SQL",
+      "Deployment",
+      "Audit",
+      "Single dashboard",
+      "Full BI",
+    ],
+  }))
+    titles.forEach((name, i) => (names[prefix + i] = prefix + " · " + name));
+  for (const [k, v] of Object.entries(names)) $("field").add(new Option(v, k));
+  const choose = () => {
+    const key = $("field").value;
+    $("copy").maxLength = key === "availability" ? 45 : key.startsWith("price") ? 24 : 360;
+    $("copy").value = state.content[key] ?? defaults[key] ?? "";
+    $("saved").textContent = "";
+  };
+  const defaults = {
+    availability: "Open to BI roles \u00b7 Immediate joining",
+    project0: "Monitor ATM transactions, cash flow and machine performance with drill-through.",
+    project1: "Compare candidates, constituency results and turnout patterns.",
+    project2: "Explore restaurant ratings, order volume, cuisines and review sentiment.",
+    project3:
+      "Track enquiry-to-enrolment conversion, commission, marketing channels, university partners\n                  and office performance across Dubai, London and Manchester.",
+    'testimonial"></blockquote><div class="partners': "",
+    client0:
+      "I brought reports from 21 outlets together in Power BI, giving the team one place to compare performance across locations.",
+    client1: "I worked on a short-term Nykaa assignment as a permanent employee of Channelplay.",
+    client2:
+      "I manage social accounts, build dashboards and review weekly performance across six brands. Each review ends with a content experiment for the next week.",
+    role0: "Senior Associate",
+    role1: "Power BI Developer",
+    role2: "Power BI Developer",
+    role3: "Business Intelligence Consultant",
+    price0: "From \u20b92K",
+    price1: "From \u20b91.5K",
+    price2: "From \u20b93K",
+    price3: "From \u20b92K",
+    price4: "From \u20b91.5K",
+    price5: "From \u20b92.5K",
+    price6: "\u20b90",
+    price7: "\u20b92\u20135K",
+    price8: "\u20b910\u201312K",
+    joining: "Immediate joining",
+  };
+  $("field").onchange = choose;
+  function panel(label) {
+    const a = elem("article");
+    a.append(elem("small", label));
+    return a;
+  }
+  const row = (label, value) => {
+    const r = elem("div", null, "row");
+    r.append(elem("div", label), elem("span", value));
+    return r;
+  };
+  function bars(title, entries) {
+    const a = panel(title),
+      max = Math.max(1, ...entries.map((x) => x.n));
+    for (const { label, n } of entries) {
+      const p = elem("progress");
+      p.max = max;
+      p.value = n;
+      p.setAttribute("aria-label", label);
+      a.append(row(label, n.toLocaleString()), p);
+    }
+    if (!entries.length) a.append(elem("p", "No activity in this period."));
+    return a;
+  }
+  async function report() {
+    const current = ++version;
+    const days = +$("period").value;
+    $("report-note").textContent = "Loading…";
+    $("charts").replaceChildren();
+    try {
+      const data = await request("private/stats?days=" + days);
+      if (current !== version || !state) return;
+      const date = (i) => new Date(Date.now() - i * 86400000).toISOString().slice(0, 10);
+      const sum = (k) => data.days.reduce((a, b) => a + b[k], 0);
+      const hit = (k) => data.actions.find((x) => x.label === k)?.n || 0;
+      const total = elem("div", null, "totals");
+      const leads = state.leads.filter(
+        (x) => new Date(x.created * 1000).toISOString().slice(0, 10) >= date(days - 1),
+      );
+      for (const [title, num] of [
+        ["Daily visitors · sum", sum("visitors")],
+        ["Résumé clicks", hit("resume")],
+        ["Enquiries", leads.length],
+        ["Open follow-ups", state.leads.filter((l) => l.followup && l.status !== "Closed").length],
+      ]) {
+        const a = panel(title);
+        a.append(elem("strong", num.toLocaleString()));
+        total.append(a);
+      }
+      const trend = panel("Daily page views · " + sum("n") + " total");
+      const series = Array.from(
+        { length: days },
+        (_, i) => data.days.find((x) => x.label === date(days - 1 - i))?.n || 0,
+      );
+      const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      svg.setAttribute("viewBox", "0 0 960 180");
+      svg.setAttribute("role", "img");
+      svg.setAttribute("aria-label", "Daily page views " + series.join(", "));
+      const line = document.createElementNS(svg.namespaceURI, "polyline");
+      line.setAttribute(
+        "points",
+        series
+          .map((v, i) => (i * 960) / (days - 1) + "," + (170 - (158 * v) / Math.max(1, ...series)))
+          .join(" "),
+      );
+      line.setAttribute("stroke", "#ff8655");
+      line.setAttribute("stroke-width", "4");
+      line.setAttribute("fill", "none");
+      svg.append(line);
+      trend.append(svg, row(date(days - 1), date(0)));
+      const group = elem("div", null, "panels");
+      const regions = new Intl.DisplayNames(["en"], { type: "region" });
+      const list = (map) => Object.entries(map).map(([k, label]) => ({ label, n: hit(k) }));
+      group.append(
+        bars("Traffic sources", data.sources),
+        bars(
+          "Countries",
+          data.countries.map((x) => ({
+            ...x,
+            label: /^[A-Z]{2}$/.test(x.label) && x.label !== "XX" ? regions.of(x.label) : "Unknown",
+          })),
+        ),
+        bars(
+          "Report clicks",
+          list({ atm: "ATM", election: "Election", food: "Zomato", education: "Education" }),
+        ),
+        bars("Device width", data.devices),
+        bars(
+          "Actions",
+          list({
+            recruiter: "Recruiter view",
+            resume: "Résumé",
+            enquiry: "Enquiry form",
+            linkedin: "LinkedIn",
+            github: "GitHub",
+            whatsapp: "WhatsApp",
+            call: "Booking link",
+            email: "Email",
+            dax: "DAX PDF",
+          }),
+        ),
+      );
+      const engagement = panel("Engagement");
+      const time = data.actions.find((x) => x.label === "time")?.seconds || 0;
+      engagement.append(
+        elem("h2", sum("n") ? Math.round(time / sum("n")) + "s per view" : "No views yet"),
+        elem("p", "Estimated visible time from browsers that reported it. Follow-ups count all open dates."),
+      );
+      group.append(engagement);
+      $("charts").append(total, trend, group);
+      $("report-note").textContent =
+        "UTC · Daily visitors are estimates. Repeat visits on different days count again. Shared networks may group people together.";
+    } catch (e) {
+      if (current === version) $("report-note").textContent = e.message;
+    }
+  }
+  function tab(key) {
+    for (const b of document.querySelectorAll("[data-pane]")) {
+      const active = b.dataset.pane === key;
+      $(b.dataset.pane).hidden = !active;
+      b.setAttribute("aria-pressed", String(active));
+    }
+    if (key === "reports") report();
+    if (key === "editor") choose();
+  }
+  document.querySelectorAll("[data-pane]").forEach((b) => (b.onclick = () => tab(b.dataset.pane)));
+  $("reloadStats").onclick = $("period").onchange = report;
+  $("export").onclick = () => {
+    const fields = [
+      "person",
+      "email",
+      "intent",
+      "company",
+      "role",
+      "work",
+      "service",
+      "timeline",
+      "budget",
+      "topic",
+      "message",
+    ];
+    const cell = (value) => {
+      let s = String(value ?? "");
+      if (/^[\s]*[=+@-]/.test(s)) s = "'" + s;
+      return '"' + s.replaceAll('"', '""') + '"';
+    };
+    const text = [
+      ["Reference", "UTC", "Status", "Follow-up", ...fields],
+      ...visible().map((x) => [
+        x.ref,
+        new Date(x.created * 1000).toISOString(),
+        x.status,
+        x.followup,
+        ...fields.map((k) => x.body[k]),
+      ]),
+    ]
+      .map((r) => r.map(cell).join(","))
+      .join("\r\n");
+    const a = elem("a");
+    a.href = URL.createObjectURL(new Blob(["\ufeff", text], { type: "text/csv" }));
+    a.download = "enquiries.csv";
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+  };
+  $("publish").onclick = async () => {
+    const field = $("field").value,
+      value = $("copy").value.trim();
+    if (!confirm("Publish " + names[field] + " on the public website?")) return;
+    try {
+      await request("private/content", { field, value });
+      state.content[field] = value || defaults[field];
+      $("saved").textContent = "Published. Reload the portfolio to view your update.";
+    } catch (e) {
+      $("saved").textContent = e.message;
+    }
+  };
+  function resetFile() {
+    if (fileURL) URL.revokeObjectURL(fileURL);
+    fileURL = null;
+    $("inspect").hidden = true;
+    $("upload").disabled = true;
+  }
+  $("resume").onchange = () => {
+    resetFile();
+    const f = $("resume").files[0];
+    if (!f || f.type !== "application/pdf" || f.size > 1500000) {
+      $("saved").textContent = "Choose a PDF under 1.5 MB.";
+      return;
+    }
+    fileURL = URL.createObjectURL(f);
+    $("inspect").href = fileURL;
+    $("inspect").hidden = false;
+    $("upload").disabled = false;
+    $("saved").textContent = "";
+  };
+  $("upload").onclick = async () => {
+    if (!fileURL || !confirm("Replace the public résumé PDF for all visitors?")) return;
+    try {
+      const r = await fetch("/api/private/resume", {
+        method: "POST",
+        headers: { "X-Portfolio": "1", "Content-Type": "application/pdf" },
+        body: $("resume").files[0],
+      });
+      if (!r.ok)
+        throw Error(
+          r.status === 401 ? "Sign in again." : "Upload failed. Use a plain, unencrypted PDF under 1.5 MB.",
+        );
+      resetFile();
+      $("resume").value = "";
+      $("saved").textContent = "Public résumé updated.";
+    } catch (e) {
+      $("saved").textContent = e.message;
+    }
+  };
+  return {
+    load(data, api, getVisible) {
+      state = data;
+      request = api;
+      visible = getVisible;
+      $("delivery-state").textContent = data.mail
+        ? "Email delivery configured. Check notification status in Inbox."
+        : "Delivery inactive. A verified sender and provider credentials are required. Enquiries still reach the inbox.";
+      tab("messages");
+    },
+    clear() {
+      ++version;
+      state = null;
+      visible = null;
+      resetFile();
+      $("resume").value = $("copy").value = $("saved").textContent = $("due").textContent = "";
+      $("charts").replaceChildren();
+    },
+  };
+})();

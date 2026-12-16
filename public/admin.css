@@ -192,3 +192,100 @@ dd {
     font-size: 11px;
   }
 }
+#views {
+  justify-content: flex-start;
+  margin: 22px 0;
+  gap: 7px;
+}
+#views button {
+  border-radius: 30px;
+}
+#views [aria-pressed="true"] {
+  background: #ff8655;
+  color: #151210;
+}
+.panels,
+.totals {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin: 16px 0;
+}
+.totals {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+#charts h2,
+#editor h2 {
+  letter-spacing: -0.04em;
+}
+#charts article {
+  overflow-wrap: anywhere;
+}
+#charts .row {
+  margin-top: 12px;
+  font-size: 14px;
+}
+#charts progress {
+  width: 100%;
+  height: 9px;
+  accent-color: #ff8655;
+}
+#charts svg {
+  width: 100%;
+  display: block;
+  margin: 12px 0;
+}
+#editor :is(input, select, textarea) {
+  display: block;
+  width: 100%;
+  margin: 12px 0;
+}
+#editor textarea {
+  background: #10100f;
+  padding: 14px;
+  font: inherit;
+  color: inherit;
+  border: 1px solid #ffffff44;
+  border-radius: 10px;
+  resize: vertical;
+}
+#editor p,
+#delivery p,
+#report-note,
+#due {
+  color: #c5bdb4;
+}
+#editor button,
+#delivery article {
+  margin-top: 16px;
+}
+#editor a {
+  overflow-wrap: anywhere;
+}
+#items .row label {
+  max-width: 100%;
+}
+#views button:focus-visible,
+button:focus-visible {
+  outline: 2px solid ivory;
+  outline-offset: 3px;
+}
+@media (max-width: 750px) {
+  .panels {
+    grid-template-columns: 1fr;
+  }
+  .totals {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .totals article {
+    padding: 13px;
+  }
+  .totals strong {
+    font-size: 26px;
+  }
+  #views button {
+    padding: 10px 12px;
+    font-size: 13px;
+  }
+}

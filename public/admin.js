@@ -11,7 +11,8 @@
     topic: "Topic",
     message: "Message",
   };
-  let leads = [];
+  let leads = [],
+    shown = [];
   function el(tag, value) {
     const node = document.createElement(tag);
     node.textContent = value;
@@ -19,6 +20,8 @@
   }
   function lock() {
     leads = [];
+    shown = [];
+    dashboard.clear();
     $("#inbox").hidden = $("#logout").hidden = true;
     $("#items").replaceChildren();
     $("#metrics").replaceChildren();
@@ -60,16 +63,27 @@
       metrics.append(card);
     }
   }
+  function due() {
+    const today = new Date().toLocaleDateString("sv-SE");
+    const list = leads.filter((x) => x.status !== "Closed" && x.followup && x.followup <= today);
+    $("#due").textContent = list.length
+      ? "Due or overdue · " + list.map((x) => x.ref).join(", ")
+      : "No follow-ups due today.";
+  }
   function render() {
+    due();
+
     count();
     const list = $("#items");
     list.replaceChildren();
+    shown = [];
     const term = $("#search").value.trim().toLowerCase();
     for (const item of leads) {
       const { ref, body, created, delivery, status } = item;
       if ($("#filter").value && $("#filter").value !== status) continue;
       if ($("#kind").value && $("#kind").value !== body.intent) continue;
       if (![body.person, body.email, ref].join(" ").toLowerCase().includes(term)) continue;
+      shown.push(item);
       const row = document.createElement("details"),
         title = document.createElement("summary");
       title.append(
@@ -87,6 +101,7 @@
       ]) {
         if (val) info.append(el("dt", key), el("dd", val));
       }
+      info.append(el("dt", "Visitor receipt"), el("dd", item.acknowledgement || "Off"));
       const actions = document.createElement("div");
       actions.className = "row";
       const reply = el("a", "Reply by email ↗");
@@ -100,6 +115,7 @@
         try {
           await api("private/status", { ref, status: select.value });
           item.status = select.value;
+          due();
           title.lastChild.textContent = item.status;
           count();
           if ($("#filter").value) render();
@@ -111,7 +127,29 @@
           select.disabled = false;
         }
       };
-      actions.append(reply, select);
+      const label = el("label", "Follow-up ");
+      const date = document.createElement("input");
+      date.type = "date";
+      date.value = item.followup || "";
+      date.onchange = async () => {
+        date.disabled = true;
+        try {
+          await api("private/followup", { ref, date: date.value });
+          item.followup = date.value;
+          title.firstChild.textContent = body.person + (item.followup ? " · " + item.followup : "");
+          due();
+          $("#error").textContent = "";
+        } catch (e) {
+          date.value = item.followup;
+          $("#error").textContent = e.message;
+        } finally {
+          date.disabled = false;
+        }
+      };
+      label.append(date);
+      actions.append(reply, select, label);
+      if (item.followup) title.firstChild.append(el("small", " · " + item.followup));
+
       row.append(title, info, actions);
       list.append(row);
     }
@@ -129,6 +167,7 @@
     try {
       const data = await api("private/leads");
       leads = data.leads;
+      dashboard.load(data, api, () => shown);
       $("#login").hidden = true;
       $("#inbox").hidden = $("#logout").hidden = false;
       $("#mail").textContent = data.mail

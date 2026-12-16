@@ -50,3 +50,7 @@ assert.equal(inbox.leads.find((l) => l.ref === refs[0]).status, "Contacted");
 assert.equal((await send("private/logout", {}, cookie)).status, 200);
 assert.equal((await send("private/leads", undefined, cookie)).status, 401);
 console.log("Local inbox checks passed");
+assert.equal((await send("private/stats")).status,401);
+assert.equal((await send("private/content",{field:"joining",value:"Test"})).status,401);
+assert.equal((await send("activity",{action:"invalid"})).status,400);
+assert.equal((await send("activity",{action:"view",source:"Direct",device:"Mobile"})).status,200);

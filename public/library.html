@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+  <script src="/measure.js" defer></script>
+  <link rel="canonical" href="https://www.analystvarun.com/library" /><title>
+    Power BI notes | Varun Chaubey</title
+  ><link href="portfolio.css" rel="stylesheet" /><link href="studio.css" rel="stylesheet" />
+  <main class="desk">
+    <nav>
+      <a href="/#services">← Studio</a><a download href="dax-cheatsheet.pdf">Download 10 DAX measures ↓</a>
+    </nav>
+    <h1>Power BI <em>field notes.</em></h1>
+    <article class="panel">
+      <small>01 / Marketing analytics</small>
+      <h2>When views rise and interactions fall</h2>
+      <p>
+        Imagine 50 interactions from 1,000 views last week and 60 from 2,000 this week. Total interactions
+        climbed, yet interactions per 1,000 views fell from 50 to 30. Check how distribution changed before
+        assuming viewers lost interest.
+      </p>
+      <p>
+        Use a ratio of totals across brands. Averaging each brand’s rate gives the smallest account the same
+        weight as the largest one.
+      </p>
+      <pre>
+Interactions per 1K =
+DIVIDE ( SUM ( Posts[Interactions] ) * 1000, SUM ( Posts[Views] ) )</pre>
+      <a href="/#campaign">Explore the weekly comparison →</a>
+    </article>
+    <article class="panel">
+      <small>02 / Time intelligence</small>
+      <h2>Compare complete weeks</h2>
+      <p>
+        Select a completed seven-day period in a continuous date table related to your fact table. Compare the
+        same weekdays and check whether the prior period has data.
+      </p>
+      <pre>
+Prior Week Views =
+CALCULATE ( SUM ( Posts[Views] ), DATEADD ( 'Date'[Date], -7, DAY ) )</pre>
+    </article>
+  </main>
+</html>

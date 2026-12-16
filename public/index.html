@@ -16,8 +16,8 @@
       content="Business intelligence, Microsoft Fabric, SQL, DAX and data engineering — selected work and interactive analytics."
       property="og:description"
     />
-    <meta content="summary" name="twitter:card" />
-    <title>Varun Chaubey — Power BI Developer | AnalystVarun Studio</title>
+    <meta content="summary_large_image" name="twitter:card" />
+    <script src="/measure.js" defer></script><title>Varun Chaubey — Power BI Developer | AnalystVarun Studio</title>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -31,10 +31,10 @@
       }
     </script>
     <link href="https://www.analystvarun.com/" rel="canonical" />
-    <meta content="https://www.analystvarun.com/images/varun-cut.webp" property="og:image" />
+    <meta content="https://www.analystvarun.com/share.png" property="og:image" />
     <meta property="og:url" content="https://www.analystvarun.com/" />
-    <link rel="icon" href="apple-touch-icon.png" />
-    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <link rel="icon" href="/apple-touch-icon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="stylesheet" href="portfolio.css" />
     <link rel="stylesheet" href="enhancements.css" />
     <script defer src="portfolio.js"></script>
@@ -47,7 +47,7 @@
     <script defer src="recruiter.js"></script>
     <link rel="stylesheet" href="enquiry.css" />
     <script defer src="enquiry.js"></script>
-  </head>
+  <link rel="stylesheet" href="studio.css"><script defer src="studio.js"></script></head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
     <div aria-hidden="true" class="intro-v3" id="intro-v3">
@@ -61,7 +61,7 @@
       <div class="shell nav-inner">
         <a class="brand" href="#home"><span class="mark">VC</span> Varun Chaubey</a>
         <nav aria-label="Main navigation" class="navlinks" id="navlinks">
-          <a href="#work">Selected work</a><a href="#lab">BI lab</a><a href="#experience">Experience</a
+          <a href="#work">Selected work</a><a href="#clients">Clients</a><a href="#lab">BI lab</a><a href="#experience">Experience</a
           ><a href="#skills">Expertise</a><a href="#about">About</a><a href="#services">Services</a>
           <button type="button" data-recruiter aria-haspopup="dialog" aria-controls="recruiter">
             Recruiter Quick View
@@ -88,7 +88,7 @@
         <div class="stage">
           <div class="shell stage-inner">
             <div class="hero-copy" id="hero-copy">
-              <div class="status"><i></i> Open to BI opportunities</div>
+              <div class="status"><i></i> <span data-edit="availability">Open to BI roles · Immediate joining</span></div>
               <h1>Varun<br /><em>Chaubey.</em></h1>
               <p class="hero-role">Power BI Developer / BI Engineer</p>
               <p class="hero-desc">
@@ -193,7 +193,7 @@
               <div class="published-copy">
                 <span class="kicker">Finance / Banking</span>
                 <h3>ATM Analytics Dashboard</h3>
-                <p>Monitor ATM transactions, cash flow and machine performance with drill-through.</p>
+                <p data-edit="project0">Monitor ATM transactions, cash flow and machine performance with drill-through.</p>
                 <a
                   class="report-link"
                   href="https://app.powerbi.com/view?r=eyJrIjoiZGRlMDNkNjItZTg2Mi00ZjQyLTk5MjgtM2FmYTAwNWNhNTJjIiwidCI6ImYzMjM4N2U3LTY3NWMtNDZjNS05MTZjLWNlNTNiMzIwMzU0ZiIsImMiOjEwfQ%3D%3D"
@@ -201,7 +201,7 @@
                   target="_blank"
                   >Open live dashboard <i aria-hidden="true" class="diagonal"></i
                 ></a>
-              </div>
+              <a class="casego" href="/atm-analytics">Read project brief →</a></div>
             </article>
             <article class="published-card reveal">
               <a
@@ -220,7 +220,7 @@
               <div class="published-copy">
                 <span class="kicker">Public data / Elections</span>
                 <h3>Election Dashboard</h3>
-                <p>Compare candidates, constituency results and turnout patterns.</p>
+                <p data-edit="project1">Compare candidates, constituency results and turnout patterns.</p>
                 <a
                   class="report-link"
                   href="https://app.powerbi.com/view?r=eyJrIjoiZDgxYTcyNjQtNDI3Yi00OWJiLTlhZjgtYjIwOWFlZGY4Y2JhIiwidCI6ImYzMjM4N2U3LTY3NWMtNDZjNS05MTZjLWNlNTNiMzIwMzU0ZiIsImMiOjEwfQ%3D%3D"
@@ -228,7 +228,7 @@
                   target="_blank"
                   >Open live dashboard <i aria-hidden="true" class="diagonal"></i
                 ></a>
-              </div>
+              <a class="casego" href="/election-analysis">Read project brief →</a></div>
             </article>
             <article class="published-card reveal">
               <a
@@ -247,7 +247,7 @@
               <div class="published-copy">
                 <span class="kicker">Food / Reviews</span>
                 <h3>Zomato Restaurant Analytics</h3>
-                <p>Explore restaurant ratings, order volume, cuisines and review sentiment.</p>
+                <p data-edit="project2">Explore restaurant ratings, order volume, cuisines and review sentiment.</p>
                 <a
                   class="report-link"
                   href="https://app.powerbi.com/view?r=eyJrIjoiMDBiMzA2NWItNjE5My00NWRmLWIxZmMtOThiMGRhNjJkZTY0IiwidCI6ImYzMjM4N2U3LTY3NWMtNDZjNS05MTZjLWNlNTNiMzIwMzU0ZiIsImMiOjEwfQ%3D%3D"
@@ -255,7 +255,7 @@
                   target="_blank"
                   >Open live dashboard <i aria-hidden="true" class="diagonal"></i
                 ></a>
-              </div>
+              <a class="casego" href="/restaurant-analytics">Read project brief →</a></div>
             </article>
             <article class="published-card reveal education-card">
               <a
@@ -274,7 +274,7 @@
               <div class="published-copy">
                 <span class="kicker">Education / Recruitment analytics</span>
                 <h3>Education Recruitment &amp; Commission Analytics</h3>
-                <p>
+                <p data-edit="project3">
                   Track enquiry-to-enrolment conversion, commission, marketing channels, university partners
                   and office performance across Dubai, London and Manchester.
                 </p>
@@ -289,7 +289,7 @@
                     >Open in Power BI <i aria-hidden="true" class="diagonal"></i
                   ></a>
                 </div>
-              </div>
+              <a class="casego" href="/education-recruitment">Read project brief →</a></div>
             </article>
           </div>
           <div class="work-subhead reveal">
@@ -315,7 +315,31 @@
           <div class="work-grid" id="work-grid"></div>
         </div>
       </section>
-      <section class="lab-section" id="lab">
+      <section id="clients" class="shell section">
+<div class="kicker">Selected work &nbsp; / &nbsp; Collaborations</div>
+<h2>Clients &amp; <em>collaborations.</em></h2>
+<div class="numbers">
+<div><strong data-n="21">21</strong>Restaurant outlets</div>
+<div><strong data-n="6">6</strong>Brands analysed</div>
+<div><strong data-n="12">12</strong>Social accounts</div>
+<div><strong data-n="4">4</strong>Live Power BI reports</div>
+</div>
+<blockquote hidden data-edit="testimonial"></blockquote><div class="partners">
+<details name="collab"><summary><span class="partner-logo"><img src="ab.webp" alt="" width="69" height="53"></span><span><small>Hospitality / Power BI</small><b>Absolute Barbecues</b></span></summary>
+<p data-edit="client0">I brought reports from 21 outlets together in Power BI, giving the team one place to compare performance across locations.</p><a href="#work">Explore my BI work →</a></details>
+<details name="collab"><summary><span class="partner-logo"><img src="ch.svg" alt="" width="130" height="28"></span><span><small>Retail / Assignment</small><b>Channelplay × Nykaa</b></span></summary>
+<p data-edit="client1">I worked on a short-term Nykaa assignment as a permanent employee of Channelplay.</p><a href="#experience">Professional experience ↓</a></details>
+<details name="collab"><summary><span class="partner-logo word">Campaign Booster <i>Media</i></span><span><small><i class="dot"></i> Ongoing / Analytics</small><b>Campaign Booster Media</b></span></summary>
+<p data-edit="client2">I manage social accounts, build dashboards and review weekly performance across six brands. Each review ends with a content experiment for the next week.</p><a href="#campaign">Explore the weekly audit ↓</a></details>
+</div>
+<div id="campaign">
+<div><small>Campaign Booster Media &nbsp; / &nbsp; Case study</small><h3>Did more views bring <em>more engagement?</em></h3>
+<p>I compare two full weeks of Meta Insights data from Windsor.ai. When views rise but interactions fall, I check which formats attracted viewers and which gave them a reason to respond.</p>
+<details><summary>How I plan the next test</summary><p>Compare similar posts, check paid distribution separately, then test one change to the opening or call to action. Track interactions per 1,000 views alongside new follows.</p></details></div>
+<div class="panel"><small>Illustrative data · Weekly change</small><div class="controls"><select aria-label="Brand" id="brand"><option>All brands</option><option>Brand A</option><option>Brand B</option><option>Brand C</option><option>Brand D</option><option>Brand E</option><option>Brand F</option></select><select aria-label="Platform" id="platform"><option>Instagram</option><option>Facebook</option></select></div><div id="trends" aria-live="polite"></div></div>
+</div>
+</section>
+<section class="lab-section" id="lab">
         <canvas class="art-tide" data-art="tide" aria-hidden="true"></canvas>
         <div class="shell section">
           <div class="head reveal">
@@ -417,7 +441,7 @@
                   <img loading="lazy" alt="" class="employer" src="images/marks/tcs.svg" />
                   <time>SEP 2026 – NOV 2026 · KOLKATA</time>
                   <h3>Tata Consultancy Services</h3>
-                  <div class="role">Senior Associate</div>
+                  <div class="role" data-edit="role0">Senior Associate</div>
                 </div>
                 <span class="plus" aria-hidden="true">+</span>
               </summary>
@@ -433,7 +457,7 @@
                   <img loading="lazy" alt="" class="employer" src="images/marks/gleuhr.svg" />
                   <time>AUG 2025 – MAY 2026 · CHANDIGARH</time>
                   <h3>Gleuhr Wellness Pvt Ltd.</h3>
-                  <div class="role">Power BI Developer</div>
+                  <div class="role" data-edit="role1">Power BI Developer</div>
                 </div>
                 <span class="plus" aria-hidden="true">+</span>
               </summary>
@@ -450,7 +474,7 @@
                   <img loading="lazy" alt="" class="employer" src="images/marks/agl.png" />
                   <time>APR 2024 – JUL 2025 · GURUGRAM</time>
                   <h3>AGL – Hakuhodo</h3>
-                  <div class="role">Power BI Developer</div>
+                  <div class="role" data-edit="role2">Power BI Developer</div>
                 </div>
                 <span class="plus" aria-hidden="true">+</span>
               </summary>
@@ -469,7 +493,7 @@
                   <img loading="lazy" alt="" class="employer" src="images/marks/varahe.png" />
                   <time>JUN 2023 – APR 2024 · NOIDA</time>
                   <h3>Varahe Analytics Private Limited</h3>
-                  <div class="role">Business Intelligence Consultant</div>
+                  <div class="role" data-edit="role3">Business Intelligence Consultant</div>
                 </div>
                 <span class="plus" aria-hidden="true">+</span>
               </summary>
@@ -667,46 +691,46 @@
               <span class="tiny">01 / SERVICE</span>
               <h3>Power BI dashboards</h3>
               <p>Executive reporting, multi-page dashboards and paginated reports.</p>
-              <span class="service-price">From ₹2K</span>
+              <span class="service-price" data-edit="price0">From ₹2K</span>
             </article>
             <article class="service-card reveal">
               <span class="tiny">02 / SERVICE</span>
               <h3>DAX &amp; performance</h3>
               <p>Measure tuning, model optimization and query performance.</p>
-              <span class="service-price">From ₹1.5K</span>
+              <span class="service-price" data-edit="price1">From ₹1.5K</span>
             </article>
             <article class="service-card reveal">
               <span class="tiny">03 / SERVICE</span>
               <h3>ETL &amp; pipelines</h3>
               <p>Python, API integration and automated data movement.</p>
-              <span class="service-price">From ₹3K</span>
+              <span class="service-price" data-edit="price2">From ₹3K</span>
             </article>
             <article class="service-card reveal">
               <span class="tiny">04 / SERVICE</span>
               <h3>Modeling &amp; RLS</h3>
               <p>Star schemas, composite models and governed access.</p>
-              <span class="service-price">From ₹2K</span>
+              <span class="service-price" data-edit="price3">From ₹2K</span>
             </article>
             <article class="service-card reveal">
               <span class="tiny">05 / SERVICE</span>
               <h3>SQL &amp; databases</h3>
               <p>Queries, procedures and database optimization.</p>
-              <span class="service-price">From ₹1.5K</span>
+              <span class="service-price" data-edit="price4">From ₹1.5K</span>
             </article>
             <article class="service-card reveal">
               <span class="tiny">06 / SERVICE</span>
               <h3>Cloud &amp; deployment</h3>
               <p>Azure Data Factory, Power BI Service and refresh.</p>
-              <span class="service-price">From ₹2.5K</span>
+              <span class="service-price" data-edit="price5">From ₹2.5K</span>
             </article>
-          </div>
+          </div><div class="extras"><button data-enquiry="client" data-plan="Social media analytics"><small>07 / SERVICE</small><b>Social media analytics →</b><span>Compare views, interactions and follows across platforms.</span></button><button data-enquiry="client" data-plan="Marketing performance reporting"><small>08 / SERVICE</small><b>Marketing performance reporting →</b><span>Build a weekly report for your campaign team.</span></button><button data-enquiry="client" data-plan="Business growth analysis"><small>09 / SERVICE</small><b>Business growth analysis →</b><span>Identify where prospects drop out and what to test next.</span></button></div>
           <div class="work-subhead reveal">
             <span class="kicker">Engagement options</span
             ><span class="tiny">Published starting prices · final quote depends on scope</span>
           </div>
           <div class="service-grid plan-grid">
             <article class="service-card plan reveal">
-              <span class="tiny">Dashboard audit</span><strong>₹0</strong>
+              <span class="tiny">Dashboard audit</span><strong data-edit="price6">₹0</strong>
               <p>One dashboard review, DAX and model assessment, written fixes and a 30-minute call.</p>
               <a
                 class="pill hot"
@@ -717,14 +741,14 @@
               ></a>
             </article>
             <article class="service-card plan reveal">
-              <span class="tiny">Single dashboard</span><strong>₹2–5K</strong>
+              <span class="tiny">Single dashboard</span><strong data-edit="price7">₹2–5K</strong>
               <p>Data model, ETL, interactive report, documentation and seven days of support.</p>
-              <a class="pill" href="#contact">Discuss scope <i aria-hidden="true" class="diagonal"></i></a>
+              <a class="pill" data-enquiry="client" data-plan="Single dashboard" href="#contact">Discuss scope <i aria-hidden="true" class="diagonal"></i></a>
             </article>
             <article class="service-card plan reveal">
-              <span class="tiny">Full BI solution</span><strong>₹10–12K</strong>
+              <span class="tiny">Full BI solution</span><strong data-edit="price8">₹10–12K</strong>
               <p>Multiple dashboards, automated ETL, RLS and 30 days of support.</p>
-              <a class="pill" href="#contact">Request a quote <i aria-hidden="true" class="diagonal"></i></a>
+              <a class="pill" data-enquiry="client" data-plan="Full BI solution" href="#contact">Request a quote <i aria-hidden="true" class="diagonal"></i></a>
             </article>
           </div>
           <form id="estimate" class="reveal">
@@ -880,11 +904,11 @@
             ></a>
           </div>
           <div class="foot">
-            <span>© 2026 Varun Chaubey · BI Engineering</span><a href="#home">Back to top ↑</a>
+            <span><a href="/library">DAX library &amp; notes →</a> · <a href="/privacy">Privacy</a> · © 2026 Varun Chaubey · BI Engineering</span><a href="#home">Back to top ↑</a>
           </div>
         </div>
       </section>
-    </main>
+    </main><a class="totop" href="#home" aria-label="Back to top" hidden>↑</a>
     <dialog id="enquiry" aria-labelledby="enquiry-title">
       <div class="dialogtop">
         <span class="kicker" id="step">01 / Enquiry details</span>
@@ -953,7 +977,7 @@
               <option>DAX &amp; performance</option>
               <option>ETL &amp; data pipelines</option>
               <option>SQL &amp; data modeling</option>
-              <option selected>Other / Help me decide</option>
+              <option>Social media analytics</option><option>Marketing performance reporting</option><option>Business growth analysis</option><option selected>Other / Help me decide</option>
             </select></label
           >
           <div class="pair">
@@ -1053,7 +1077,7 @@
         </div>
         <div>
           <dt>Notice period</dt>
-          <dd class="joining">Immediate joining</dd>
+          <dd class="joining" data-edit="joining">Immediate joining</dd>
         </div>
       </dl>
       <h3>Core skills</h3>

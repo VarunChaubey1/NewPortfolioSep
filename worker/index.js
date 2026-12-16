@@ -1,3 +1,4 @@
+import { record, stats, content, home, resume, upload } from "./studio.js";
 import { scheduled } from "./mail.js";
 const encoder = new TextEncoder();
 const reply = (data, status = 200, headers = {}) =>
@@ -7,11 +8,7 @@ const reply = (data, status = 200, headers = {}) =>
   });
 const fail = (status) => reply({ ok: false }, status);
 const cookie = (id, seconds) => ({
-  "Set-Cookie":
-    "av_inbox=" +
-    id +
-    "; Path=/api; Secure; HttpOnly; SameSite=Lax; Max-Age=" +
-    seconds,
+  "Set-Cookie": "av_inbox=" + id + "; Path=/api; Secure; HttpOnly; SameSite=Lax; Max-Age=" + seconds,
 });
 const limits = {
   person: 70,
@@ -32,20 +29,9 @@ const fields = {
   general: ["topic"],
 };
 function validate(raw) {
-  if (
-    raw.consent !== true ||
-    typeof raw.intent !== "string" ||
-    !Object.hasOwn(fields, raw.intent)
-  )
-    return;
+  if (raw.consent !== true || typeof raw.intent !== "string" || !Object.hasOwn(fields, raw.intent)) return;
   const body = {};
-  for (const field of [
-    "person",
-    "email",
-    "intent",
-    "message",
-    ...fields[raw.intent],
-  ]) {
+  for (const field of ["person", "email", "intent", "message", ...fields[raw.intent]]) {
     const value = raw[field] ?? "";
     if (
       typeof value !== "string" ||
@@ -57,8 +43,7 @@ function validate(raw) {
     if (value.trim()) body[field] = value.trim();
     else if (!["budget", "timeline"].includes(field)) return;
   }
-  if (/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(body.email))
-    return JSON.stringify(body);
+  if (/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(body.email)) return JSON.stringify(body);
 }
 async function parse(request) {
   const reader = request.body?.getReader();
@@ -82,12 +67,13 @@ async function api(request, env, url) {
   const path = url.pathname,
     post = request.method === "POST";
   if (!post && request.method !== "GET") return fail(405);
+  const pdf = post && path === "/api/private/resume";
   const origin = request.headers.get("Origin");
   if (origin && origin !== url.origin) return fail(403);
   if (
     post &&
     (request.headers.get("X-Portfolio") !== "1" ||
-      request.headers.get("Content-Type")?.split(";")[0] !== "application/json")
+      request.headers.get("Content-Type")?.split(";")[0] !== (pdf ? "application/pdf" : "application/json"))
   )
     return fail(403);
   const now = Math.floor(Date.now() / 1000);
@@ -101,14 +87,10 @@ async function api(request, env, url) {
   );
   const sign = (text) => crypto.subtle.sign("HMAC", key, encoder.encode(text));
   const digest = async (text) =>
-    Array.from(new Uint8Array(await sign(text)), (v) =>
-      v.toString(16).padStart(2, "0"),
-    ).join("");
+    Array.from(new Uint8Array(await sign(text)), (v) => v.toString(16).padStart(2, "0")).join("");
   if (post && (path === "/api/login" || path === "/api/enquiries")) {
     const login = path === "/api/login";
-    const bucket = await digest(
-      path + ":" + (request.headers.get("CF-Connecting-IP") || "local"),
-    );
+    const bucket = await digest(path + ":" + (request.headers.get("CF-Connecting-IP") || "local"));
     const row = await sql(
       `INSERT INTO visits VALUES (?,?,1) ON CONFLICT(bucket) DO UPDATE SET
  hits=CASE WHEN expires<=? THEN 1 ELSE hits+1 END,
@@ -120,8 +102,9 @@ async function api(request, env, url) {
     ).first();
     if (row.hits > (login ? 12 : 20)) return fail(429);
   }
-  const raw = post ? await parse(request) : {};
+  const raw = post && !pdf ? await parse(request) : {};
   if (!raw || typeof raw !== "object") return fail(400);
+  if (post && path === "/api/activity") return record(request, raw, sql, digest, reply, fail);
   if (post && path === "/api/login") {
     if (
       typeof raw.key !== "string" ||
@@ -134,76 +117,85 @@ async function api(request, env, url) {
     )
       return fail(401);
     const id = crypto.randomUUID() + crypto.randomUUID();
-    await sql(
-      "INSERT INTO sessions VALUES (?,?)",
-      await digest("session:" + id),
-      now + 28800,
-    ).run();
+    await sql("INSERT INTO sessions VALUES (?,?)", await digest("session:" + id), now + 28800).run();
     return reply({ ok: true }, 200, cookie(id, 28800));
   }
   if (post && path === "/api/enquiries") {
     const body = validate(raw);
     if (!body) return fail(400);
     const fp = await digest("body:" + body);
-    const ref =
-      "AV-" +
-      crypto.randomUUID().replaceAll("-", "").slice(0, 12).toUpperCase();
+    const ref = "AV-" + crypto.randomUUID().replaceAll("-", "").slice(0, 12).toUpperCase();
     // D1 executes both statements in one transaction, including concurrent retries.
     const [, found] = await env.DB.batch([
       sql(
-        "INSERT INTO leads(ref,fingerprint,created,body) SELECT ?,?,?,? WHERE NOT EXISTS (SELECT 1 FROM leads WHERE fingerprint=? AND created>=?)",
+        "INSERT INTO leads(ref,fingerprint,created,body,acknowledgement) SELECT ?,?,?,?,? WHERE NOT EXISTS (SELECT 1 FROM leads WHERE fingerprint=? AND created>=?)",
         ref,
         fp,
         now,
         body,
+        env.MAIL_FROM && env.RESEND_API_KEY && env.SITE_URL ? "Queued" : "Off",
         fp,
         now - 600,
       ),
-      sql(
-        "SELECT ref FROM leads WHERE fingerprint=? ORDER BY created DESC LIMIT 1",
-        fp,
-      ),
+      sql("SELECT ref FROM leads WHERE fingerprint=? ORDER BY created DESC LIMIT 1", fp),
     ]);
     return reply(found.results[0], 201);
   }
   if (path.startsWith("/api/private/")) {
-    const id = request.headers
-      .get("Cookie")
-      ?.match(/(?:^|;\s*)av_inbox=([^;]+)/)?.[1];
+    const id = request.headers.get("Cookie")?.match(/(?:^|;\s*)av_inbox=([^;]+)/)?.[1];
     if (!id) return fail(401);
     const token = await digest("session:" + id);
-    if (
-      !(await sql(
-        "SELECT 1 FROM sessions WHERE token=? AND expires>?",
-        token,
-        now,
-      ).first())
-    )
+    if (!(await sql("SELECT 1 FROM sessions WHERE token=? AND expires>?", token, now).first()))
       return fail(401);
+    if (pdf) return upload(request, env, reply, fail);
+    if (!post && path === "/api/private/stats")
+      return reply(await stats(env.DB, url.searchParams.get("days") === "7" ? 7 : 30));
+    if (post && path === "/api/private/followup") {
+      if (
+        typeof raw.ref !== "string" ||
+        typeof raw.date !== "string" ||
+        (raw.date &&
+          (!/^\d{4}-\d{2}-\d{2}$/.test(raw.date) ||
+            !Number.isFinite(Date.parse(raw.date)) ||
+            new Date(raw.date).toISOString().slice(0, 10) !== raw.date))
+      )
+        return fail(400);
+      const result = await sql("UPDATE leads SET followup=? WHERE ref=?", raw.date, raw.ref).run();
+      return result.meta.changes ? reply({ ok: true }) : fail(404);
+    }
+    if (post && path === "/api/private/content") {
+      if (
+        typeof raw.field !== "string" ||
+        !/^(availability|joining|testimonial|project[0-3]|client[0-2]|role[0-3]|price[0-8])$/.test(
+          raw.field,
+        ) ||
+        typeof raw.value !== "string" ||
+        raw.value.length > (raw.field === "availability" ? 45 : raw.field.startsWith("price") ? 24 : 360)
+      )
+        return fail(400);
+      if (raw.value.trim())
+        await sql("INSERT OR REPLACE INTO content VALUES(?,?)", raw.field, raw.value.trim()).run();
+      else await sql("DELETE FROM content WHERE field=?", raw.field).run();
+      return reply({ ok: true });
+    }
     if (post && path === "/api/private/logout") {
       await sql("DELETE FROM sessions WHERE token=?", token).run();
       return reply({ ok: true }, 200, cookie("", 0));
     }
     if (!post && path === "/api/private/leads") {
       const { results } = await env.DB.prepare(
-        "SELECT ref,body,created,status,delivery FROM leads ORDER BY created DESC,rowid DESC",
+        "SELECT ref,body,created,status,delivery,followup,acknowledgement FROM leads ORDER BY created DESC,rowid DESC",
       ).all();
       return reply({
+        content: await content(env.DB),
         mail: !!(env.RESEND_API_KEY && env.MAIL_FROM && env.SITE_URL),
         leads: results.map((r) => ({ ...r, body: JSON.parse(r.body) })),
       });
     }
     if (post && path === "/api/private/status") {
-      if (
-        typeof raw.ref !== "string" ||
-        !["New", "Contacted", "Closed"].includes(raw.status)
-      )
+      if (typeof raw.ref !== "string" || !["New", "Contacted", "Closed"].includes(raw.status))
         return fail(400);
-      const result = await sql(
-        "UPDATE leads SET status=? WHERE ref=?",
-        raw.status,
-        raw.ref,
-      ).run();
+      const result = await sql("UPDATE leads SET status=? WHERE ref=?", raw.status, raw.ref).run();
       return result.meta.changes ? reply({ ok: true }) : fail(404);
     }
   }
@@ -218,6 +210,8 @@ export default {
       url.protocol = "https:";
       return Response.redirect(url.href, 301);
     }
+    if (url.pathname === "/") return home(request, env);
+    if (url.pathname === "/Varun-Chaubey-Resume.pdf") return resume(request, env);
     if (!url.pathname.startsWith("/api/")) return env.ASSETS.fetch(request);
     try {
       return await api(request, env, url);
