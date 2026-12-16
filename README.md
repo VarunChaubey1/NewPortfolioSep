@@ -1,52 +1,21 @@
-# AnalystVarun — Portfolio
+# AnalystVarun cinematic portfolio V11
 
-Live at https://www.analystvarun.com (GitHub Pages + custom domain via CNAME).
+The Cloudflare deployment uses only `public/` for browser assets. Edit those files for the current site. The top-level HTML, legacy assets and SETUP.md belong to the previous GitHub Pages version. The main branch remains available for fallback.
 
-The entire site is a single `index.html` — all CSS and JS are inline. There is
-no build step and no external `script.js`/`style.css`. The only other assets are
-`images/` and the self-hosted font in `fonts/` (Geist, SIL Open Font License —
-licence file is in the folder).
+## Development
 
-Page content (projects, case studies, services, process, pricing, FAQ) is plain
-HTML inside `index.html`, so search engines, link previews and AI crawlers see it
-without running JavaScript. JavaScript is only used for behaviour (hero report
-demo, nav, forms, WhatsApp widget, popup, USD pricing switch).
+Use Node 24 and run `npm ci`. Set ADMIN_KEY in an ignored .dev.vars file to a random local string of at least 32 characters. Never use a production key for local tests.
 
-## Local development
+1. Run `npx wrangler d1 migrations apply DB --local`.
+2. Run `npm run dev`.
+3. In another terminal run `node --env-file=.dev.vars tests/inbox.mjs`. This writes a synthetic enquiry to local D1 only.
 
-```powershell
-python -m http.server 8000
-```
+## Production
 
-Then open http://localhost:8000
+Use `npx wrangler login` in the owner's account and check the DB binding in wrangler.jsonc. Run `npm run migrate` before deploying schema changes. Run `npm run deploy` from this branch to publish. Git pushes alone do not deploy. Keep ADMIN_KEY in Worker secrets. Rotate with `npx wrangler secret put ADMIN_KEY`. Rotation invalidates existing sessions.
 
-## Where to edit things
+The www CNAME and apex GitHub Pages A records need Cloudflare proxying for the two Worker routes. Leave email records alone. Verify the homepage, résumé, /admin login and logout and all four report dialogs. To roll back the application use Wrangler rollback to a verified version. To restore the prior GitHub Pages site return the original web records to DNS only while Pages is still configured. This bypasses the inbox and leaves D1 intact.
 
-Everything lives in `index.html`. Search for these markers:
+## Enquiries
 
-| Setting | Search for |
-|---|---|
-| Free meeting link (cal.com) | `var BOOKING` |
-| Contact email (one place) | `var CONTACT` |
-| Contact form email (EmailJS key) | `var EMAILJS_CONFIG` |
-| GA4 / Clarity IDs | `var ANALYTICS` |
-| Google Reviews | `var GOOGLE_REVIEWS` |
-| Testimonials (section stays hidden until this has entries) | `var TESTIMONIALS` |
-| Lead webhook (Google Sheet) | `var LEADS` |
-| Projects / portfolio cards (HTML) | `id="projGrid"` |
-| Extra dashboards gallery (HTML) | `id="moreGrid"` |
-| Case studies (HTML) | `id="caseGrid"` |
-| Services + industries (HTML) | `id="svcGrid"`, `id="indGrid"` |
-| Process steps (HTML) | `id="stepGrid"` |
-| Pricing plans (HTML; `data-u` = text shown outside India) | `id="planGrid"` |
-| FAQs (HTML; also update the FAQPage JSON-LD in `<head>`) | `id="faqGrid"` |
-| Hero report sample data | `var Report` |
-| Colours / design tokens | `:root{` |
-
-Removed in the September 2026 cleanup (no longer in the code): visitor counter,
-"online now" heartbeat, AdSense slots, Buy-Me-a-Coffee/UPI button, credentials
-gallery, IP-based geo lookup (ipapi.co) and silent visit logging. USD pricing for
-non-India visitors is now decided from the browser time zone, with no network call.
-`images/achievement/` is no longer referenced and can be deleted.
-
-Full setup instructions: see `SETUP.md`.
+The private inbox is at /admin. Treat submissions as personal data. Sessions last eight hours. Email notifications stay queued until MAIL_FROM and RESEND_API_KEY are configured. The scheduled handler then processes queued references including older ones. It never sends the visitor's message in email.

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <title>Enquiries · AnalystVarun</title>
+    <link rel="stylesheet" href="/admin.css" />
+    <script defer src="/admin.js"></script>
+  </head>
+  <body>
+    <header>
+      <a href="/"><b>VC</b> AnalystVarun</a><span>Private workspace</span
+      ><button hidden id="logout">Sign out</button>
+    </header>
+    <main>
+      <form id="login" hidden>
+        <small>Owner access</small>
+        <h1>Enquiry inbox<span>.</span></h1>
+        <label
+          >Admin access key<input type="password" id="key" autocomplete="current-password" required
+        /></label>
+        <button class="hot">Sign in →</button>
+      </form>
+      <p id="error" role="alert"></p>
+      <section id="inbox" hidden>
+        <div class="row">
+          <h1>Enquiries<span>.</span></h1>
+          <button id="refresh">Refresh</button>
+        </div>
+        <p id="mail"></p>
+        <div id="metrics"></div>
+        <div class="row tools">
+          <input
+            type="search"
+            id="search"
+            aria-label="Search enquiries"
+            placeholder="Search name, email or reference"
+          />
+          <select id="kind" aria-label="Type">
+            <option value="">All types</option>
+            <option value="hire">Recruiter</option>
+            <option value="client">Freelance client</option>
+            <option value="general">General enquiry</option>
+          </select>
+          <select id="filter" aria-label="Status">
+            <option value="">All statuses</option>
+            <option>New</option>
+            <option>Contacted</option>
+            <option>Closed</option>
+          </select>
+        </div>
+        <div id="items"></div>
+      </section>
+    </main>
+  </body>
+</html>

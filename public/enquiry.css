@@ -1,0 +1,206 @@
+[data-enquiry][hidden],
+#enquiry [hidden] {
+  display: none !important;
+}
+#enquiry {
+  width: min(620px, calc(100vw - 24px));
+  max-width: none;
+  max-height: calc(100dvh - 28px);
+  padding: clamp(18px, 3vw, 30px);
+  border: 1px solid #ffab754d;
+  background: radial-gradient(ellipse at 100% 0%, #48271a, transparent 42%), #151412;
+  overscroll-behavior: contain;
+  color-scheme: dark;
+}
+html:not(.motion-off) #enquiry[open] {
+  animation: open-scene 0.28s ease-out;
+}
+#enquiry .icon-btn {
+  font-size: 22px;
+}
+#enquiry h2 {
+  margin: 10px 0 18px;
+  outline: none;
+  box-shadow: none;
+}
+#enquiry h2 span,
+#enquiry #copy-status {
+  color: var(--accent);
+}
+#enquiry fieldset {
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+  border: 0;
+}
+#enquiry legend {
+  padding: 0;
+  font-size: 13px;
+  margin-bottom: 8px;
+}
+#enquiry [data-for] legend {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  overflow: hidden;
+}
+#compose,
+#enquiry [data-for] {
+  display: grid;
+  gap: 14px;
+}
+#enquiry .pair,
+#enquiry .intent {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+#enquiry .intent {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 18px;
+}
+#enquiry label {
+  font-size: 13px;
+  font-weight: 550;
+  position: relative;
+  min-width: 0;
+}
+#enquiry small {
+  font-weight: 400;
+  color: #c5bcb4;
+}
+.intent input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+}
+.intent span {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  min-height: 43px;
+  border-radius: 9px;
+  background: #1c1b19;
+  border: 1px solid #ffffff29;
+  text-align: center;
+  padding: 7px;
+}
+.intent :checked + span {
+  background: #41261b;
+  color: #ffab88;
+  border-color: var(--accent);
+}
+.intent :focus-visible + span {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+#enquiry :is(input:not([type="radio"]), select, textarea) {
+  display: block;
+  font: 400 15px/1.4 system-ui;
+  background: #0f0f0e;
+  margin-top: 5px;
+  color: var(--ink);
+  border: 1px solid #ffffff38;
+  border-radius: 7px;
+  padding: 10px 12px;
+  width: 100%;
+  min-height: 44px;
+}
+#enquiry ::placeholder {
+  color: #99948f;
+}
+#enquiry textarea {
+  resize: vertical;
+}
+#enquiry .notice {
+  color: #c1b8b0;
+  font-size: 13px;
+  margin: 0;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+#enquiry .pill {
+  min-height: 44px;
+  font-size: 13px;
+}
+#compose button {
+  justify-self: start;
+}
+#summary {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 36vh;
+  overflow: auto;
+  background: #100f0e;
+  border: 1px solid var(--line);
+  padding: 16px;
+  border-radius: 8px;
+  margin: 16px 0;
+}
+.delivery {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin: 14px 0;
+}
+@media (max-width: 520px) {
+  #enquiry .pair {
+    grid-template-columns: 1fr;
+  }
+  #enquiry .intent span {
+    font-size: 12px;
+    line-height: 1.25;
+  }
+  #enquiry :is(input:not([type="radio"]), select, textarea) {
+    font-size: 16px;
+  }
+  #enquiry .pill {
+    padding-inline: 12px;
+    flex: auto;
+  }
+  #compose button {
+    width: 100%;
+  }
+}
+#submit-enquiry {
+  display: grid;
+  gap: 10px;
+  padding-bottom: 16px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid #ffffff23;
+}
+#submit-enquiry .permission {
+  display: flex;
+  align-items: start;
+  gap: 8px;
+}
+.permission input {
+  accent-color: var(--accent);
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+#save-error {
+  margin: 0;
+  color: #ffaf93;
+}
+#save-error:empty {
+  display: none;
+}
+#reference {
+  display: block;
+  font: 600 18px var(--mono);
+  color: var(--accent);
+  padding: 16px 0 28px;
+}
+#enquiry button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}

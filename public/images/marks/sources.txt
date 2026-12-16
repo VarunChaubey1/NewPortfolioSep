@@ -1,0 +1,16 @@
+V10 identifiers and asset sources
+Employer marks are displayed alongside the corresponding positions in the portfolio.
+TCS https://www.tcs.com/content/dam/global-tcs/en/images/home/tcs-logo-1.svg
+Gleuhr https://gleuhr.com/cdn/shop/files/Vector.svg?v=1749064338
+AGL https://cdn.adglobal360.com/assets/images/agl-logo.png
+Varahe https://www.varahe.com/assets/Logo-OG-2NAUQBk6.png
+
+Technology icons
+SQL and Python from Devicon (see devicon-LICENSE.txt)
+https://github.com/devicons/devicon/tree/master/icons/azuresqldatabase
+https://github.com/devicons/devicon/tree/master/icons/python
+DAX Studio https://daxstudio.org/img/daxstudio-logo-dark.svg
+Power BI https://commons.wikimedia.org/wiki/File:New_Power_BI_Logo.svg
+Microsoft Fabric https://app.fabric.microsoft.com/ favicon via Google S2
+
+The four dashboard covers are browser captures from the public Power BI reports linked in index.html. Screenshots are static. Use Explore dashboard to query the linked live report.
