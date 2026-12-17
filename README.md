@@ -18,7 +18,7 @@ The www CNAME and apex GitHub Pages A records need Cloudflare proxying for the t
 
 ## Enquiries
 
-The private inbox is at /admin. Treat submissions as personal data. Sessions last eight hours. Email notifications stay queued until MAIL_FROM and RESEND_API_KEY are configured. The scheduled handler then processes queued references including older ones. It never sends the visitor's message in email.
+The private inbox is at /admin. Treat submissions as personal data. Sessions last eight hours. Email notifications stay queued until MAIL_FROM and RESEND_API_KEY are configured. New enquiries trigger immediate delivery. Cron retries pending messages. The owner notification includes personal data and a reply link. Keep MAIL_TO private and include the mailbox in deletion requests. The visitor receipt never echoes the submitted message.
 
 ## Studio V12
 

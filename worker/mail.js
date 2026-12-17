@@ -1,3 +1,4 @@
+import { ownerNotice } from "./owner.js";
 import { visitorReceipt } from "./receipt.js";
 
 export async function scheduled(event, env) {
@@ -22,8 +23,8 @@ export async function deliver(env, target = null) {
 async function notifyOwner(env, now, target) {
   const lead = await env.DB.prepare(
     target === null
-      ? "UPDATE leads SET due=? WHERE ref=(SELECT ref FROM leads WHERE delivery IN ('Queued','Retrying') AND due<=? ORDER BY created LIMIT 1) RETURNING ref,attempts"
-      : "UPDATE leads SET due=? WHERE ref=? AND delivery='Queued' AND due<=? RETURNING ref,attempts",
+      ? "UPDATE leads SET due=? WHERE ref=(SELECT ref FROM leads WHERE delivery IN ('Queued','Retrying') AND due<=? ORDER BY created LIMIT 1) RETURNING ref,attempts,body"
+      : "UPDATE leads SET due=? WHERE ref=? AND delivery='Queued' AND due<=? RETURNING ref,attempts,body",
   )
     .bind(now + 90, ...(target === null ? [now] : [target, now]))
     .first();
@@ -42,8 +43,7 @@ async function notifyOwner(env, now, target) {
       body: JSON.stringify({
         from: env.MAIL_FROM,
         to: [env.MAIL_TO],
-        subject: "New portfolio enquiry " + ref,
-        text: "Open your private inbox at " + env.SITE_URL + "/admin",
+        ...ownerNotice(lead, env.SITE_URL),
       }),
     });
     if (res.ok && (await res.json()).id) delivery = "Accepted";

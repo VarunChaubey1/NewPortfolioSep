@@ -11,7 +11,7 @@ const db = {
       run: async () => {},
       first: async () => ({
         ref: "AV-ABCDEF123456",
-        body: JSON.stringify({ email: "test@example.org", message: "Confidential content" }),
+        body: JSON.stringify({ intent: "general", topic: "Other", person: "A & B", email: "test@example.org", message: "Confidential content\n<example>" }),
         attempts: 0,
         retries: 0,
       }),
@@ -28,7 +28,7 @@ await scheduled({}, env);
 assert.equal(sent.length, 0);
 await scheduled({}, { ...env, RESEND_API_KEY: "mock", MAIL_FROM: "sender@example.org" });
 assert.equal(sent.length, 2);
-assert(!sent.join("").includes("Confidential content"));
+
 assert(sent.some((s) => s.includes("owner@example.org")));
 assert(sent.some((s) => s.includes("test@example.org")));
 const messages = sent.map(s => JSON.parse(s));
@@ -41,5 +41,12 @@ for (const part of [visitor.text, visitor.html]) {
   assert.ok(!part.includes("owner@example.org"));
 }
 assert.ok(visitor.html.includes('href="mailto:hello@analystvarun.com"'));
-assert.equal(messages.find(m => m.to.includes("owner@example.org")).html, undefined);
+assert(!JSON.stringify(visitor).includes("Confidential content"));
+const owner = messages.find(m => m.to.includes("owner@example.org"));
+assert.deepEqual(owner.to, ["owner@example.org"]);
+assert.ok(owner.html.includes("Confidential content<br>&lt;example&gt;"));
+assert.ok(owner.html.includes("A &amp; B"));
+assert.ok(owner.text.includes("Confidential content"));
+assert.ok(owner.html.includes('href="https://example.org/admin"'));
+assert.ok(owner.html.includes('href="mailto:test@example.org?subject=Re%3A%20Your%20enquiry%20%C2%B7%20AV-ABCDEF123456"'));
 console.log("Mock notifications passed");
