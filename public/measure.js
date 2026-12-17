@@ -78,6 +78,7 @@
       if (el.hasAttribute("data-recruiter")) return send("recruiter");
       if (el.hasAttribute("data-enquiry")) return send("enquiry");
       if (href.includes("app.powerbi.com")) {
+        if (el.closest(".ab-story") || location.pathname === "/absolute-barbecues") return send("barbecues");
         const i = [
           "atm-analytics",
           "election-analysis",

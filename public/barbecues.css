@@ -1,0 +1,10 @@
+.report-map { margin: 0; min-width: 0; }
+.report-map img { display: block; height: auto; }
+.report-map figcaption { margin: .9rem 0; font: .8rem/1.6 var(--mono); color: #d4b29e; }
+.scenario output { color: #ffad74; }
+.desk .scenario label { display: flex; justify-content: space-between; margin: 1.1rem 0 .4rem; }
+.desk .scenario input { width: 100%; accent-color: #ff8654; padding: 0; height: 30px; cursor: pointer; }
+.scenario output { font-variant-numeric: tabular-nums; }
+#result { font-size: clamp(2rem, 4vw, 3rem); letter-spacing: -.04em; font-weight: 650; }
+.desk .scenario button { margin: .5rem 0 0; float: right; cursor: pointer; }
+.desk .scenario form { display: flow-root; margin-bottom: 1rem; }

@@ -823,3 +823,16 @@
     gap: 6px;
   }
 }
+
+#work .ab-story { grid-column: 1 / -1; display: flow-root; }
+#work .ab-cover { display: block; float: right; width: 48%; margin-left: 4%; }
+#work .ab-cover img { display: block; width: 100%; height: auto; border-radius: 9px; }
+#work .ab-story .casego { display: inline-block; margin-right: 1.25rem; color: #ff9469; }
+#work .ab-story .casego:hover { text-decoration: underline; }
+@media (max-width: 800px) {
+  #work .ab-cover { width: 100%; float: none; margin: 0 0 1.4rem; }
+}
+#work .ab-story + .client-story { grid-column: 1 / -1; }
+@media (min-width: 801px) {
+  #work .ab-story + .client-story strong { float: right; width: 48%; margin: 0 0 0 4%; }
+}

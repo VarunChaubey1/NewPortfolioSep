@@ -1,4 +1,4 @@
-const pages = ["home", "library", "atm-analytics", "election-analysis", "restaurant-analytics", "education-recruitment"];
+const pages = ["home", "library", "atm-analytics", "election-analysis", "restaurant-analytics", "education-recruitment", "absolute-barbecues"];
 const actions = [
   "halfway", "viewer", "download", "preview",
   "view",
@@ -14,6 +14,7 @@ const actions = [
   "election",
   "food",
   "education",
+  "barbecues",
   "email",
   "dax",
 ];
