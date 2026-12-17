@@ -1,3 +1,5 @@
+import { visitorReceipt } from "./receipt.js";
+
 export async function scheduled(event, env) {
   const now = Math.floor(Date.now() / 1000);
   await env.DB.batch(
@@ -65,11 +67,7 @@ async function acknowledge(env, now) {
       body: JSON.stringify({
         from: env.MAIL_FROM,
         to: [email],
-        subject: "Enquiry received · " + lead.ref,
-        text:
-          "Thanks for reaching out. Your message has been received. Keep this reference for any follow-up: " +
-          lead.ref +
-          ". If you did not send this enquiry, please ignore this email.\n\nVarun Chaubey",
+        ...visitorReceipt(lead.ref),
       }),
     });
     if (r.ok && (await r.json()).id) state = "Accepted";
