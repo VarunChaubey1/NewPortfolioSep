@@ -104,7 +104,7 @@ const dashboard = (() => {
       const pageNames = {
         home: "Homepage", library: "Library", "atm-analytics": "ATM",
         "election-analysis": "Election", "restaurant-analytics": "Zomato",
-        "education-recruitment": "Education", "absolute-barbecues": "Absolute Barbecues", unknown: "Earlier views · page unknown"
+        "education-recruitment": "Education", "absolute-barbecues": "Absolute Barbecues", "bi-performance": "Performance guide", "power-bi-services": "Services", unknown: "Earlier views · page unknown"
       };
       for (const [title, num] of [
         ["Daily visitors · sum", sum("visitors")],

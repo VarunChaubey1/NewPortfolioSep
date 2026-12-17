@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Power BI Performance Tuning with DAX and Fabric | Varun Chaubey</title>
+<meta name="description" content="A practical walkthrough of slow Power BI reports, DAX timing, Direct Lake and a repeatable performance test.">
+<meta property="og:title" content="Power BI Performance Tuning with DAX and Fabric | Varun Chaubey"><meta name="twitter:title" content="Power BI Performance Tuning with DAX and Fabric | Varun Chaubey">
+<meta property="og:description" content="A practical walkthrough of slow Power BI reports, DAX timing, Direct Lake and a repeatable performance test."><meta name="twitter:description" content="A practical walkthrough of slow Power BI reports, DAX timing, Direct Lake and a repeatable performance test.">
+<meta property="og:image" content="https://www.analystvarun.com/share.png">
+<meta property="og:url" content="https://www.analystvarun.com/bi-performance"><link rel="canonical" href="https://www.analystvarun.com/bi-performance">
+<link href="/portfolio.css" rel="stylesheet"><link href="/studio.css" rel="stylesheet">
+<link href="/ga.css" rel="stylesheet"><script src="/ga.js" defer></script><script src="/measure.js" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "name": "Power BI Performance Tuning with DAX and Fabric | Varun Chaubey", "description": "A practical walkthrough of slow Power BI reports, DAX timing, Direct Lake and a repeatable performance test.", "url": "https://www.analystvarun.com/bi-performance", "author": {"@type": "Person", "name": "Varun Chaubey", "url": "https://www.analystvarun.com/"}}</script>
+<style>.notes{max-width:960px}.notes article{margin:2rem 0;padding-block:1.6rem;border-top:1px solid var(--line)}.notes h2{margin:.6rem 0 1rem}.notes p{max-width:68ch;margin:.7rem 0 1rem;font-size:1.1rem}.notes pre{background:#211a15;padding:18px;border-radius:12px}.notes .pill{background:#ff8758;color:#16120f;white-space:normal}.notes h1{overflow-wrap:anywhere}.notes a:focus-visible{outline:2px solid white}</style>
+</head><body><main class="desk notes">
+<nav><a href="/">← Varun Chaubey</a><a href="/library">Power BI field notes</a></nav>
+
+<small>Field notes / Power BI performance</small><h1>Where did the <em>three minutes</em> go?</h1>
+<p>At Gleuhr Wellness I worked on an executive dashboard used by more than 80 people. Load time dropped from three minutes to under 30 seconds after model changes, DAX rewrites and moving workloads to Direct Lake in Microsoft Fabric. The combined result does not isolate the gain from any one change.</p>
+<article><small>01 / Baseline</small><h2>Time one interaction.</h2><p>In Performance Analyzer, start recording and refresh the visuals. Pick the slowest visual, record its DAX query time and display time separately, then copy the query. Repeat with the same filters and keep cold and warm runs separate. A slow visual with a fast query points toward rendering work.</p></article>
+<article><small>02 / DAX</small><h2>Check the denominator first.</h2><p>Suppose two outlets serve 10 and 90 guests and earn 2,000 and 9,000 respectively. Averaging their per-guest values produces 150. The combined value is 11,000 divided by 100, or 110. A faster measure that returns 150 would still fail the review.</p>
+<pre>Spend per Guest =
+DIVIDE(
+    SUM('Outlet Day'[Revenue]),
+    SUM('Outlet Day'[Guests])
+)</pre><p>This illustrative measure assumes one row per outlet and day. Test totals, a single outlet and zero guests before comparing query times.</p><a href="/absolute-barbecues">Try a guest traffic scenario →</a></article>
+<article><small>03 / Microsoft Fabric</small><h2>Check the storage path.</h2><p>For a Direct Lake model, review column cardinality and how much data each visual requests. Check capacity and, where supported, whether queries fall back to DirectQuery. Keep a record of model version, user role, filter selection and elapsed time. Re-run the original business interaction after each change.</p><a href="https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-overview">Microsoft Direct Lake documentation →</a></article>
+<a href="/power-bi-services">Request a dashboard audit →</a>
+<nav><a href="/#work">Explore case studies →</a><a href="/#enquiry">Discuss a project →</a></nav>
+<button id="ga-settings" type="button">Cookie settings</button></main></body></html>
