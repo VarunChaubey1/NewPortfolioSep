@@ -488,3 +488,14 @@
 #lab #calculated[hidden]{display:none}
 #lab .lab-title{white-space:normal}
 @media(max-width:760px){.compare{grid-template-columns:1fr;gap:6px}.importer summary span{display:block;margin:6px 0}.switches button{font-size:12px;padding:10px 11px}}
+
+.desk nav.related {
+  margin-top: 2rem;
+  padding-block: 1.25rem;
+  border-top: 1px solid var(--line);
+  justify-content: flex-start;
+  gap: .5rem 2rem;
+}
+.desk .related small { flex-basis: 100%; }
+.desk .related a { padding-block: .5rem; }
+.desk .related a:hover { text-decoration: underline; }

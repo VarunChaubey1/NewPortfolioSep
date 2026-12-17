@@ -3,17 +3,57 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
   <link rel="stylesheet" href="/ga.css?v=stats3"><script defer src="/ga.js?v=stats3"></script>
   <script src="/measure.js?v=stats3" defer></script>
-  <link rel="canonical" href="https://www.analystvarun.com/library" /><meta name="description" content="Explore Varun Chaubey’s Power BI field notes and download ten DAX measures for time intelligence, comparisons and rankings."><meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://www.analystvarun.com/library" /><meta name="description" content="Download a cheat sheet with 10 Power BI DAX measures. See how to calculate interactions per 1,000 views and compare completed weeks using a date table."><meta name="twitter:card" content="summary_large_image">
 <meta property="og:type" content="website"><meta property="og:url" content="https://www.analystvarun.com/library">
-<meta property="og:title" content="Power BI notes | Varun Chaubey">
-<meta property="og:description" content="Explore Varun Chaubey’s Power BI field notes and download ten DAX measures for time intelligence, comparisons and rankings.">
+<meta property="og:title" content="Power BI DAX Cheat Sheet &amp; Examples | Varun Chaubey">
+<meta property="og:description" content="Download a cheat sheet with 10 Power BI DAX measures. See how to calculate interactions per 1,000 views and compare completed weeks using a date table.">
 <meta property="og:image" content="https://www.analystvarun.com/share.png">
-<meta name="twitter:title" content="Power BI notes | Varun Chaubey">
-<meta name="twitter:description" content="Explore Varun Chaubey’s Power BI field notes and download ten DAX measures for time intelligence, comparisons and rankings.">
+<meta name="twitter:title" content="Power BI DAX Cheat Sheet &amp; Examples | Varun Chaubey">
+<meta name="twitter:description" content="Download a cheat sheet with 10 Power BI DAX measures. See how to calculate interactions per 1,000 views and compare completed weeks using a date table.">
 <meta name="twitter:image" content="https://www.analystvarun.com/share.png">
-<title>
-    Power BI notes | Varun Chaubey</title
-  ><link href="portfolio.css" rel="stylesheet" /><link href="studio.css" rel="stylesheet" />
+<title>Power BI DAX Cheat Sheet &amp; Examples | Varun Chaubey</title><link href="portfolio.css" rel="stylesheet" /><link href="studio.css" rel="stylesheet" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "CollectionPage",
+      "name": "Power BI DAX Cheat Sheet & Examples",
+      "url": "https://www.analystvarun.com/library",
+      "description": "Download a cheat sheet with 10 Power BI DAX measures. See how to calculate interactions per 1,000 views and compare completed weeks using a date table.",
+      "author": {
+        "@id": "https://www.analystvarun.com/#person",
+        "@type": "Person",
+        "name": "Varun Chaubey",
+        "url": "https://www.analystvarun.com/"
+      },
+      "isPartOf": {
+        "@id": "https://www.analystvarun.com/#website",
+        "@type": "WebSite",
+        "url": "https://www.analystvarun.com/",
+        "name": "Analyst Varun"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Portfolio",
+          "item": "https://www.analystvarun.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "DAX examples and cheat sheet",
+          "item": "https://www.analystvarun.com/library"
+        }
+      ]
+    }
+  ]
+}
+</script>
   <main class="desk">
     <nav>
       <a href="/#services">← Studio</a><a download href="dax-cheatsheet.pdf">Download 10 DAX measures ↓</a>
@@ -44,6 +84,13 @@ DIVIDE ( SUM ( Posts[Interactions] ) * 1000, SUM ( Posts[Views] ) )</pre>
 Prior Week Views =
 CALCULATE ( SUM ( Posts[Views] ), DATEADD ( 'Date'[Date], -7, DAY ) )</pre>
     </article>
-  <button id="ga-settings" type="button">Cookie settings</button>
+    <nav class="related" aria-label="Related Power BI work">
+      <small>Explore more Power BI work</small>
+      <a href="/atm-analytics">ATM costs and transactions →</a>
+      <a href="/election-analysis">UP Assembly election results →</a>
+      <a href="/restaurant-analytics">Zomato restaurant analysis →</a>
+      <a href="/education-recruitment">Student recruitment and commissions →</a>
+    </nav>
+    <button id="ga-settings" type="button">Cookie settings</button>
   </main>
 </html>
