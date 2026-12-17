@@ -45,7 +45,7 @@
     <link rel="stylesheet" href="portfolio.css" />
     <link rel="stylesheet" href="enhancements.css" />
     <script defer src="portfolio.js"></script>
-    <script defer src="scene.js"></script>
+    <script type="module" src="scene.js"></script>
     <script defer src="analytics.js"></script>
     <script defer src="report.js?v=draft1"></script>
     <link rel="stylesheet" href="cinema.css" />
@@ -114,7 +114,7 @@
             <div class="scene" id="scene">
               <canvas
                 aria-label="Animated 3D data sculpture; moves with pointer and scroll"
-                id="gl"
+                id="gl" data-worker="/scene-worker.js"
                 role="img"
               ></canvas>
               <div aria-hidden="true" class="fallback-orb"></div>
