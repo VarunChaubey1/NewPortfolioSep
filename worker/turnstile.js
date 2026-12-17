@@ -9,7 +9,7 @@ export async function verifyEnquiry(env, token, hostname) {
       method: "POST",
       body: new URLSearchParams({ secret: env.TURNSTILE_SECRET_KEY, response: token }),
       signal: AbortSignal.timeout(7000),
-      redirect: "error",
+      redirect: "manual",
     });
     if (!response.ok) return 503;
     const result = await response.json();

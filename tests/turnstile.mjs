@@ -29,16 +29,19 @@ const valid = {success:true, action:"enquiry", hostname};
 let result = valid, calls = 0;
 globalThis.fetch = async (url, options) => {
   calls++;
+  assert.equal(options.redirect, "manual"); // Worker compatibility date rejects "error".
   assert.equal(url, "https://challenges.cloudflare.com/turnstile/v0/siteverify");
   assert.deepEqual(Object.fromEntries(options.body), {secret:"private",response:"single-use"});
   if (!result) throw Error();
-  return Response.json(result);
+  return result instanceof Response ? result : Response.json(result);
 };
 for (const token of [undefined, null, [], " ", "x".repeat(2049)]) assert.equal(await send(token),403);
 assert.equal(await send("single-use","other.example"),403);
 assert.equal(calls,0);
 for (result of [{success:false},{...valid,hostname:"other.example"},{...valid,action:"other"}])
   assert.equal(await send("single-use"),403);
+result = Response.redirect("https://example.org/", 302);
+assert.equal(await send("single-use"),503);
 result = null;
 assert.equal(await send("single-use"),503);
 delete env.TURNSTILE_SECRET_KEY;

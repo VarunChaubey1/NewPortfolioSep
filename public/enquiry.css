@@ -101,7 +101,7 @@ html:not(.motion-off) #enquiry[open] {
   outline: 2px solid var(--ink);
   outline-offset: 3px;
 }
-#enquiry :is(input:not([type="radio"]), select, textarea) {
+#enquiry :is(input:not([type="radio"], [type="checkbox"]), select, textarea) {
   display: block;
   font: 400 15px/1.4 system-ui;
   background: #0f0f0e;
@@ -158,7 +158,7 @@ html:not(.motion-off) #enquiry[open] {
     font-size: 12px;
     line-height: 1.25;
   }
-  #enquiry :is(input:not([type="radio"]), select, textarea) {
+  #enquiry :is(input:not([type="radio"], [type="checkbox"]), select, textarea) {
     font-size: 16px;
   }
   #enquiry .pill {
@@ -181,7 +181,9 @@ html:not(.motion-off) #enquiry[open] {
   align-items: start;
   gap: 8px;
 }
-.permission input {
+#submit-enquiry .permission input {
+  margin: 2px 0 0;
+  cursor: pointer;
   accent-color: var(--accent);
   width: 18px;
   height: 18px;
