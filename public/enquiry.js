@@ -1,3 +1,5 @@
+import { enquiryCheck } from "./enquiry-check.js";
+
 (() => {
   const dialog = document.querySelector("#enquiry");
   const find = (selector) => dialog.querySelector(selector);
@@ -35,6 +37,8 @@
     find("#save-error").textContent = "";
     form.hidden = review;
     find("#review").hidden = !review;
+    if (review) check.start();
+    else check.clear();
     find("#step").textContent = review ? "02 / Review" : "01 / Enquiry details";
     find("#enquiry-title").firstChild.textContent = review ? "Your message" : "Get in touch";
     find("#copy-status").textContent = "";
@@ -131,9 +135,10 @@
     if (pending) e.preventDefault();
   });
   const save = find("#submit-now");
+  const check = enquiryCheck(find("#submit-enquiry"), save);
   find("#submit-enquiry").onsubmit = async (e) => {
     e.preventDefault();
-    if (pending || !payload || !find("#consent").checked) return;
+    if (pending || check.token === null || !payload || !find("#consent").checked) return;
     pending = true;
     save.textContent = "Saving…";
     const controls = dialog.querySelectorAll("button,#consent");
@@ -144,12 +149,14 @@
       const response = await fetch("/api/enquiries", {
         method: "POST",
         headers: { "Content-Type": "application/json", "X-Portfolio": "1" },
-        body: JSON.stringify({ ...payload, consent: true }),
+        body: JSON.stringify({ ...payload, consent: true, turnstile: check.token }),
         signal: AbortSignal.timeout(15000),
       });
       if (!response.ok) {
         error.textContent =
-          response.status === 429
+          response.status === 403
+            ? "Verification failed. Please complete the new check and submit again."
+            : response.status === 429
             ? "Too many attempts. Please wait ten minutes or use email."
             : response.status === 400
               ? "Check your details and email address, then try again."
@@ -172,9 +179,12 @@
       pending = false;
       save.textContent = "Submit enquiry →";
       controls.forEach((control) => (control.disabled = false));
+      if (dialog.open && !find("#review").hidden) check.start();
+      else check.clear();
     }
   };
   dialog.addEventListener("close", () => {
+    check.clear();
     payload = null;
     form.reset();
     for (const input of form.querySelectorAll("[required]")) input.setCustomValidity("");

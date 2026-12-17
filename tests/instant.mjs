@@ -21,7 +21,7 @@ const DB = {
 };
 const env = {
   DB, ADMIN_KEY: "a".repeat(32), RESEND_API_KEY: "mock", MAIL_FROM: "hello@example.org",
-  MAIL_TO: "owner@example.org", SITE_URL: "https://example.org",
+  MAIL_TO: "owner@example.org", SITE_URL: "http://localhost:8787",
 };
 const tasks = [];
 const ctx = { waitUntil: task => tasks.push(task) };

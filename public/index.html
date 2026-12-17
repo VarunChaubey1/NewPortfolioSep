@@ -52,7 +52,7 @@
     <link rel="stylesheet" href="recruiter.css" />
     <script defer src="recruiter.js"></script>
     <link rel="stylesheet" href="enquiry.css" />
-    <script defer src="enquiry.js"></script>
+    <script type="module" src="enquiry.js"></script>
   <link rel="stylesheet" href="studio.css"><script defer src="studio.js"></script><link rel="stylesheet" href="profile.css"></head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -1046,7 +1046,10 @@
             contact me about this enquiry.</label
           >
           <p class="notice"><a href="/privacy" target="_blank" rel="noopener"><u>Privacy policy</u></a> · To request deletion, email contact@analystvarun.com.</p>
-          <button class="pill hot" id="submit-now">Submit enquiry →</button>
+          <div id="verification"></div>
+          <div id="verification-status" class="notice" role="status"></div>
+          <button type="button" class="pill" id="retry-check" hidden>Retry verification</button>
+          <button class="pill hot" id="submit-now" disabled>Submit enquiry →</button>
           <p id="save-error" role="alert"></p>
         </form>
         <p class="notice">Or send it yourself through an app</p>

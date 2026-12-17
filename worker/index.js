@@ -1,3 +1,4 @@
+import { verifyEnquiry, localDevelopment } from "./turnstile.js";
 import { record, stats, content, home, resume, upload } from "./studio.js";
 import { scheduled, deliver } from "./mail.js";
 const encoder = new TextEncoder();
@@ -67,6 +68,11 @@ async function api(request, env, url, ctx) {
   const path = url.pathname,
     post = request.method === "POST";
   if (!post && request.method !== "GET") return fail(405);
+  if (!post && path === "/api/enquiry-check") {
+    if (localDevelopment(env, url.hostname)) return reply({ sitekey: null });
+    if (!env.TURNSTILE_SITE_KEY || !env.TURNSTILE_SECRET_KEY) return fail(503);
+    return reply({ sitekey: env.TURNSTILE_SITE_KEY });
+  }
   const pdf = post && path === "/api/private/resume";
   const origin = request.headers.get("Origin");
   if (origin && origin !== url.origin) return fail(403);
@@ -123,6 +129,8 @@ async function api(request, env, url, ctx) {
   if (post && path === "/api/enquiries") {
     const body = validate(raw);
     if (!body) return fail(400);
+    const check = await verifyEnquiry(env, raw.turnstile, url.hostname);
+    if (check !== 200) return fail(check);
     const fp = await digest("body:" + body);
     const ref = "AV-" + crypto.randomUUID().replaceAll("-", "").slice(0, 12).toUpperCase();
     // D1 executes both statements in one transaction, including concurrent retries.

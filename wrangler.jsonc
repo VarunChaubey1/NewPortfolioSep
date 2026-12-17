@@ -10,5 +10,5 @@
   "d1_databases": [
     {"binding": "DB", "database_name": "analystvarun-enquiries", "database_id": "9b892931-7b60-492f-8775-b67b4b45e09e"}
   ],
-  "vars": {"SITE_URL":"https://www.analystvarun.com","MAIL_TO":"varunchaubey34@gmail.com"}
+  "vars": {"TURNSTILE_SITE_KEY":"0x4AAAAAAG0Dlxo0ZpqdMbWq","SITE_URL":"https://www.analystvarun.com","MAIL_TO":"varunchaubey34@gmail.com"}
 }

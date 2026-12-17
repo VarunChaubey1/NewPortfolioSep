@@ -31,3 +31,9 @@ Content overrides are plain text stored in D1. Clearing an override restores the
 Use Worker secrets for RESEND_API_KEY and MAIL_FROM after verifying a sender and checking provider limits. New submissions received with these configured queue a transactional receipt. Older submissions never generate a visitor receipt. Domain forwarding is independent. Run node tests/notifications.mjs to check both paths with mocked delivery.
 
 The Campaign Booster chart uses illustrative weekly figures and anonymous brand labels. Keep non-public audit documents out of this repository. Absolute Barbecues and Channelplay artwork comes from https://www.absolutebarbecues.com/images/logo.webp and https://www.channelplay.in/images/logo.svg respectively.
+
+### Enquiry spam protection
+
+The public Turnstile site key is in wrangler.jsonc. Before deploying, set TURNSTILE_SECRET_KEY as an encrypted production Worker secret for the same Managed widget. Never commit the secret. The review step loads the widget on demand, and the Worker checks the enquiry action and exact hostname before storing a lead or sending email. Verification failures leave email and WhatsApp available. Local inbox tests run on loopback without a secret.
+
+Run node tests/turnstile.mjs for mocked Siteverify checks and node tests/instant.mjs for delivery tests. Verify a real submission after deployment.

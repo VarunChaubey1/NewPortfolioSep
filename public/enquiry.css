@@ -204,3 +204,5 @@ html:not(.motion-off) #enquiry[open] {
   opacity: 0.6;
   cursor: wait;
 }
+#submit-enquiry { grid-template-columns: minmax(0, 1fr); }
+#verification:empty, #verification-status:empty, #retry-check[hidden] { display: none; }
