@@ -24,6 +24,7 @@
         "Still loading? Open the report in a new tab or try another network.";
     }, 15000);
     frame.src = url;
+    document.dispatchEvent(new CustomEvent("av:report", {detail: card.querySelector(".casego")?.pathname}));
     if (!modal.open) modal.showModal();
     modal.scrollTop = 0;
   }
@@ -84,8 +85,8 @@
         ".\n" +
         $("#brief").value.trim(),
     );
-    $("#draft").href = $("#contact .email").href + "?subject=BI%20project%20enquiry&body=" + text;
-    $("#chat").href = "https://wa.me/919473733774?text=" + text;
+    $("#draft").onclick = () => location.assign( $("#contact .email").href + "?subject=BI%20project%20enquiry&body=" + text);
+    $("#chat").onclick = () => window.open("https://wa.me/919473733774?text=" + text, "_blank", "noopener,noreferrer");
   }
   $("#estimate").oninput = quote;
   $("#estimate").onsubmit = (e) => e.preventDefault();

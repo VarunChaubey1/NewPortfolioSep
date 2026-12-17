@@ -51,6 +51,8 @@
     (event) => {
       const el = event.target.closest("a,button");
       if (!el) return;
+      if (el.matches("#draft,#send-mail")) return send("email");
+      if (el.matches("#chat,#send-chat")) return send("whatsapp");
       const href = el.getAttribute("href") || "";
       const card = el.closest(".published-card");
       if (card) return send(ids[[...document.querySelectorAll(".published-card")].indexOf(card)]);

@@ -105,7 +105,7 @@ import { enquiryCheck } from "./enquiry-check.js";
       data.email,
     ].join("\n");
     find("#summary").textContent = body;
-    find("#send-mail").href =
+    const mail =
       document.querySelector("#contact .email").href +
       "?subject=" +
       encodeURIComponent(subject) +
@@ -113,7 +113,8 @@ import { enquiryCheck } from "./enquiry-check.js";
       encodeURIComponent(body);
     const chat = new URL(document.querySelector('#contact a[href^="https://wa.me/"]').href);
     chat.searchParams.set("text", body);
-    find("#send-chat").href = chat.href;
+    find("#send-mail").onclick = () => location.assign(mail);
+    find("#send-chat").onclick = () => window.open(chat.href, "_blank", "noopener,noreferrer");
     display(true);
   });
   find("#edit-message").onclick = () => display(false);
@@ -170,6 +171,7 @@ import { enquiryCheck } from "./enquiry-check.js";
       find("#enquiry-title").firstChild.textContent = "Enquiry received";
       find("#reference").textContent = result.ref;
       find("#receipt").hidden = false;
+      document.dispatchEvent(new Event("av:saved"));
       dialog.scrollTop = 0;
       find("#enquiry-title").focus({ preventScroll: true });
     } catch {
@@ -191,7 +193,7 @@ import { enquiryCheck } from "./enquiry-check.js";
     drafts.clear();
     active = null;
     find("#summary").textContent = "";
-    for (const link of dialog.querySelectorAll("#send-chat, #send-mail")) link.removeAttribute("href");
+    for (const link of dialog.querySelectorAll("#send-chat, #send-mail")) link.onclick = null;
     if (location.hash === "#enquiry") {
       history.replaceState(history.state, "", location.pathname + location.search + "#contact");
       document.querySelector("#contact [data-enquiry]").focus();

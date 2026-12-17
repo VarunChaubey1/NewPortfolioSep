@@ -18,7 +18,7 @@
       property="og:description"
     />
     <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Varun Chaubey, Power BI Developer and BI Engineer">
-    <script src="/measure.js" defer></script><meta name="twitter:card" content="summary_large_image">
+    <script src="/measure.js?v=ga1" defer></script><meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Varun Chaubey — Power BI Developer &amp; BI Engineer | Microsoft Fabric">
 <meta name="twitter:description" content="Explore Varun Chaubey’s Power BI dashboards, Microsoft Fabric pipelines and reporting automation. Available for BI roles, freelance projects and online training.">
 <meta name="twitter:image" content="https://www.analystvarun.com/share.png">
@@ -46,14 +46,15 @@
     <script defer src="portfolio.js"></script>
     <script defer src="scene.js"></script>
     <script defer src="analytics.js"></script>
-    <script defer src="report.js"></script>
+    <script defer src="report.js?v=ga1"></script>
     <link rel="stylesheet" href="cinema.css" />
     <script src="cinema.js" defer></script>
     <link rel="stylesheet" href="recruiter.css" />
     <script defer src="recruiter.js"></script>
     <link rel="stylesheet" href="enquiry.css" />
-    <script type="module" src="enquiry.js"></script>
-  <link rel="stylesheet" href="studio.css"><script defer src="studio.js"></script><link rel="stylesheet" href="profile.css"></head>
+    <script type="module" src="enquiry.js?v=ga1"></script>
+  <link rel="stylesheet" href="studio.css"><script defer src="studio.js"></script><link rel="stylesheet" href="profile.css"><link rel="stylesheet" href="/ga.css"><script defer src="/ga.js"></script>
+</head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
     <div aria-hidden="true" class="intro-v3" id="intro-v3">
@@ -784,8 +785,8 @@
               <span class="tiny">Pricing</span><output id="fee" aria-live="polite"></output>
               <p id="scope-detail"></p>
               <div class="switch">
-                <a id="draft" class="pill hot">Draft email</a
-                ><a id="chat" class="pill" target="_blank" rel="noopener">WhatsApp</a
+                <button type="button" id="draft" class="pill hot">Draft email</button
+                ><button type="button" id="chat" class="pill">WhatsApp</button
                 ><button
                   type="button"
                   class="pill"
@@ -922,7 +923,7 @@
             ></a>
           </div>
           <div class="foot">
-            <span><a href="/library">DAX library &amp; notes →</a> · <a href="/privacy">Privacy</a> · © 2026 Varun Chaubey · BI Engineering</span><a href="#home">Back to top ↑</a>
+            <span><a href="/library">DAX library &amp; notes →</a> · <a href="/privacy">Privacy</a> · <button id="ga-settings" type="button">Cookie settings</button> · © 2026 Varun Chaubey · BI Engineering</span><a href="#home">Back to top ↑</a>
           </div>
         </div>
       </section>
@@ -1054,8 +1055,8 @@
         </form>
         <p class="notice">Or send it yourself through an app</p>
         <div class="delivery">
-          <a id="send-mail" class="pill">Open email app</a>
-          <a id="send-chat" class="pill" target="_blank" rel="noopener noreferrer">Open WhatsApp</a>
+          <button type="button" id="send-mail" class="pill">Open email app</button>
+          <button type="button" id="send-chat" class="pill">Open WhatsApp</button>
         </div>
         <p class="notice">
           If your app doesn't open or cuts off the text, copy the message and email it to
