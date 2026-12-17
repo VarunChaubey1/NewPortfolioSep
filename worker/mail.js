@@ -9,14 +9,23 @@ export async function scheduled(event, env) {
   );
   if (new Date(now * 1000).getUTCMinutes() === 0)
     await env.DB.prepare("DELETE FROM activity WHERE day < date('now','-30 days')").run();
-  if (!env.RESEND_API_KEY || !env.MAIL_FROM || !env.SITE_URL) return;
-  await Promise.all([notifyOwner(env, now), acknowledge(env, now)]);
+  await deliver(env);
 }
-async function notifyOwner(env, now) {
+
+// With no target, cron picks the oldest due message per channel.
+// Both paths acquire the same atomic 90-second lease before calling Resend.
+export async function deliver(env, target = null) {
+  const now = Math.floor(Date.now() / 1000);
+  if (!env.RESEND_API_KEY || !env.MAIL_FROM || !env.SITE_URL) return;
+  await Promise.all([notifyOwner(env, now, target), acknowledge(env, now, target)]);
+}
+async function notifyOwner(env, now, target) {
   const lead = await env.DB.prepare(
-    "UPDATE leads SET due=? WHERE ref=(SELECT ref FROM leads WHERE delivery IN ('Queued','Retrying') AND due<=? ORDER BY created LIMIT 1) RETURNING ref,attempts",
+    target === null
+      ? "UPDATE leads SET due=? WHERE ref=(SELECT ref FROM leads WHERE delivery IN ('Queued','Retrying') AND due<=? ORDER BY created LIMIT 1) RETURNING ref,attempts"
+      : "UPDATE leads SET due=? WHERE ref=? AND delivery='Queued' AND due<=? RETURNING ref,attempts",
   )
-    .bind(now + 90, now)
+    .bind(now + 90, ...(target === null ? [now] : [target, now]))
     .first();
   if (!lead) return;
   const { ref, attempts } = lead;
@@ -45,11 +54,13 @@ async function notifyOwner(env, now) {
 }
 
 // Only enquiries submitted with delivery configured qualify for confirmation.
-async function acknowledge(env, now) {
+async function acknowledge(env, now, target) {
   const lead = await env.DB.prepare(
-    "UPDATE leads SET retry_at=? WHERE ref=(SELECT ref FROM leads WHERE acknowledgement IN ('Queued','Retrying') AND retry_at<=? ORDER BY created LIMIT 1) RETURNING ref,body,retries",
+    target === null
+      ? "UPDATE leads SET retry_at=? WHERE ref=(SELECT ref FROM leads WHERE acknowledgement IN ('Queued','Retrying') AND retry_at<=? ORDER BY created LIMIT 1) RETURNING ref,body,retries"
+      : "UPDATE leads SET retry_at=? WHERE ref=? AND acknowledgement='Queued' AND retry_at<=? RETURNING ref,body,retries",
   )
-    .bind(now + 90, now)
+    .bind(now + 90, ...(target === null ? [now] : [target, now]))
     .first();
   if (!lead) return;
   let state = lead.retries < 5 ? "Retrying" : "Failed";

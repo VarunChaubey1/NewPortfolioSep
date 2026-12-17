@@ -1,5 +1,5 @@
 import { record, stats, content, home, resume, upload } from "./studio.js";
-import { scheduled } from "./mail.js";
+import { scheduled, deliver } from "./mail.js";
 const encoder = new TextEncoder();
 const reply = (data, status = 200, headers = {}) =>
   Response.json(data, {
@@ -62,7 +62,7 @@ async function parse(request) {
   }
   return new Response(new Blob(chunks)).json().catch(() => null);
 }
-async function api(request, env, url) {
+async function api(request, env, url, ctx) {
   if (!env.ADMIN_KEY || env.ADMIN_KEY.length < 32) return fail(503);
   const path = url.pathname,
     post = request.method === "POST";
@@ -139,6 +139,8 @@ async function api(request, env, url) {
       ),
       sql("SELECT ref FROM leads WHERE fingerprint=? ORDER BY created DESC LIMIT 1", fp),
     ]);
+    // Only the request that inserted the row starts delivery. Cron recovers interrupted work.
+    if (found.results[0].ref === ref) ctx.waitUntil(deliver(env, ref));
     return reply(found.results[0], 201);
   }
   if (path.startsWith("/api/private/")) {
@@ -203,7 +205,7 @@ async function api(request, env, url) {
 }
 export default {
   scheduled,
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
     if (url.hostname === "analystvarun.com" && url.pathname === "/") {
       url.hostname = "www.analystvarun.com";
@@ -214,7 +216,7 @@ export default {
     if (url.pathname === "/Varun-Chaubey-Resume.pdf") return resume(request, env);
     if (!url.pathname.startsWith("/api/")) return env.ASSETS.fetch(request);
     try {
-      return await api(request, env, url);
+      return await api(request, env, url, ctx);
     } catch {
       return fail(503);
     }
