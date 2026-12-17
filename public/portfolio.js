@@ -171,12 +171,13 @@
       }),
   );
   $("#copy").onclick = async () => {
+    const address = $("#contact .email").href.slice("mailto:".length);
     try {
-      await navigator.clipboard.writeText("varunchaubey34@gmail.com");
+      await navigator.clipboard.writeText(address);
       $("#copy").textContent = "Copied ✓";
     } catch {
       const t = document.createElement("textarea");
-      t.value = "varunchaubey34@gmail.com";
+      t.value = address;
       document.body.append(t);
       t.select();
       let ok = document.execCommand("copy");

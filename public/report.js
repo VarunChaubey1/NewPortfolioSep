@@ -84,7 +84,7 @@
         ".\n" +
         $("#brief").value.trim(),
     );
-    $("#draft").href = "mailto:varunchaubey34@gmail.com?subject=BI%20project%20enquiry&body=" + text;
+    $("#draft").href = $("#contact .email").href + "?subject=BI%20project%20enquiry&body=" + text;
     $("#chat").href = "https://wa.me/919473733774?text=" + text;
   }
   $("#estimate").oninput = quote;
