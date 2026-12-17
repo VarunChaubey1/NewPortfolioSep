@@ -46,12 +46,13 @@
     <script defer src="portfolio.js"></script>
     <script defer src="scene.js"></script>
     <script defer src="analytics.js"></script>
-    <script defer src="report.js?v=ga1"></script>
+    <script defer src="report.js?v=draft1"></script>
     <link rel="stylesheet" href="cinema.css" />
     <script src="cinema.js" defer></script>
     <link rel="stylesheet" href="recruiter.css" />
     <script defer src="recruiter.js"></script>
     <link rel="stylesheet" href="enquiry.css" />
+    <link rel="stylesheet" href="/draft.css" />
     <script type="module" src="enquiry.js?v=ga1"></script>
   <link rel="stylesheet" href="studio.css"><script defer src="studio.js"></script><link rel="stylesheet" href="profile.css"><link rel="stylesheet" href="/ga.css?v=stats3"><script defer src="/ga.js?v=stats3"></script>
 </head>
@@ -785,7 +786,7 @@
               <span class="tiny">Pricing</span><output id="fee" aria-live="polite"></output>
               <p id="scope-detail"></p>
               <div class="switch">
-                <button type="button" id="draft" class="pill hot">Draft email</button
+                <button type="button" id="draft" aria-haspopup="dialog" aria-controls="quote-email" class="pill hot">Draft email</button
                 ><button type="button" id="chat" class="pill">WhatsApp</button
                 ><button
                   type="button"
@@ -928,6 +929,23 @@
         </div>
       </section>
     </main><a class="totop" href="#home" aria-label="Back to top" hidden>↑</a>
+    <dialog id="quote-email" aria-labelledby="quote-title">
+      <div class="dialogtop">
+        <span class="tiny">Request a quote</span>
+        <button type="button" id="quote-close" aria-label="Close email draft" autofocus>×</button>
+      </div>
+      <h2 id="quote-title">Your email draft<span>.</span></h2>
+      <p>To <strong id="quote-to"></strong></p>
+      <p>Subject <strong id="quote-subject">BI project enquiry</strong></p>
+      <pre id="quote-body" tabindex="0" aria-label="Email message"></pre>
+      <div class="quote-actions">
+        <button type="button" class="pill hot" id="quote-gmail">Open Gmail</button>
+        <button type="button" class="pill" id="quote-outlook">Open Outlook</button>
+        <button type="button" class="pill" id="quote-app">Open email app</button>
+        <button type="button" class="pill" id="quote-copy">Copy message</button>
+      </div>
+      <p id="quote-status" role="status"></p>
+    </dialog>
     <dialog id="enquiry" aria-labelledby="enquiry-title">
       <div class="dialogtop">
         <span class="kicker" id="step">01 / Enquiry details</span>
