@@ -1,5 +1,12 @@
 (() => {
   if (navigator.doNotTrack === "1" || navigator.globalPrivacyControl) return;
+  const page = new URL(document.querySelector('link[rel="canonical"]').href).pathname.slice(1) || "home";
+  let disabled = false;
+  function optedOut() {
+    try { return localStorage.getItem("av.stats.off") === "1"; }
+    catch { return disabled; }
+  }
+  addEventListener("av:stats", e => { disabled = e.detail; });
   const ref = document.referrer ? new URL(document.referrer).hostname : "";
   const source = !ref
     ? "Direct"
@@ -20,15 +27,26 @@
       ? "Tablet"
       : "Desktop";
   function send(action, seconds) {
+    if (disabled || optedOut()) return;
     fetch("/api/activity", {
       method: "POST",
       credentials: "omit",
       keepalive: true,
       headers: { "Content-Type": "application/json", "X-Portfolio": "1" },
-      body: JSON.stringify({ action, source, device, seconds }),
+      body: JSON.stringify({ action, page, source, device, seconds }),
     }).catch(() => {});
   }
   send("view");
+  let halfway = false;
+  document.addEventListener("scroll", () => {
+    if (halfway || scrollY <= 0) return;
+    const distance = document.documentElement.scrollHeight - innerHeight;
+    if (distance > 0 && scrollY >= distance / 2) {
+      halfway = true;
+      send("halfway");
+    }
+  }, { passive: true });
+  document.addEventListener("av:report", () => send("viewer"));
   let start = document.hidden ? null : performance.now();
   function flush() {
     if (start !== null) {
@@ -53,6 +71,8 @@
       if (!el) return;
       if (el.matches("#draft,#send-mail")) return send("email");
       if (el.matches("#chat,#send-chat")) return send("whatsapp");
+      if (el.matches('a[download][href$="Varun-Chaubey-Resume.pdf"]')) return send("download");
+      if (el.matches('a[href$="Varun-Chaubey-Resume.pdf"]')) return send("preview");
       const href = el.getAttribute("href") || "";
       const card = el.closest(".published-card");
       if (card) return send(ids[[...document.querySelectorAll(".published-card")].indexOf(card)]);
@@ -69,7 +89,6 @@
         return;
       }
       for (const [part, key] of Object.entries({
-        "Resume.pdf": "resume",
         "dax-cheatsheet.pdf": "dax",
         "linkedin.com": "linkedin",
         "github.com": "github",

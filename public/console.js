@@ -101,13 +101,19 @@ const dashboard = (() => {
       const sum = (k) => data.days.reduce((a, b) => a + b[k], 0);
       const hit = (k) => data.actions.find((x) => x.label === k)?.n || 0;
       const total = elem("div", null, "totals");
-      const leads = state.leads.filter(
-        (x) => new Date(x.created * 1000).toISOString().slice(0, 10) >= date(days - 1),
-      );
+      const pageNames = {
+        home: "Homepage", library: "Library", "atm-analytics": "ATM",
+        "election-analysis": "Election", "restaurant-analytics": "Zomato",
+        "education-recruitment": "Education", unknown: "Earlier views · page unknown"
+      };
       for (const [title, num] of [
         ["Daily visitors · sum", sum("visitors")],
-        ["Résumé clicks", hit("resume")],
-        ["Enquiries", leads.length],
+        ["Page views", sum("n")],
+        ["Dashboard opens", hit("viewer")],
+        ["Résumé downloads · clicks", hit("download")],
+        ["Email clicks", hit("email")],
+        ["WhatsApp clicks", hit("whatsapp")],
+        ["Saved enquiries", data.enquiries[0].n],
         ["Open follow-ups", state.leads.filter((l) => l.followup && l.status !== "Closed").length],
       ]) {
         const a = panel(title);
@@ -139,6 +145,7 @@ const dashboard = (() => {
       const regions = new Intl.DisplayNames(["en"], { type: "region" });
       const list = (map) => Object.entries(map).map(([k, label]) => ({ label, n: hit(k) }));
       group.append(
+        bars("Page views by page", data.pages.map(x => ({ ...x, label: pageNames[x.label] || "Unknown" }))),
         bars("Traffic sources", data.sources),
         bars(
           "Countries",
@@ -156,7 +163,9 @@ const dashboard = (() => {
           "Actions",
           list({
             recruiter: "Recruiter view",
-            resume: "Résumé",
+            preview: "Résumé preview",
+            download: "Résumé download",
+            ...(hit("resume") ? { resume: "Earlier résumé clicks" } : {}),
             enquiry: "Enquiry form",
             linkedin: "LinkedIn",
             github: "GitHub",
@@ -171,12 +180,14 @@ const dashboard = (() => {
       const time = data.actions.find((x) => x.label === "time")?.seconds || 0;
       engagement.append(
         elem("h2", sum("n") ? Math.round(time / sum("n")) + "s per view" : "No views yet"),
-        elem("p", "Estimated visible time from browsers that reported it. Follow-ups count all open dates."),
+        row("Scrolled halfway", hit("halfway")),
+        row("Dashboard opens", hit("viewer")),
+        elem("p", "Time counts when the page is visible. Scroll counts once per load. New metrics start with this update. Follow-ups include all dates."),
       );
       group.append(engagement);
       $("charts").append(total, trend, group);
       $("report-note").textContent =
-        "UTC · Daily visitors are estimates. Repeat visits on different days count again. Shared networks may group people together.";
+        "UTC · Cookieless site counts include visitors who decline Google cookies, except those who opt out of site statistics or use DNT or GPC. Daily visitor estimates reset each day and may group shared networks. Saved enquiries count inbox records independently.";
     } catch (e) {
       if (current === version) $("report-note").textContent = e.message;
     }

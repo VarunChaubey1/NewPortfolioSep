@@ -1,4 +1,6 @@
+const pages = ["home", "library", "atm-analytics", "election-analysis", "restaurant-analytics", "education-recruitment"];
 const actions = [
+  "halfway", "viewer", "download", "preview",
   "view",
   "time",
   "resume",
@@ -38,7 +40,7 @@ export async function record(request, raw, sql, digest, reply, fail) {
     "INSERT INTO activity VALUES(?,?,?,?,?,?,?)",
     day,
     visitor,
-    raw.action,
+    raw.action === "view" && pages.includes(raw.page) ? "view:" + raw.page : raw.action,
     nice(sources, raw.source),
     country,
     device,
@@ -48,22 +50,24 @@ export async function record(request, raw, sql, digest, reply, fail) {
 }
 export async function stats(db, days) {
   const start = new Date(Date.now() - (days - 1) * 86400000).toISOString().slice(0, 10);
-  const queries = ["day", "source", "country", "device", "action"].map((col) =>
+  // Keep legacy views in the totals without guessing their page.
+  const view = "(action='view' OR action LIKE 'view:%')";
+  const queries = ["day", "source", "country", "device", "action", "page"].map((col) =>
     db
       .prepare(
         "SELECT " +
-          col +
+          (col === "page" ? "CASE WHEN action='view' THEN 'unknown' ELSE substr(action,6) END" :
+            col === "action" ? "CASE WHEN " + view + " THEN 'view' ELSE action END" : col) +
           " AS label, count(*) AS n,count(distinct visitor) AS visitors,sum(seconds) AS seconds FROM activity WHERE day>=? " +
-          (col === "action" ? "" : "AND action='view' ") +
-          "GROUP BY " +
-          col +
-          " ORDER BY n DESC",
+          (col === "action" ? "" : "AND " + view + " ") +
+          "GROUP BY label ORDER BY n DESC",
       )
       .bind(start),
   );
+  queries.push(db.prepare("SELECT count(*) AS n FROM leads WHERE created >= unixepoch(?)").bind(start));
   const rows = await db.batch(queries);
   return Object.fromEntries(
-    ["days", "sources", "countries", "devices", "actions"].map((k, i) => [k, rows[i].results]),
+    ["days", "sources", "countries", "devices", "actions", "pages", "enquiries"].map((k, i) => [k, rows[i].results]),
   );
 }
 export async function content(db) {
