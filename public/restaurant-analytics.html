@@ -65,14 +65,11 @@
     <div class="two">
       <img alt="Power BI dashboard showing Zomato restaurant counts by city, cuisine and rating" decoding="async" srcset="images/report2-small.webp 640w, images/report2.webp 1200w" sizes="(max-width: 800px) 94vw, 50vw" src="images/report2.jpg" />
       <article class="panel">
-        <small>Business question</small>
-        <h2>Which cuisines stand out in each city?</h2>
-        <p>
-          Explore restaurant mix, ratings and reviews by location. Compare the number of restaurants alongside
-          their average rating.
-        </p>
+        <small>Food and dining / Case study</small>
+        <h2>Which cities offer the widest choice of cuisines?</h2>
+        <p>Compare cities in the Zomato dataset by the variety of cuisines on offer. Check restaurant counts and ratings alongside variety to understand each market.</p>
         <small>Try this comparison</small>
-        <p>Select one city before comparing cuisines so the geographic mix stays consistent.</p>
+        <p>Select India, compare New Delhi and Gurgaon, then filter to a single cuisine and see how many restaurants remain in each city.</p>
         <a
           href="https://app.powerbi.com/view?r=eyJrIjoiMDBiMzA2NWItNjE5My00NWRmLWIxZmMtOThiMGRhNjJkZTY0IiwidCI6ImYzMjM4N2U3LTY3NWMtNDZjNS05MTZjLWNlNTNiMzIwMzU0ZiIsImMiOjEwfQ%3D%3D"
           target="_blank"
@@ -81,6 +78,43 @@
         ><a href="/#contact">Discuss a project →</a>
       </article>
     </div>
+    <section class="study" aria-labelledby="finding">
+      <figure>
+        <figcaption>Cuisine counts by city</figcaption>
+        <dl>
+          <div class="bar-row"><dt>New Delhi</dt><dd><span aria-hidden="true" style="width:100.000%"></span>144</dd></div>
+          <div class="bar-row"><dt>Gurgaon</dt><dd><span aria-hidden="true" style="width:82.639%"></span>119</dd></div>
+          <div class="bar-row"><dt>Noida</dt><dd><span aria-hidden="true" style="width:57.639%"></span>83</dd></div>
+          <div class="bar-row"><dt>Faridabad</dt><dd><span aria-hidden="true" style="width:34.028%"></span>49</dd></div>
+        </dl>
+        <p>Source — Power BI preview above. Values reflect the filters shown.</p>
+      </figure>
+      <div>
+        <small>What stands out</small>
+        <h2 id="finding"><strong>25</strong> more cuisines in New Delhi than Gurgaon</h2>
+        <p>New Delhi shows 144 cuisines against 119 in Gurgaon. The India view contains 8,652 restaurants and 165 cuisines. A cuisine can appear in several cities, so adding the city counts would overstate the total.</p>
+        <h3>Next step</h3>
+        <p>For a restaurant launch, narrow the comparison to the target cuisine. Compare the number of competing listings and the distribution of ratings. The listing count alone cannot tell us how many customers will order.</p>
+      </div>
+      <div>
+        <small>Suggested data model</small>
+        <h2>One restaurant, many cuisines</h2>
+        <p>Standardise city names and keep one country record per country code. Split cuisine lists into a table with one row per restaurant and cuisine. Let city filters flow from restaurants to that table through the restaurant ID.</p>
+      </div>
+      <div>
+        <small>DAX example</small>
+        <h2>Cuisine count</h2>
+        <p>A cuisine served by 20 restaurants in one city still counts once. Count restaurants using their own distinct IDs to avoid counting a multi-cuisine venue twice.</p>
+        <details>
+          <summary>View example measure</summary>
+          <pre><code>Cuisine count =
+DISTINCTCOUNTNOBLANK(
+    'Restaurant Cuisine'[Cuisine ID]
+)</code></pre>
+          <p>This example uses illustrative table and column names for the suggested model.</p>
+        </details>
+      </div>
+    </section>
     <nav class="related" aria-label="Related Power BI work">
       <small>Explore more Power BI work</small>
       <a href="/education-recruitment">Student recruitment and commissions →</a>

@@ -499,3 +499,46 @@
 .desk .related small { flex-basis: 100%; }
 .desk .related a { padding-block: .5rem; }
 .desk .related a:hover { text-decoration: underline; }
+
+.desk .study {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem clamp(2rem, 5vw, 5rem);
+  margin-top: 2rem;
+  border-top: 1px solid var(--line);
+  padding-block: 2.5rem 1rem;
+}
+.study > * { min-width: 0; }
+.study figure {
+  margin: 0;
+  padding: clamp(1rem, 3vw, 2.25rem);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: linear-gradient(145deg, #281d16, #161514);
+  align-self: start;
+}
+.study figcaption { font-size: 1.25rem; font-weight: 600; }
+.study dl { margin: 2rem 0; }
+.study .bar-row { position: relative; margin-top: 1rem; padding-bottom: .85rem; }
+.study dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
+.study dt { float: left; }
+.study .bar-row::after, .study dd span {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 6px;
+  border-radius: 9px;
+  background: #ffffff14;
+}
+.study dd span { background: #ff8654; }
+.desk .study h2 { margin: .6rem 0 1rem; font-size: clamp(1.5rem, 2.3vw, 2rem); line-height: 1.15; }
+.study strong { display: block; color: #ff8654; font-size: 1.65em; letter-spacing: -.04em; }
+.study h3 { margin-top: 1.25rem; }
+.desk .study p { margin: .6rem 0 0; }
+.desk .study :is(figure, details) p { font-size: .86rem; }
+.study details { margin-top: 1rem; border-top: 1px solid var(--line); }
+.study summary { padding: .9rem 0; color: #ff9469; }
+.study pre { margin: 0; font: .85rem/1.6 var(--mono); }
+@media (max-width: 800px) {
+  .desk .study { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
+}

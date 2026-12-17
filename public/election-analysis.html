@@ -65,14 +65,11 @@
     <div class="two">
       <img alt="Power BI report of Uttar Pradesh Assembly votes by party, constituency and voting method" decoding="async" srcset="images/report1-small.webp 640w, images/report1.webp 1200w" sizes="(max-width: 800px) 94vw, 50vw" src="images/report1.jpg" />
       <article class="panel">
-        <small>Business question</small>
-        <h2>How did voting patterns vary by constituency?</h2>
-        <p>
-          Compare turnout, votes and candidate share within the same constituency. Separate postal votes from
-          general votes.
-        </p>
+        <small>Public data / Case study</small>
+        <h2>How close are the party vote counts?</h2>
+        <p>Compare parties within one Uttar Pradesh Assembly constituency. Keep postal and general votes separate when checking how the total was calculated.</p>
         <small>Try this comparison</small>
-        <p>Choose a constituency and compare the leading candidates against the local turnout.</p>
+        <p>Choose one constituency and leave the party filter on All. Compare the two largest bars, then check whether the vote cards reflect the same selection.</p>
         <a
           href="https://app.powerbi.com/view?r=eyJrIjoiZDgxYTcyNjQtNDI3Yi00OWJiLTlhZjgtYjIwOWFlZGY4Y2JhIiwidCI6ImYzMjM4N2U3LTY3NWMtNDZjNS05MTZjLWNlNTNiMzIwMzU0ZiIsImMiOjEwfQ%3D%3D"
           target="_blank"
@@ -81,6 +78,46 @@
         ><a href="/#contact">Discuss a project →</a>
       </article>
     </div>
+    <section class="study" aria-labelledby="finding">
+      <figure>
+        <figcaption>Votes shown in the party chart</figcaption>
+        <dl>
+          <div class="bar-row"><dt>SP</dt><dd><span aria-hidden="true" style="width:100.000%"></span>106,839</dd></div>
+          <div class="bar-row"><dt>BJP</dt><dd><span aria-hidden="true" style="width:96.757%"></span>103,374</dd></div>
+          <div class="bar-row"><dt>BSP</dt><dd><span aria-hidden="true" style="width:50.655%"></span>54,119</dd></div>
+        </dl>
+        <p>Source — Power BI preview above. Values reflect the filters shown.</p>
+      </figure>
+      <div>
+        <small>What stands out</small>
+        <h2 id="finding"><strong>3,465</strong> votes between SP and BJP</h2>
+        <p>The SP bar exceeds the BJP bar by 3,465 votes. The preview shows “All” in the constituency selector and “Agra Cantt.” on a separate card. The gap describes the bars shown here. It cannot establish a constituency winner.</p>
+        <h3>Next step</h3>
+        <p>Before reporting a result, confirm the election year and seat across all visuals. Reconcile postal and general votes with the exact total. Rounded values in millions can hide a narrow gap.</p>
+      </div>
+      <div>
+        <small>Suggested data model</small>
+        <h2>One result per candidate and constituency</h2>
+        <p>Keep election, constituency and party as separate filters. Store the electorate once per constituency and election so summing candidate rows cannot multiply the voter count.</p>
+      </div>
+      <div>
+        <small>DAX example</small>
+        <h2>Party vote share</h2>
+        <p>Use the party dimension for the chart and slicer. The denominator keeps the election and seat filters while including all parties. Include NOTA as a separate choice if it belongs in the total.</p>
+        <details>
+          <summary>View example measure</summary>
+          <pre><code>Party vote share =
+DIVIDE(
+    SUM(Results[Votes]),
+    CALCULATE(
+        SUM(Results[Votes]),
+        REMOVEFILTERS(Party)
+    )
+)</code></pre>
+          <p>This example uses illustrative table and column names for the suggested model.</p>
+        </details>
+      </div>
+    </section>
     <nav class="related" aria-label="Related Power BI work">
       <small>Explore more Power BI work</small>
       <a href="/restaurant-analytics">Zomato restaurant analysis →</a>

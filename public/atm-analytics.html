@@ -65,17 +65,11 @@
     <div class="two">
       <img alt="Power BI dashboard comparing ATM maintenance costs, monthly revenue and transaction volumes" decoding="async" srcset="images/report0-small.webp 640w, images/report0.webp 1200w" sizes="(max-width: 800px) 94vw, 50vw" src="images/report0.jpg" />
       <article class="panel">
-        <small>Business question</small>
-        <h2>Which ATMs deserve a closer look?</h2>
-        <p>
-          Compare transaction activity and cost by state, ATM type and machine. Drill into the cost breakdown
-          for a single ATM.
-        </p>
+        <small>Banking / Case study</small>
+        <h2>Which machines need a maintenance review?</h2>
+        <p>Compare the cost of keeping an ATM online with how often customers use it. A busy machine and a quiet one can have the same service bill.</p>
         <small>Try this comparison</small>
-        <p>
-          Start with a high-cost machine. Check whether its transaction volume justifies the maintenance
-          spend.
-        </p>
+        <p>Select December, choose a state and compare machines of the same type. Check uptime before interpreting low transaction volume.</p>
         <a
           href="https://app.powerbi.com/view?r=eyJrIjoiZGRlMDNkNjItZTg2Mi00ZjQyLTk5MjgtM2FmYTAwNWNhNTJjIiwidCI6ImYzMjM4N2U3LTY3NWMtNDZjNS05MTZjLWNlNTNiMzIwMzU0ZiIsImMiOjEwfQ%3D%3D"
           target="_blank"
@@ -84,6 +78,42 @@
         ><a href="/#contact">Discuss a project →</a>
       </article>
     </div>
+    <section class="study" aria-labelledby="finding">
+      <figure>
+        <figcaption>December revenue breakdown</figcaption>
+        <dl>
+          <div class="bar-row"><dt>Monthly revenue</dt><dd><span aria-hidden="true" style="width:100.000%"></span>143M</dd></div>
+          <div class="bar-row"><dt>MHA revenue</dt><dd><span aria-hidden="true" style="width:6.993%"></span>10M</dd></div>
+        </dl>
+        <p>Source — Power BI preview above. Values reflect the filters shown.</p>
+      </figure>
+      <div>
+        <small>What stands out</small>
+        <h2 id="finding"><strong>153M</strong> total ATM revenue</h2>
+        <p>The two revenue cards add up to 153M. Monthly revenue accounts for roughly 93.5% of that total. The overview also shows 94.8% average uptime and a 60.2% gross profit margin.</p>
+        <h3>Next step</h3>
+        <p>Compare cost per transaction across similar machines. If a machine has high unit costs and low uptime, review its outage history before deciding whether to move it.</p>
+      </div>
+      <div>
+        <small>Suggested data model</small>
+        <h2>One row per ATM per month</h2>
+        <p>Use an ATM table for state and machine type. Link it to monthly activity by ATM ID and filter activity by month. If there are several maintenance invoices, total them by machine and month before joining them to activity.</p>
+      </div>
+      <div>
+        <small>DAX example</small>
+        <h2>Cost per transaction</h2>
+        <p>This weights each transaction equally. A month with no transactions returns blank and needs a separate downtime check.</p>
+        <details>
+          <summary>View example measure</summary>
+          <pre><code>Cost per transaction =
+DIVIDE(
+    SUM('ATM Month'[Total Cost]),
+    SUM('ATM Month'[Transactions])
+)</code></pre>
+          <p>This example uses illustrative table and column names for the suggested model.</p>
+        </details>
+      </div>
+    </section>
     <nav class="related" aria-label="Related Power BI work">
       <small>Explore more Power BI work</small>
       <a href="/election-analysis">UP Assembly election results →</a>
