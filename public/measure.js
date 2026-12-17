@@ -1,12 +1,11 @@
 (() => {
   if (navigator.doNotTrack === "1" || navigator.globalPrivacyControl) return;
   const page = new URL(document.querySelector('link[rel="canonical"]').href).pathname.slice(1) || "home";
-  let disabled = false;
+  // Respect preferences saved by visitors on the previous banner.
   function optedOut() {
     try { return localStorage.getItem("av.stats.off") === "1"; }
-    catch { return disabled; }
+    catch { return false; }
   }
-  addEventListener("av:stats", e => { disabled = e.detail; });
   const ref = document.referrer ? new URL(document.referrer).hostname : "";
   const source = !ref
     ? "Direct"
@@ -27,7 +26,7 @@
       ? "Tablet"
       : "Desktop";
   function send(action, seconds) {
-    if (disabled || optedOut()) return;
+    if (optedOut()) return;
     fetch("/api/activity", {
       method: "POST",
       credentials: "omit",

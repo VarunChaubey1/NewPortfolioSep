@@ -63,26 +63,15 @@
   const box = document.createElement("aside");
   box.id = "ga-choice";
   box.setAttribute("aria-label","Analytics cookies");
-  box.innerHTML = '<strong>Google Analytics cookies</strong><p>Allow Google to measure visits and interactions? With either choice, this site counts visits and actions without cookies unless you opt out below. <a href="/privacy" target="_blank" rel="noopener">Privacy policy</a></p><label><input type="checkbox"> Opt out of cookieless site statistics</label><div><button type="button">Decline</button><button type="button">Allow</button></div>';
+  box.innerHTML = '<strong>Google Analytics cookies</strong><p>Allow Google to measure visits and interactions? This site also counts visits and actions without cookies, independently of your Google choice. <a href="/privacy" target="_blank" rel="noopener">Privacy policy</a></p><div><button type="button">Decline</button><button type="button">Allow</button></div>';
   document.body.append(box);
-  const optOut = box.querySelector("input");
-  function syncStats() {
-    try { optOut.checked = localStorage.getItem("av.stats.off") === "1"; } catch {}
-  }
-  syncStats();
   box.hidden = policy || !!read();
   settings.onclick = () => {
-    syncStats();
     box.hidden = false;
     box.querySelector("button").focus();
   };
   box.querySelectorAll("button").forEach((button, i) => {
     button.onclick = () => {
-      try {
-        if (optOut.checked) localStorage.setItem("av.stats.off", "1");
-        else localStorage.removeItem("av.stats.off");
-      } catch {}
-      dispatchEvent(new CustomEvent("av:stats", {detail: optOut.checked}));
       const choice = i ? "yes" : "no";
       try { localStorage.setItem(key, choice); } catch {}
       box.hidden = true;
@@ -91,10 +80,6 @@
     };
   });
   addEventListener("storage", e => {
-    if (e.key === "av.stats.off" || !e.key) {
-      syncStats();
-      dispatchEvent(new CustomEvent("av:stats", {detail: optOut.checked}));
-    }
     if (e.key === key || !e.key) {
       box.hidden = policy || !!read();
       window["ga-disable-" + id] = read() !== "yes";
