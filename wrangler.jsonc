@@ -6,7 +6,8 @@
   "routes": [{"zone_name":"analystvarun.com","pattern":"www.analystvarun.com/*"},{"zone_name":"analystvarun.com","pattern":"analystvarun.com/*"}],
   "preview_urls": false,
   "triggers": {"crons": ["*/5 * * * *"]},
-  "assets": { "directory": "./public", "binding": "ASSETS", "not_found_handling": "404-page", "run_worker_first": ["/", "/api/*","/Varun-Chaubey-Resume.pdf"] },
+  "build": { "command": "node build.mjs", "watch_dir": "public" },
+  "assets": { "directory": "./dist", "binding": "ASSETS", "not_found_handling": "404-page", "run_worker_first": ["/", "/api/*","/Varun-Chaubey-Resume.pdf"] },
   "d1_databases": [
     {"binding": "DB", "database_name": "analystvarun-enquiries", "database_id": "9b892931-7b60-492f-8775-b67b4b45e09e"}
   ],

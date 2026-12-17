@@ -4,6 +4,7 @@
     state = window.portfolioScene;
   const limited = navigator.connection?.saveData || navigator.deviceMemory <= 2;
   const smallScreen = matchMedia("(max-width: 800px)");
+  let resolution = 1, slowFrames = 0, fastFrames = 0;
   let sizeDirty = true,
     smooth = 0,
     drawOnce = true;
@@ -56,6 +57,8 @@
       for (const n of ["uModel", "uProj", "uScale", "uColor", "uMetal"])
         loc[n] = gl.getUniformLocation(program, n);
       gl.enable(gl.DEPTH_TEST);
+      // All meshes are closed with outward winding.
+      gl.enable(gl.CULL_FACE);
       gl.clearColor(0, 0, 0, 0);
       function mesh(vertices, indices) {
         const v = gl.createBuffer();
@@ -210,13 +213,17 @@
           1,
         ]);
       }
+      let bound;
       function draw(m, rot, scale, color, metal) {
-        gl.bindBuffer(gl.ARRAY_BUFFER, m.v);
-        gl.vertexAttribPointer(loc.pos, 3, gl.FLOAT, false, 24, 0);
-        gl.vertexAttribPointer(loc.norm, 3, gl.FLOAT, false, 24, 12);
-        gl.enableVertexAttribArray(loc.pos);
-        gl.enableVertexAttribArray(loc.norm);
-        gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, m.i);
+        if (bound !== m) {
+          bound = m;
+          gl.bindBuffer(gl.ARRAY_BUFFER, m.v);
+          gl.vertexAttribPointer(loc.pos, 3, gl.FLOAT, false, 24, 0);
+          gl.vertexAttribPointer(loc.norm, 3, gl.FLOAT, false, 24, 12);
+          gl.enableVertexAttribArray(loc.pos);
+          gl.enableVertexAttribArray(loc.norm);
+          gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, m.i);
+        }
         gl.uniformMatrix4fv(loc.uModel, false, rot);
         gl.uniform1f(loc.uScale, scale);
         gl.uniform3fv(loc.uColor, color);
@@ -227,7 +234,7 @@
         if (!sizeDirty) return;
         sizeDirty = false;
         let r = canvas.getBoundingClientRect(),
-          dpr = Math.min(devicePixelRatio || 1, limited ? 1 : smallScreen.matches ? 1.25 : 1.5),
+          dpr = Math.min(devicePixelRatio || 1, limited ? 1 : smallScreen.matches ? 1.25 : 1.5) * resolution,
           w = Math.max(1, Math.round(r.width * dpr)),
           h = Math.max(1, Math.round(r.height * dpr));
         if (canvas.width !== w || canvas.height !== h) {
@@ -541,6 +548,29 @@
   if (!gl) initSoftware();
   canvas.addEventListener("webglcontextlost", initSoftware);
 
+  // Draw the first frame under the intro, then wait until its opaque cover starts lifting.
+  const intro = $("#intro-v3");
+  let covered = true;
+  intro.addEventListener("animationstart", e => {
+    if (e.animationName === "intro-out") covered = false;
+  });
+  // Cancel the cover early if the visitor skips the intro.
+  intro.addEventListener("animationcancel", e => {
+    if (e.animationName === "intro-out") covered = false;
+  });
+  // Decrease pixel work only after sustained missed frames. Recover slowly to avoid oscillation.
+  function adapt(delta) {
+    if (software || delta > 250) return;
+    slowFrames = delta > 45 ? slowFrames + 1 : Math.max(0, slowFrames - 1);
+    fastFrames = delta < 36 ? fastFrames + 1 : 0;
+    if (slowFrames >= 8 && resolution > 0.75) {
+      resolution -= 0.125;
+    } else if (fastFrames >= 180 && resolution < 1) {
+      resolution += 0.125;
+    } else return;
+    slowFrames = fastFrames = 0;
+    sizeDirty = true;
+  }
   let last = 0,
     time = 0,
     visible = false,
@@ -554,11 +584,19 @@
   function frame(now) {
     queued = false;
     if (!visible || document.hidden) return;
-    const dt = Math.min(0.05, (now - last) / 1000);
-    if (!drawOnce && (state.paused || now - last < (software || limited || smallScreen.matches ? 32 : 15))) {
+    const elapsed = now - last;
+    const dt = Math.min(0.08, elapsed / 1000);
+    const moving = Math.abs(state.progress - smooth) > 0.001 ||
+      Math.abs(mouseX - mx) + Math.abs(mouseY - my) > 0.01;
+    const responsive = moving && !software && !limited && !smallScreen.matches;
+    const interval = responsive ? 15 : !moving && (limited || software || resolution < 1) ? 48 : 32;
+    if (covered && (!intro.classList.contains("play") || now > 1800)) covered = false;
+    if (!drawOnce && (state.paused || covered || elapsed < interval)) {
       schedule();
       return;
     }
+    // The frame cap itself should not cause a downgrade on 60 Hz screens.
+    if (!drawOnce && last && (interval < 48 || elapsed > 56)) adapt(elapsed);
     last = now;
     if (!state.paused) {
       time += dt;

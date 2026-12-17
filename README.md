@@ -1,6 +1,6 @@
 # AnalystVarun cinematic portfolio V12
 
-The Cloudflare deployment uses only `public/` for browser assets. Edit those files for the current site. The top-level HTML, legacy assets and SETUP.md belong to the previous GitHub Pages version. The main branch remains available for fallback.
+Edit `public/` for the current site. Wrangler runs `node build.mjs` to rebuild `dist/` from those sources before deployment. Run `npm ci` and `npm run build` to inspect the generated site locally. The build replaces the contents of `dist/` and generates cacheable assets under `dist/static/`. The top-level HTML, legacy assets and SETUP.md belong to the previous GitHub Pages version. The main branch remains available for fallback.
 
 ## Development
 
