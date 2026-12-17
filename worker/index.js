@@ -4,7 +4,7 @@ const encoder = new TextEncoder();
 const reply = (data, status = 200, headers = {}) =>
   Response.json(data, {
     status,
-    headers: { "Cache-Control": "private, no-store", ...headers },
+    headers: { "Cache-Control": "private, no-store", "X-Content-Type-Options": "nosniff", "X-Robots-Tag": "noindex", ...headers },
   });
 const fail = (status) => reply({ ok: false }, status);
 const cookie = (id, seconds) => ({
@@ -166,14 +166,14 @@ async function api(request, env, url) {
     if (post && path === "/api/private/content") {
       if (
         typeof raw.field !== "string" ||
-        !/^(availability|joining|testimonial|project[0-3]|client[0-2]|role[0-3]|price[0-8])$/.test(
+        !/^(availability|joining|testimonial|project[0-3]|client[0-2]|role[0-3]|quote[0-8])$/.test(
           raw.field,
         ) ||
         typeof raw.value !== "string" ||
-        raw.value.length > (raw.field === "availability" ? 45 : raw.field.startsWith("price") ? 24 : 360)
+        raw.value.length > (raw.field === "availability" ? 45 : raw.field.startsWith("client") ? 650 : 360)
       )
         return fail(400);
-      if (raw.value.trim())
+      if (raw.value.trim() || raw.field === "testimonial")
         await sql("INSERT OR REPLACE INTO content VALUES(?,?)", raw.field, raw.value.trim()).run();
       else await sql("DELETE FROM content WHERE field=?", raw.field).run();
       return reply({ ok: true });

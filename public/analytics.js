@@ -13,18 +13,38 @@
     addEventListener("pointerdown", clear, { once: true });
     addEventListener("keydown", clear, { once: true });
   }
-  const regions = ["North", "South", "West", "East"],
-    channels = ["Online", "Retail"],
-    months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-  const data = [];
-  for (let m = 0; m < 12; m++)
-    for (let r = 0; r < 4; r++)
-      for (let c = 0; c < 2; c++) {
-        const orders = 84 + ((m * 17 + r * 29 + c * 47) % 170) + m * 9;
-        const revenue = orders * (780 + ((m * 71 + r * 113 + c * 97) % 590));
-        const profit = Math.round(revenue * (0.22 + ((m + r * 2 + c) % 7) * 0.017));
-        data.push({ m, r: regions[r], c: channels[c], orders, revenue, profit });
+  let regions=[],channels=[],data=[]
+  const months=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"]
+  const resetData=()=>{
+    data=[];$("#calculated").hidden=true
+    $("#hint").textContent="Values stay in this browser tab."
+    $("#lab-breakdown").replaceChildren();$("#lab-trend").replaceChildren()
+  }
+  $("#paste").onreset=resetData
+  $("#rows").oninput=resetData
+  $("#paste").onsubmit=ev=>{
+    ev.preventDefault()
+    resetData()
+    const rows=$("#rows").value.trim().split(/\r?\n/)
+    for(let i=0;i<rows.length;i++){
+      const parts=rows[i].split("\t").map(s=>s.trim())
+      const [month,r,c,ord,rev,prof]=parts
+      if(parts.length!==6||parts.some(s=>!s)||!/^([1-9]|1[0-2])$/.test(month)||![r,c].every(s=>/^[\p{L}\p{N} ._&-]{1,36}$/u.test(s))||!/^\d+$/.test(ord)||![ord,rev,prof].every(n=>/^-?\d+(\.\d+)?$/.test(n)&&Math.abs(+n)<1e14)||+rev<0){
+        $("#hint").textContent="Check row "+(i+1)+". Use six tab-separated columns, month 1–12 and plain numeric amounts.";return
       }
+      data.push({m:+month-1,r,c,orders:+ord,revenue:+rev,profit:+prof})
+    }
+    const populate=(id,key,title)=>{
+      const items=[...new Set(data.map(x=>x[key]))]
+      $(id).replaceChildren(new Option(title,''),...items.map(n=>new Option(n,n)))
+      return items
+    }
+    regions=populate('#lab-region','r','All regions');channels=populate('#lab-channel','c','All channels')
+    $('#lab-period').value='all'
+    $('#calculated').hidden=false
+    $('#hint').textContent='Calculated from your entries only.'
+    update()
+  }
   const sum = (rows, k) => rows.reduce((a, x) => a + x[k], 0);
   const money = (n) =>
     "₹" +
@@ -40,18 +60,22 @@
       period = $("#lab-period").value;
     const rows = data.filter(
       (x) =>
-        (region === "all" || x.r === region) &&
-        (channel === "all" || x.c === channel) &&
+        (!region || x.r === region) &&
+        (!channel || x.c === channel) &&
         (period === "all" || Math.floor(x.m / 3) === +period),
     );
+    if(!rows.length){
+      for(const node of $$(".lab-kpi strong"))node.textContent="—"
+      $("#lab-trend").replaceChildren();$("#lab-trend").setAttribute('aria-label','No rows');$("#lab-breakdown").textContent="No rows match these filters.";$("#lab-rows").textContent="0 rows";return
+    }
     const rev = sum(rows, "revenue"),
       ord = sum(rows, "orders"),
       pr = sum(rows, "profit");
     $("#k-revenue").textContent = money(rev);
     $("#k-orders").textContent = fmt(ord);
-    $("#k-margin").textContent = (rev ? (100 * pr) / rev : 0).toFixed(1) + "%";
-    $("#k-aov").textContent = money(ord ? rev / ord : 0);
-    $("#lab-rows").textContent = rows.length + " aggregated demo rows";
+    $("#k-margin").textContent = rev?((100*pr)/rev).toFixed(1)+"%":"—";
+    $("#k-aov").textContent = ord?money(rev/ord):"—";
+    $("#lab-rows").textContent = rows.length + " rows included";
     const ms = months
       .map((label, m) => ({
         label,
@@ -61,7 +85,7 @@
           "revenue",
         ),
       }))
-      .filter((x) => period === "all" || Math.floor(x.m / 3) === +period);
+      .filter((x) => rows.some(row=>row.m===x.m));
     const top = Math.max(...ms.map((x) => x.v), 1) * 1.12,
       x = (i) => 48 + i * (470 / Math.max(1, ms.length - 1)),
       y = (v) => 191 - (v / top) * 166;
@@ -70,7 +94,7 @@
       '<defs><linearGradient id="lab-grad" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ff7849" stop-opacity=".32"/><stop offset="1" stop-color="#ff7849" stop-opacity="0"/></linearGradient></defs>';
     for (let i = 0; i < 4; i++) {
       const v = (top * i) / 3;
-      out += `<line x1="48" y1="${y(v)}" x2="518" y2="${y(v)}" stroke="#ffffff15"/><text x="42" y="${y(v) + 4}" fill="#a6a39b" font-size="10" text-anchor="end">${(v / 1e5).toFixed(1)}L</text>`;
+      out += `<line x1="48" y1="${y(v)}" x2="518" y2="${y(v)}" stroke="#ffffff15"/><text x="42" y="${y(v) + 4}" fill="#a6a39b" font-size="10" text-anchor="end">${money(v)}</text>`;
     }
     out += `<polygon points="48,191 ${points} ${x(ms.length - 1)},191" fill="url(#lab-grad)"/><polyline points="${points}" stroke="#ff8c64" stroke-width="2.8" fill="none" stroke-linejoin="round"/>`;
     ms.forEach(
@@ -80,7 +104,7 @@
     $("#lab-trend").innerHTML = out;
     $("#lab-trend").setAttribute(
       "aria-label",
-      "Monthly demo revenue: " + ms.map((x) => x.label + " " + money(x.v)).join(", "),
+      "Monthly revenue: " + ms.map((x) => x.label + " " + money(x.v)).join(", "),
     );
     $("#lab-breakdown").innerHTML = regions
       .map((r) => {
@@ -89,21 +113,20 @@
             "revenue",
           ),
           pct = rev ? (100 * v) / rev : 0;
-        return `<div><div class="line-label"><span>${r}</span><span>${money(v)} · ${pct.toFixed(0)}%</span></div><div class="lab-track"><div class="lab-fill" style="width:${pct}%"></div></div></div>`;
+        return `<div><div class="line-label"><span>${r.replaceAll("&","&amp;")}</span><span>${money(v)} · ${pct.toFixed(0)}%</span></div><div class="lab-track"><div class="lab-fill" style="width:${pct}%"></div></div></div>`;
       })
       .join("");
   }
   $$(".lab-controls select").forEach((x) => x.addEventListener("change", update));
   $("#lab-reset").onclick = () => {
-    $$(".lab-controls select").forEach((x) => (x.value = "all"));
+    $$(".lab-controls select").forEach((x) => (x.selectedIndex = 0));
     update();
   };
-  update();
   const stack = [
     [
       "SQL",
       "Reliable source queries and transformed relational data for analytics.",
-      ["PostgreSQL", "MySQL", "Query optimization"],
+      ["PostgreSQL", "SQL Server", "Query optimization"],
     ],
     [
       "Python / ETL",

@@ -4,7 +4,7 @@
   const cards = all(".live-grid article"),
     modal = $("#education-dialog"),
     frame = $("#education-frame");
-  let current = 0;
+  let current = 0, waitTimer;
   const educationNote = modal.querySelector(".edu-note").textContent;
   function show(i) {
     current = (i + cards.length) % cards.length;
@@ -15,18 +15,29 @@
       ? educationNote
       : card.querySelector("p").textContent;
     modal.querySelector(".edu-footer a").href = url;
+    clearTimeout(waitTimer);
+    $("#loading").textContent = "Connecting to Power BI…";
     $("#loading").hidden = false;
+    waitTimer = setTimeout(() => {
+      $("#loading").hidden = true;
+      modal.querySelector(".edu-footer span").textContent =
+        "Still loading? Open the report in a new tab or try another network.";
+    }, 15000);
     frame.src = url;
     if (!modal.open) modal.showModal();
     modal.scrollTop = 0;
   }
   frame.onload = () => {
+    clearTimeout(waitTimer);
+    modal.querySelector(".edu-footer span").textContent =
+      "If the embedded viewer does not load, use the direct link.";
     $("#loading").hidden = true;
   };
   $("#next").onclick = () => show(current + 1);
   $("#prev").onclick = () => show(current - 1);
   $("#education-close").onclick = () => modal.close();
   modal.onclose = () => {
+    clearTimeout(waitTimer);
     frame.removeAttribute("src");
     modal.classList.remove("wide");
     $("#expand").textContent = "Full screen";
@@ -47,6 +58,7 @@
       open.textContent = "Explore dashboard";
       group.append(open, link);
     }
+    open.setAttribute("aria-label", open.textContent.trim() + " · " + card.querySelector("h3").textContent);
     open.setAttribute("aria-haspopup", "dialog");
     open.onclick = () => show(i);
   });
@@ -64,7 +76,7 @@
   const plans = all(".plan");
   function quote() {
     const plan = plans[$("#scope").selectedIndex];
-    $("#fee").textContent = plan.querySelector("strong").textContent;
+    $("#fee").textContent = "Request a Quote";
     $("#scope-detail").textContent = plan.querySelector("p").textContent;
     const text = encodeURIComponent(
       "Hi Varun, I would like to discuss a " +

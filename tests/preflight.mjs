@@ -1,0 +1,32 @@
+import assert from "node:assert/strict";
+const origin = "http://localhost:8787";
+const get = path => fetch(origin + path);
+const admin = await get("/admin");
+assert.match(admin.headers.get("content-security-policy"), /frame-ancestors 'none'/);
+assert.match(admin.headers.get("cache-control"), /no-store/);
+assert.equal((await get("/missing-portfolio-page")).status, 404);
+const headers = { "Content-Type": "application/json", "X-Portfolio": "1" };
+function post(path, body) {
+  return fetch(origin + "/api/" + path, {method:"POST", headers, body:JSON.stringify(body)});
+}
+const login = await post("login", {key:process.env.ADMIN_KEY});
+assert.equal(login.status, 200);
+const session = login.headers.get("set-cookie");
+for (const attr of ["Secure","HttpOnly","SameSite=Lax"]) assert.ok(session.includes(attr));
+headers.Cookie = session.split(";")[0];
+const setField = (field,value) => post("private/content",{field,value});
+const home = async () => (await get("/")).text();
+const original = await home();
+assert.equal((await setField("client1","A".repeat(500))).status,200);
+assert.ok((await home()).includes("A".repeat(500)));
+assert.equal((await setField("client1","")).status,200);
+assert.equal((await setField("quote0","Discuss scope")).status,200);
+assert.ok((await home()).includes('>Discuss scope</button>'));
+assert.equal((await setField("quote0","")).status,200);
+assert.equal((await setField("testimonial","")).status,200);
+assert.ok(!(await home()).includes("Prem Gill"));
+const text = original.match(/data-edit="testimonial">([^<]+)/)[1];
+assert.equal((await setField("testimonial",text)).status,200);
+assert.ok((await home()).includes(text));
+assert.equal((await post("private/logout",{})).status,200);
+console.log("Local CMS, cookies, admin headers and 404 passed.");

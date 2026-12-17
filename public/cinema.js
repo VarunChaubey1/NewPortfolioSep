@@ -269,7 +269,7 @@
     function resize() {
       w = cv.clientWidth;
       h = cv.clientHeight;
-      const d = Math.min(devicePixelRatio || 1, 1.5);
+      const d = Math.min(devicePixelRatio || 1, innerWidth <= 800 ? 1.15 : 1.5);
       cv.width = Math.round(w * d);
       cv.height = Math.round(h * d);
       ctx.setTransform(d, 0, 0, d, 0, 0);
@@ -283,7 +283,7 @@
       token = 0;
       if (!active) return;
       const dt = now - last;
-      if (dt > 42 || !last || off()) {
+      if (dt > (innerWidth <= 800 ? 60 : 42) || !last || off()) {
         if (!off() && last) t += Math.min(100, dt) * 0.001;
         last = now;
         ctx.clearRect(0, 0, w, h);

@@ -14,13 +14,13 @@ const dashboard = (() => {
   const names = {
     availability: "Hero availability",
     joining: "Recruiter joining time",
-    testimonial: "Authorised testimonial",
+    testimonial: "Prem Gill · approved quote",
   };
   for (const [prefix, titles] of Object.entries({
     project: ["ATM", "Elections", "Zomato", "Education"],
     client: ["Absolute Barbecues", "Channelplay", "Campaign Booster"],
     role: ["TCS", "Gleuhr", "AGL", "Varahe"],
-    price: [
+    quote: [
       "Power BI",
       "DAX",
       "ETL",
@@ -36,38 +36,35 @@ const dashboard = (() => {
   for (const [k, v] of Object.entries(names)) $("field").add(new Option(v, k));
   const choose = () => {
     const key = $("field").value;
-    $("copy").maxLength = key === "availability" ? 45 : key.startsWith("price") ? 24 : 360;
+    $("copy").maxLength = key === "availability" ? 45 : key.startsWith("client") ? 650 : 360;
     $("copy").value = state.content[key] ?? defaults[key] ?? "";
     $("saved").textContent = "";
   };
   const defaults = {
-    availability: "Open to BI roles \u00b7 Immediate joining",
-    project0: "Monitor ATM transactions, cash flow and machine performance with drill-through.",
-    project1: "Compare candidates, constituency results and turnout patterns.",
-    project2: "Explore restaurant ratings, order volume, cuisines and review sentiment.",
-    project3:
-      "Track enquiry-to-enrolment conversion, commission, marketing channels, university partners\n                  and office performance across Dubai, London and Manchester.",
-    'testimonial"></blockquote><div class="partners': "",
-    client0:
-      "I brought reports from 21 outlets together in Power BI, giving the team one place to compare performance across locations.",
-    client1: "I worked on a short-term Nykaa assignment as a permanent employee of Channelplay.",
-    client2:
-      "I manage social accounts, build dashboards and review weekly performance across six brands. Each review ends with a content experiment for the next week.",
-    role0: "Senior Associate",
-    role1: "Power BI Developer",
-    role2: "Power BI Developer",
-    role3: "Business Intelligence Consultant",
-    price0: "From \u20b92K",
-    price1: "From \u20b91.5K",
-    price2: "From \u20b93K",
-    price3: "From \u20b92K",
-    price4: "From \u20b91.5K",
-    price5: "From \u20b92.5K",
-    price6: "\u20b90",
-    price7: "\u20b92\u20135K",
-    price8: "\u20b910\u201312K",
-    joining: "Immediate joining",
-  };
+    "availability": "Open to BI roles · Immediate joining",
+    "project0": "Pick an ATM and compare its transaction volume with its maintenance costs.",
+    "project1": "Choose a constituency to see turnout, candidate vote shares and postal votes.",
+    "project2": "Compare the mix of restaurants, cuisines and ratings by city.",
+    "project3": "Track enquiry-to-enrolment conversion, commission, marketing channels, university partners and office performance across Dubai, London and Manchester.",
+    "client0": "I joined as a permanent employee and built Power BI dashboards from scratch for 21 outlets. I used SAP and Excel data to compare financial performance and growth, then presented the results directly to the CFO. I automated refreshes and used Power Automate to email weekly and monthly PDFs. That saved reporting time and reduced confusion over which spreadsheet to use.",
+    "client1": "As a permanent Channelplay employee assigned to Nykaa, I handled hourly, daily, weekly and monthly sales reporting across North, South, East and West India. I closed sales each day, tracked individual targets, calculated incentives and bonuses, and monitored offers. I used Tableau data, Excel, Power Query, VBA and Power BI to automate reports for sales and zonal managers. I presented directly to the Sales Director.",
+    "client2": "I manage 15 pages and run Meta ads, from campaign setup and audience targeting to budgets and optimisation. I compare organic and paid results, track competitors and recommend what to try next. My dashboards cover reach, views, engagement, follower growth, spend, CTR and CPC.",
+    "testimonial": "“What I value most about Varun is his honesty. He is someone I can trust completely.”",
+    "role0": "Senior Associate",
+    "role1": "Power BI Developer",
+    "role2": "Power BI Developer",
+    "role3": "Business Intelligence Consultant",
+    "quote0": "Request a Quote →",
+    "quote1": "Request a Quote →",
+    "quote2": "Request a Quote →",
+    "quote3": "Request a Quote →",
+    "quote4": "Request a Quote →",
+    "quote5": "Request a Quote →",
+    "quote6": "Report review",
+    "quote7": "One report",
+    "quote8": "End to end",
+    "joining": "Immediate joining"
+};
   $("field").onchange = choose;
   function panel(label) {
     const a = elem("article");
@@ -238,7 +235,7 @@ const dashboard = (() => {
     if (!confirm("Publish " + names[field] + " on the public website?")) return;
     try {
       await request("private/content", { field, value });
-      state.content[field] = value || defaults[field];
+      state.content[field] = field === "testimonial" ? value : value || defaults[field];
       $("saved").textContent = "Published. Reload the portfolio to view your update.";
     } catch (e) {
       $("saved").textContent = e.message;

@@ -13,46 +13,46 @@
   };
   const projects = [
     {
-      title: "Performance, re-engineered.",
+      title: "A faster executive dashboard",
       sub: "Gleuhr Wellness · Power BI / Fabric",
       tag: "01 / Dashboard performance",
-      intro: "Enterprise healthcare and e-commerce reporting optimized for business users.",
+      intro: "At Gleuhr, opening the executive dashboard took three minutes.",
       items: [
-        "Reduced dashboard load times from approximately 12 seconds to under 4 seconds using DAX optimization, DAX Studio analysis and Microsoft Fabric Direct Lake.",
-        "Developed 9 enterprise Power BI dashboards, including a 20-page reporting portal for 80+ business users.",
-        "Implemented dynamic Row-Level Security and automated paginated reports, reducing manual reporting turnaround to approximately 15 minutes.",
+        "I rebuilt the semantic model and rewrote the DAX measures.",
+        "I migrated workloads to Direct Lake in Microsoft Fabric. The dashboard opened in under 30 seconds for 80+ users.",
+        "Separately, paginated reports and automated publishing reduced reporting turnaround from one full day to under 30 minutes.",
       ],
       stack: "Power BI · Microsoft Fabric · DAX Studio · DAX · RLS",
     },
     {
-      title: "From source to system.",
-      sub: "Gleuhr Wellness · ETL engineering",
+      title: "How I synced CRM records",
+      sub: "CRM automation · Python / PostgreSQL",
       tag: "02 / Data pipelines",
-      intro: "Reliable CRM-to-PostgreSQL data movement built for repeatable execution.",
+      intro: "The CRM model supports over a million records. A sync processes between 60,000 and 700,000 records.",
       items: [
         "Processed 60K–700K records per execution using batch processing.",
         "Implemented retry mechanisms and structured logging for reliability.",
-        "Connected reporting layers to transformed data for healthcare operations and e-commerce.",
+        "Used full and incremental loads to keep the reporting model up to date.",
       ],
       stack: "Python · REST APIs · PostgreSQL · SQL · Power Query",
     },
     {
-      title: "Models at scale.",
+      title: "From ten build days to six",
       sub: "AGL – Hakuhodo · Semantic modeling",
       tag: "03 / Semantic models",
-      intro: "Scalable modeling and reusable reporting patterns across client accounts.",
+      intro: "I used the same DAX library and report theme across dashboard builds.",
       items: [
-        "Designed optimized star schemas and composite models for Amazon marketplace datasets containing 2M+ records.",
-        "Built a reusable library of 80+ DAX measures and standardized report themes, reducing average delivery time by 40%.",
+        "Designed optimized star schemas and composite models for datasets containing 2M+ records.",
+        "Built a Git-versioned DAX library and standardized report themes, cutting dashboard build time by 40%.",
         "Managed Dev/Test/Prod deployment pipelines across six concurrent client accounts.",
       ],
-      stack: "Power BI · SQL · MySQL · DAX · Star Schema · Git",
+      stack: "Power BI · SQL · DAX · Star Schema · Git",
     },
     {
-      title: "Operational visibility.",
+      title: "Tracking payroll tickets",
       sub: "Tata Consultancy Services · Service analytics",
       tag: "04 / Governed reporting",
-      intro: "Near-real-time ticket visibility for Payroll Advisory and Reward stakeholders.",
+      intro: "The Payroll Advisory and Reward team needed to track backlog, resolution time and SLA adherence.",
       items: [
         "Built dashboards tracking volume, status, priority and ageing across 50+ monthly client tickets.",
         "Defined ticket KPIs for self-service tracking of resolution time, backlog and SLA adherence for 10 stakeholders.",
@@ -62,7 +62,7 @@
     },
   ];
   const svg = (body) =>
-    `<svg viewBox="0 0 480 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Illustrative project visualization">${body}</svg>`;
+    `<svg viewBox="0 0 480 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Project overview">${body}</svg>`;
   const base = `<rect x="18" y="20" width="444" height="260" rx="12" fill="#0f1110" stroke="#ffffff39"/><path d="M18 49H462" stroke="#ffffff23"/><circle cx="36" cy="35" r="3" fill="#ff7849"/><circle cx="47" cy="35" r="3" fill="#777"/><circle cx="58" cy="35" r="3" fill="#777"/>`;
   const txt = (x, y, s, size = 12, fill = "#eae6da", weight = 400) =>
     `<text x="${x}" y="${y}" font-family="system-ui,sans-serif" font-size="${size}" fill="${fill}" font-weight="${weight}">${s}</text>`;
@@ -70,9 +70,8 @@
     svg(
       base +
         txt(34, 75, "PERFORMANCE / BEFORE &amp; AFTER", 10, "#a6a39b") +
-        txt(34, 130, "12s", 46, "#9c9b93", 700) +
-        txt(246, 130, "&lt;4s", 46, "#ff9874", 700) +
-        `<rect x="34" y="149" width="172" height="9" rx="4" fill="#5a5a54"/><rect x="246" y="149" width="56" height="9" rx="4" fill="#ff7849"/><path d="M34 246H440M34 211H440M34 176H440" stroke="#ffffff15"/><path d="M35 189L85 196L126 186L167 213L208 210L250 231L290 221L330 241L380 239L439 247" fill="none" stroke="#ff7849" stroke-width="3"/><path d="M35 189L85 196L126 186L167 213L208 210L250 231L290 221L330 241L380 239L439 247V257H35Z" fill="#ff784919"/>`,
+        txt(34,130,"3 min",43,"#eeeae1",700)+txt(254,130,"&lt;30 s",43,"#ff875a",700)+
+        txt(34,163,"BEFORE",12)+txt(254,163,"AFTER",12)+txt(34,220,"DAX  /  DIRECT LAKE",16,"#ff9067")+txt(34,247,"80+ BUSINESS USERS",11),
     ),
     svg(
       base +
@@ -86,14 +85,8 @@
     ),
     svg(
       base +
-        txt(34, 75, "SEMANTIC MODEL / STAR SCHEMA", 10, "#bfb3e0") +
-        `<g stroke="#b4a0ef" stroke-width="1.2" fill="none"><path d="M240 158L100 113M240 158L380 113M240 158L100 225M240 158L380 225" stroke-dasharray="4 4"/></g><g fill="#27233a" stroke="#ad9ae4"><rect x="42" y="92" width="116" height="42" rx="5"/><rect x="322" y="92" width="116" height="42" rx="5"/><rect x="42" y="204" width="116" height="42" rx="5"/><rect x="322" y="204" width="116" height="42" rx="5"/><rect x="176" y="134" width="128" height="65" rx="6" fill="#544578"/></g>` +
-        txt(68, 117, "DIM DATE", 11) +
-        txt(334, 117, "DIM PRODUCT", 11) +
-        txt(59, 230, "DIM CHANNEL", 11) +
-        txt(335, 230, "DIM REGION", 11) +
-        txt(191, 160, "FACT SALES", 14, "#fff", 700) +
-        txt(198, 181, "2M+ RECORDS", 10, "#d9caff"),
+        txt(34,75,"DASHBOARD BUILD TIME",12)+txt(34,126,"10 days",35)+txt(34,205,"6 days",35,"#ff9569")+
+        '<rect x="34" y="140" width="390" height="9" rx="4" fill="#eeeae1"/><rect x="34" y="220" width="234" height="9" rx="4" fill="#ff7849"/>'+txt(34,255,"REUSABLE DAX LIBRARY + REPORT THEME",11),
     ),
     svg(
       base +
@@ -114,7 +107,7 @@
   $("#work-grid").innerHTML = projects
     .map(
       (p, i) =>
-        `<button class="project reveal" data-project="${i}" aria-haspopup="dialog"><div class="project-art art${i + 1}"><span class="art-label">0${i + 1} / ILLUSTRATIVE VISUAL</span><div class="art-content" aria-hidden="true">${arts[i]}</div><span class="art-corner">CASE STUDY <i aria-hidden="true" class="diagonal"></i></span></div><div class="project-meta"><div><h3>${p.title}</h3><p>${p.sub}</p></div><span class="arrow"><i aria-hidden="true" class="diagonal"></i></span></div></button>`,
+        `<button class="project reveal" data-project="${i}" aria-haspopup="dialog"><div class="project-art art${i + 1}"><span class="art-label">0${i + 1} / ${p.tag.split(" / ")[1].toUpperCase()}</span><div class="art-content" aria-hidden="true">${arts[i]}</div><span class="art-corner">CASE STUDY <i aria-hidden="true" class="diagonal"></i></span></div><div class="project-meta"><div><h3>${p.title}</h3><p>${p.sub}</p></div><span class="arrow"><i aria-hidden="true" class="diagonal"></i></span></div></button>`,
     )
     .join("");
   const dialog = $("#case");

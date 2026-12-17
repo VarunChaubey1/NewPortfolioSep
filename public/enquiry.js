@@ -12,14 +12,20 @@
   let active,
     payload,
     pending = false;
+  const training = () => fields.service.value === "Online training & mentorship";
+  function adaptForm() {
+    const lesson = active === "client" && training();
+    find("#message-label").textContent = lesson ? "Training interests" : kinds[active][1];
+    fields.message.placeholder = lesson ? "Topic, experience level and group size" : kinds[active][2];
+  }
+  fields.service.addEventListener("change", adaptForm);
   function switchKind() {
     if (active) drafts.set(active, fields.message.value);
     active = fields.intent.value;
     for (const pane of form.querySelectorAll("[data-for]")) {
       pane.hidden = pane.disabled = pane.dataset.for !== active;
     }
-    find("#message-label").textContent = kinds[active][1];
-    fields.message.placeholder = kinds[active][2];
+    adaptForm();
     fields.message.value = drafts.get(active) || "";
     fields.message.setCustomValidity("");
   }
@@ -40,7 +46,7 @@
     fields.intent.value = kind;
     if (kind === "client") {
       fields.service.value = plan || document.querySelector("#scope").value;
-      drafts.set("client", document.querySelector("#brief").value);
+      drafts.set("client", plan ? "" : document.querySelector("#brief").value);
     }
     switchKind();
     display(false);
@@ -82,7 +88,7 @@
       general: [["Topic", data.topic]],
     }[active];
     payload = data;
-    const subject = kinds[active][0];
+    const subject = active === "client" && training() ? "Online training enquiry" : kinds[active][0];
     const body = [
       "Hi Varun,",
       "",
@@ -101,8 +107,9 @@
       encodeURIComponent(subject) +
       "&body=" +
       encodeURIComponent(body);
-    find("#send-chat").href =
-      document.querySelector('#contact a[href^="https://wa.me/"]').href + "?text=" + encodeURIComponent(body);
+    const chat = new URL(document.querySelector('#contact a[href^="https://wa.me/"]').href);
+    chat.searchParams.set("text", body);
+    find("#send-chat").href = chat.href;
     display(true);
   });
   find("#edit-message").onclick = () => display(false);
@@ -174,7 +181,7 @@
     drafts.clear();
     active = null;
     find("#summary").textContent = "";
-    for (const link of dialog.querySelectorAll("a")) link.removeAttribute("href");
+    for (const link of dialog.querySelectorAll("#send-chat, #send-mail")) link.removeAttribute("href");
     if (location.hash === "#enquiry") {
       history.replaceState(history.state, "", location.pathname + location.search + "#contact");
       document.querySelector("#contact [data-enquiry]").focus();

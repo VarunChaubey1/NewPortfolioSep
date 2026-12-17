@@ -555,7 +555,7 @@
     queued = false;
     if (!visible || document.hidden) return;
     const dt = Math.min(0.05, (now - last) / 1000);
-    if (!drawOnce && (state.paused || now - last < (software || limited ? 32 : 15))) {
+    if (!drawOnce && (state.paused || now - last < (software || limited || smallScreen.matches ? 32 : 15))) {
       schedule();
       return;
     }

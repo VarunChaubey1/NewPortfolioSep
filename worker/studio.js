@@ -84,7 +84,11 @@ export async function home(request, env) {
     return asset;
   }
   if (!Object.keys(values).length) return asset;
-  const rewriter = new HTMLRewriter().on("[data-edit]", {
+  const rewriter = new HTMLRewriter().on("#endorsement", {
+    element(el) {
+      if (values.testimonial === "") el.remove();
+    },
+  }).on("[data-edit]", {
     element(el) {
       const field = el.getAttribute("data-edit");
       if (values[field]) {

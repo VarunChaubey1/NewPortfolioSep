@@ -1,6 +1,7 @@
 @font-face {
   font-family: Geist;
-  src: url(fonts/geist.woff2);
+  src: url(fonts/geist.woff2) format("woff2");
+  font-display: swap;
 }
 #clients,
 .extras,
@@ -463,3 +464,27 @@
 [data-edit] {
   overflow-wrap: anywhere;
 }
+#campaign .controls select{width:100%;font-size:14px}
+#campaign .panel p{margin:4px 0 17px;font-size:15px}
+#campaign .panel details{margin-top:22px}
+#weekly input,#paste textarea{display:block;background:#10100f;color:ivory;border:1px solid #ffffff40;border-radius:8px;padding:12px;width:100%;font:inherit}
+#weekly output{display:block;margin-top:10px;color:var(--accent)}
+.switches{display:flex;gap:6px;flex-wrap:wrap}
+.switches button{font-size:13px;background:none;border:1px solid #ffffff35;color:ivory;padding:11px 16px;border-radius:30px}
+.switches [aria-pressed=true]{background:var(--accent);color:#16130f;border-color:transparent}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:6%;align-items:center;padding:clamp(22px,4vw,54px);background:radial-gradient(ellipse at 86% 45%,#572b163d,transparent 70%)}
+.compare small{color:#f19770;font:12px var(--mono);text-transform:uppercase}
+#lab .compare h3{font-size:clamp(30px,3.4vw,54px);line-height:1.04;letter-spacing:-.055em;margin:14px 0}
+.compare p,.importer p{color:#c0bbb1}
+#timing strong{font-size:clamp(20px,2vw,32px);letter-spacing:-.03em;font-weight:550}
+#timing .lab-track{height:13px;margin:9px 0 24px}
+#timing .lab-track:nth-child(2) .lab-fill{background:#ded9ce}
+.lab-foot a{color:var(--accent)}
+.importer{margin-top:18px}
+.importer summary{cursor:pointer;padding:22px;font-weight:600}
+.importer summary span{font:12px var(--mono);color:#bdb4aa;margin-left:10px}
+#paste{padding:0 22px 15px}
+#paste textarea{margin:15px 0}
+#lab #calculated[hidden]{display:none}
+#lab .lab-title{white-space:normal}
+@media(max-width:760px){.compare{grid-template-columns:1fr;gap:6px}.importer summary span{display:block;margin:6px 0}.switches button{font-size:12px;padding:10px 11px}}

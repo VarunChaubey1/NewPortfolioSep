@@ -1,0 +1,35 @@
+.focus-case,.review-box,.skill-more {
+  margin-top:clamp(40px,6vw,90px);
+  padding-top:clamp(28px,4vw,56px);
+  border-top:1px solid #ffffff24;
+  scroll-margin-top:90px;
+}
+.focus-case {
+  display:grid;grid-template-columns:1.1fr 1fr;gap:5vw;align-items:center;
+}
+.focus-case h3 {
+  font-size:clamp(31px,4vw,64px);line-height:1.02;letter-spacing:-.06em;margin:20px 0;
+}
+.focus-case p,.case-flow dd,.review-box p {color:#c2bcb3;line-height:1.6}
+.case-flow {
+  border:1px solid #ff956540;border-radius:22px;padding:clamp(20px,3vw,42px);
+  background:linear-gradient(135deg,#301f18,#171514 80%);
+}
+.case-flow dt {color:var(--accent);margin-top:20px;font-weight:600}
+.case-flow dd {margin:6px 0}
+.case-flow dl {margin-bottom:0}
+.review-actions {display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.review-box p {font-size:14px}
+.review-box blockquote {max-width:54ch;line-height:1.4}
+.partners details > b {font-size:17px;margin-top:22px;color:#ffab88}
+.partners details > p {font-size:15px}
+.service-card button.service-price {border:0;background:transparent;padding:12px 0;cursor:pointer;text-align:left}
+.plan-grid .plan strong,#estimate #fee {font-size:clamp(25px,2.3vw,36px);letter-spacing:-.045em}
+#training .pill,.consult .pill {white-space:normal}
+#services .head a {margin-top:20px}
+#training,#reviews,#video-case {overflow-wrap:anywhere}
+.focus-case > *,.consult > * {min-width:0}
+@media(max-width:800px){
+ .focus-case {grid-template-columns:1fr;gap:26px}
+ .consult {flex-direction:column;align-items:start}
+}
