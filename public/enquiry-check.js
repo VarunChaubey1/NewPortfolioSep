@@ -60,7 +60,7 @@ export function enquiryCheck(form, submit) {
       await loadScript();
       if (generation !== current) return;
       widget = window.turnstile.render(holder, {
-        sitekey, action: "enquiry", theme: "dark", size: holder.clientWidth >= 300 ? "flexible" : "compact",
+        sitekey, action: "enquiry", theme: "dark", size: status.clientWidth >= 300 ? "flexible" : "compact",
         retry: "never", "refresh-expired": "never", "response-field": false,
         callback(value) {
           if (generation !== current) return;
@@ -68,6 +68,9 @@ export function enquiryCheck(form, submit) {
           status.textContent = "Verification complete.";
           retry.hidden = true;
           submit.disabled = false;
+        },
+        "before-interactive-callback"() {
+          if (generation === current) status.textContent = "Complete the Cloudflare check above to submit.";
         },
         "expired-callback": fail, "error-callback": fail, "timeout-callback": fail,
       });
