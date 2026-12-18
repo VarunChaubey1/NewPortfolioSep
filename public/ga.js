@@ -5,7 +5,7 @@
   const page = document.querySelector('link[rel="canonical"]').href;
   const path = new URL(page).pathname;
   const policy = path.startsWith("/privacy");
-  const projects = ["/atm-analytics", "/election-analysis", "/restaurant-analytics", "/education-recruitment", "/absolute-barbecues"];
+  const projects = ["/atm-analytics", "/election-analysis", "/restaurant-analytics", "/education-recruitment", "/absolute-barbecues", "/crm-automation"];
   let active = false;
   function read() {
     try { return localStorage.getItem(key); } catch { return null; }

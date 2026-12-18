@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CRM Automation with Python, PostgreSQL and Power BI | Varun Chaubey</title>
+<meta name="description" content="How I used Python and PostgreSQL to sync 60,000 to 700,000 records per run for a Power BI model with over one million records.">
+<meta property="og:title" content="CRM Automation with Python, PostgreSQL and Power BI | Varun Chaubey"><meta name="twitter:title" content="CRM Automation with Python, PostgreSQL and Power BI | Varun Chaubey">
+<meta property="og:description" content="How I used Python and PostgreSQL to sync 60,000 to 700,000 records per run for a Power BI model with over one million records."><meta name="twitter:description" content="How I used Python and PostgreSQL to sync 60,000 to 700,000 records per run for a Power BI model with over one million records.">
+<meta property="og:image" content="https://www.analystvarun.com/share.png">
+<meta property="og:url" content="https://www.analystvarun.com/crm-automation"><link rel="canonical" href="https://www.analystvarun.com/crm-automation">
+<link href="/portfolio.css" rel="stylesheet"><link href="/studio.css" rel="stylesheet">
+<link href="/ga.css" rel="stylesheet"><script src="/ga.js" defer></script><script src="/measure.js" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "name": "CRM Automation with Python, PostgreSQL and Power BI | Varun Chaubey", "description": "How I used Python and PostgreSQL to sync 60,000 to 700,000 records per run for a Power BI model with over one million records.", "url": "https://www.analystvarun.com/crm-automation", "author": {"@type": "Person", "name": "Varun Chaubey", "url": "https://www.analystvarun.com/"}}</script>
+<style>
+.crm{max-width:1060px}
+.crm h1{max-width:19ch;margin:22px 0}
+.crm p{max-width:66ch;font-size:1.06rem;line-height:1.65;margin:12px 0}
+.crm figure{margin:38px 0;padding:clamp(16px,3vw,32px);border:1px solid #60402e;border-radius:22px;background:radial-gradient(ellipse at top right,#422519,transparent 75%),#191715}
+.crm figcaption{color:var(--accent);font-weight:600}
+.crm ol{display:grid;grid-template-columns:repeat(4,1fr);gap:32px;margin:24px 0 0;padding:0;list-style:none}
+.crm li{position:relative;border-top:2px solid var(--accent);padding:14px 0;color:#d6c8bd;line-height:1.55}
+.crm li b{display:block;color:white;font-size:1.1rem;margin-bottom:6px}
+.crm li+li:before{content:"→";color:var(--accent);position:absolute;left:-25px}
+.crm article{border-top:1px solid var(--line);padding:24px 0;display:grid;grid-template-columns:1fr 2fr;gap:22px}
+.crm article h2{font-size:1.6rem;margin:12px 0}
+.crm a:hover{text-decoration:underline}
+@media(max-width:760px){.crm ol,.crm article{grid-template-columns:1fr}.crm article{gap:0}.crm li{padding:10px 0}.crm li+li:before{content:"↓";left:0;top:-32px}}
+</style></head>
+<body><main class="desk crm">
+<nav><a href="/#work">← Selected work</a><a href="/#contact">Contact Varun →</a></nav>
+<small>Gleuhr Wellness / CRM analytics</small>
+<h1>From a CRM update to a <em>Power&nbsp;BI report.</em></h1>
+<p>At Gleuhr, the team needed to compare ad spend with revenue and see which orders had been fulfilled. I brought Airtable, Meta and logistics data into PostgreSQL so the team could review all three in one report.</p>
+<figure><figcaption>How the data moves</figcaption>
+<ol>
+<li><b>Source APIs</b>Airtable records, Meta ad spend and delivery updates</li>
+<li><b>Python ETL</b>Full or incremental loads, batch inserts and retries</li>
+<li><b>PostgreSQL</b>CRM, marketing and logistics data in one database</li>
+<li><b>Power BI</b>Star schema for revenue, ROI and fulfilment</li>
+</ol></figure>
+<article><h2>What changed on each run?</h2><div><p>A full load established the reporting dataset. Incremental runs picked up changes so I could update the model without reloading its entire history.</p>
+<p>Each run processed <strong>60,000 to 700,000 records</strong>. The Power BI model held <strong>over one million records</strong> across runs.</p></div></article>
+<article><h2>What if a sync failed?</h2><p>I split writes into smaller batches, added retries for temporary failures and used structured logs to trace failed runs. That gave me a place to start when a report looked out of date.</p></article>
+<article><h2>What could the team decide?</h2><p>When revenue rose, the team could check ad spend and fulfilment alongside it. That helped them distinguish a rise in orders from a rise in completed deliveries.</p></article>
+<nav><a href="/bi-performance">How I reduced dashboard load time →</a><a href="/#enquiry">Discuss a project →</a></nav>
+<button id="ga-settings" type="button">Cookie settings</button></main></body></html>

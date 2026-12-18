@@ -110,3 +110,11 @@ html:not(.motion-off) #recruiter[open] {
     white-space: nowrap;
   }
 }
+
+#recruiter .results { list-style:none; padding:0; margin:.5rem 0; font-size:.94rem; line-height:1.45 }
+#recruiter .results li { margin:.5rem 0; color:#e2d9d3 }
+#recruiter .results b { color:var(--accent); margin-right:.35rem }
+@media (max-width:480px) {
+  #recruiter dl { margin:12px 0; padding:12px 0; gap:10px }
+  #recruiter h3, #recruiter .actions { margin-top:12px }
+}
