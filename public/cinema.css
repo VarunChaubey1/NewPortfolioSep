@@ -194,18 +194,6 @@
 #work .client-story strong span {
   color: var(--accent);
 }
-#work .project {
-  color: var(--ink);
-}
-#work .project-meta p {
-  color: #c1b9af;
-}
-#work .project-art {
-  border: 1px solid #ffffff24;
-}
-#work .arrow {
-  border-color: #ffffff45;
-}
 #education-dialog[open],
 #case[open] {
   animation: open-scene 0.42s cubic-bezier(0.25, 0.8, 0.24, 1);

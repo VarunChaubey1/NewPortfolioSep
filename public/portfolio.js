@@ -14,7 +14,12 @@
   const projects = [
     {
       title: "A faster executive dashboard",
-      sub: "Gleuhr Wellness · Power BI / Fabric",
+      label: "Executive dashboard",
+      company: "Gleuhr Wellness",
+      tools: "Fabric · DAX",
+      metric: "< 30 sec",
+      unit: "load time",
+      icon: "M3 18a10 10 0 1 1 18 0M12 14l5-6M6 13h1m5-7v1m5 6h1",
       tag: "01 / Dashboard performance",
       intro: "At Gleuhr, opening the executive dashboard took three minutes.",
       items: [
@@ -26,7 +31,12 @@
     },
     {
       title: "How I synced CRM records",
-      sub: "CRM automation · Python / PostgreSQL",
+      label: "CRM data sync",
+      company: "Gleuhr Wellness",
+      tools: "Python · PostgreSQL",
+      metric: "60K–700K",
+      unit: "rows per run",
+      icon: "M4 6h16M4 6c0-4 16-4 16 0v12c0 4-16 4-16 0zM4 12c0 4 16 4 16 0M4 6c0 4 16 4 16 0",
       tag: "02 / Data pipelines",
       intro: "The CRM model supports over a million records. A sync processes between 60,000 and 700,000 records.",
       items: [
@@ -38,7 +48,12 @@
     },
     {
       title: "From ten build days to six",
-      sub: "AGL – Hakuhodo · Semantic modeling",
+      label: "Reusable DAX library",
+      company: "Adglobal360",
+      tools: "Power BI · Git",
+      metric: "40%",
+      unit: "less build time",
+      icon: "M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5",
       tag: "03 / Semantic models",
       intro: "I used the same DAX library and report theme across dashboard builds.",
       items: [
@@ -50,7 +65,12 @@
     },
     {
       title: "Tracking payroll tickets",
-      sub: "Tata Consultancy Services · Service analytics",
+      label: "Payroll ticket tracking",
+      company: "TCS",
+      tools: "Power Query · SQL",
+      metric: "50+",
+      unit: "tickets per month",
+      icon: "M3 5h18v5a2 2 0 0 0 0 4v5H3v-5a2 2 0 0 0 0-4zM14 8v1m0 2v2m0 2v1",
       tag: "04 / Governed reporting",
       intro: "The Payroll Advisory and Reward team needed to track backlog, resolution time and SLA adherence.",
       items: [
@@ -61,58 +81,18 @@
       stack: "Power BI · Semantic Models · Power Query · SQL · RLS",
     },
   ];
-  const svg = (body) =>
-    `<svg viewBox="0 0 480 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Project overview">${body}</svg>`;
-  const base = `<rect x="18" y="20" width="444" height="260" rx="12" fill="#0f1110" stroke="#ffffff39"/><path d="M18 49H462" stroke="#ffffff23"/><circle cx="36" cy="35" r="3" fill="#ff7849"/><circle cx="47" cy="35" r="3" fill="#777"/><circle cx="58" cy="35" r="3" fill="#777"/>`;
-  const txt = (x, y, s, size = 12, fill = "#eae6da", weight = 400) =>
-    `<text x="${x}" y="${y}" font-family="system-ui,sans-serif" font-size="${size}" fill="${fill}" font-weight="${weight}">${s}</text>`;
-  const arts = [
-    svg(
-      base +
-        txt(34, 75, "PERFORMANCE / BEFORE &amp; AFTER", 10, "#a6a39b") +
-        txt(34,130,"3 min",43,"#eeeae1",700)+txt(254,130,"&lt;30 s",43,"#ff875a",700)+
-        txt(34,163,"BEFORE",12)+txt(254,163,"AFTER",12)+txt(34,220,"DAX  /  DIRECT LAKE",16,"#ff9067")+txt(34,247,"80+ BUSINESS USERS",11),
-    ),
-    svg(
-      base +
-        txt(34, 75, "DATA MOVEMENT / ETL", 10, "#9cb8aa") +
-        txt(34, 128, "700K", 49, "#a1e4bf", 700) +
-        txt(36, 147, "RECORDS PER EXECUTION · MAX", 10, "#9cb8aa") +
-        `<g fill="#152b23" stroke="#76c6a0"><rect x="36" y="183" width="101" height="59" rx="6"/><rect x="190" y="183" width="101" height="59" rx="6"/><rect x="343" y="183" width="101" height="59" rx="6"/><path d="M137 212H190M291 212H343" stroke-dasharray="5 5"/></g>` +
-        txt(55, 216, "CRM / API", 13) +
-        txt(204, 216, "TRANSFORM", 12) +
-        txt(354, 216, "POSTGRES", 12),
-    ),
-    svg(
-      base +
-        txt(34,75,"DASHBOARD BUILD TIME",12)+txt(34,126,"10 days",35)+txt(34,205,"6 days",35,"#ff9569")+
-        '<rect x="34" y="140" width="390" height="9" rx="4" fill="#eeeae1"/><rect x="34" y="220" width="234" height="9" rx="4" fill="#ff7849"/>'+txt(34,255,"REUSABLE DAX LIBRARY + REPORT THEME",11),
-    ),
-    svg(
-      base +
-        txt(34, 75, "TICKET OPERATIONS / GOVERNED BI", 10, "#d3c7a0") +
-        txt(34, 128, "50+", 46, "#e9d18b", 700) +
-        txt(34, 147, "MONTHLY CLIENT TICKETS", 10, "#d3c7a0") +
-        txt(256, 128, "10", 46, "#e9d18b", 700) +
-        txt(256, 147, "STAKEHOLDERS", 10, "#d3c7a0") +
-        `<g fill="#343124" stroke="#776b42"><rect x="34" y="177" width="126" height="67" rx="5"/><rect x="177" y="177" width="126" height="67" rx="5"/><rect x="320" y="177" width="124" height="67" rx="5"/></g>` +
-        txt(53, 207, "BACKLOG", 13) +
-        txt(199, 207, "SLA", 13) +
-        txt(340, 207, "AGEING", 13) +
-        txt(53, 227, "KPI", 10, "#d3c7a0") +
-        txt(199, 227, "KPI", 10, "#d3c7a0") +
-        txt(340, 227, "KPI", 10, "#d3c7a0"),
-    ),
-  ];
-  $("#work-grid").innerHTML = projects
-    .map(
-      (p, i) =>
-        `<button class="project reveal" data-project="${i}" aria-haspopup="dialog"><div class="project-art art${i + 1}"><span class="art-label">0${i + 1} / ${p.tag.split(" / ")[1].toUpperCase()}</span><div class="art-content" aria-hidden="true">${arts[i]}</div><span class="art-corner">CASE STUDY <i aria-hidden="true" class="diagonal"></i></span></div><div class="project-meta"><div><h3>${p.title}</h3><p>${p.sub}</p></div><span class="arrow"><i aria-hidden="true" class="diagonal"></i></span></div></button>`,
-    )
-    .join("");
+  $("#work-grid").innerHTML = projects.map((p, i) =>
+    `<button class="project reveal" data-project="${i}" aria-haspopup="dialog">
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="${p.icon}"/></svg>
+      <span class="project-name"><strong>${p.label}</strong><small>${p.company}</small></span>
+      <span class="project-tools">${p.tools}</span>
+      <span class="project-result"><strong>${p.metric}</strong><small>${p.unit}</small></span>
+      <span class="project-open" aria-hidden="true"></span>
+    </button>`
+  ).join("");
   const dialog = $("#case");
   const goals = [
-    "Bring a roughly 12-second dashboard load time down for a reporting portal serving 80+ users.",
+    "Reduce the three-minute wait for 80+ people opening the executive dashboard.",
     "Move CRM batches of up to 700,000 records into PostgreSQL and make failed runs traceable.",
     "Keep metrics consistent across six client accounts while reducing delivery time.",
     "Give payroll teams a current view of overdue tickets while protecting confidential records.",
@@ -142,13 +122,6 @@
   $("#case-next").onclick = () => showCase(current + 1);
   $$("[data-project]").forEach((b) => {
     b.addEventListener("click", () => showCase(+b.dataset.project));
-    const art = b.querySelector(".art-content");
-    b.addEventListener("pointermove", (e) => {
-      if (paused || e.pointerType === "touch") return;
-      const r = b.getBoundingClientRect();
-      art.style.transform = `rotateX(${(0.5 - (e.clientY - r.top) / r.height) * 26}deg) rotateY(${((e.clientX - r.left) / r.width - 0.5) * 30}deg) scale(1.04)`;
-    });
-    b.addEventListener("pointerleave", () => (art.style.transform = ""));
   });
   $("#close").onclick = $("#close2").onclick = () => dialog.close();
   dialog.addEventListener("click", (e) => {
