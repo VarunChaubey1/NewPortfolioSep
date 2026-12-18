@@ -1,0 +1,93 @@
+(() => {
+  const id = "G-H2CCVQ2DYX";
+  const key = "av.ga4.v1";
+  const blocked = navigator.doNotTrack === "1" || navigator.globalPrivacyControl;
+  const page = document.querySelector('link[rel="canonical"]').href;
+  const path = new URL(page).pathname;
+  const policy = path.startsWith("/privacy");
+  const projects = ["/atm-analytics", "/election-analysis", "/restaurant-analytics", "/education-recruitment", "/absolute-barbecues"];
+  let active = false;
+  function read() {
+    try { return localStorage.getItem(key); } catch { return null; }
+  }
+  function project(slug, surface) {
+    if (projects.includes(slug)) window.gtag("event", "project_view", {project_id: slug.slice(1), surface});
+  }
+  function start() {
+    if (active || blocked || policy || window.gtag) return;
+    // Enhanced measurement can read the address directly, including search terms.
+    if (location.search) history.replaceState(history.state, "", location.pathname + location.hash);
+    active = true;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    const tag = window.gtag;
+    tag("consent", "default", {analytics_storage:"granted", ad_storage:"denied",
+      ad_user_data:"denied", ad_personalization:"denied"});
+    tag("js", new Date());
+    tag("config", id, {
+      page_location: page,
+      page_referrer: document.referrer ? new URL(document.referrer).origin : "",
+      allow_google_signals: false, allow_ad_personalization_signals: false,
+      allow_enhanced_conversions: false, cookie_expires: 15552000
+    });
+    project(path, "brief");
+    document.addEventListener("av:report", e => project(e.detail, "viewer"));
+    document.addEventListener("av:saved", () => tag("event", "generate_lead"));
+    document.addEventListener("click", e => {
+      const el = e.target.closest("a,button");
+      if (!el) return;
+      if (el.matches('a[download][href$="Varun-Chaubey-Resume.pdf"]')) tag("event","resume_download");
+      if (el.matches('#send-mail,#draft,a[href^="mailto:"]')) tag("event","email_click");
+      if (el.matches('#send-chat,#chat,a[href^="https://wa.me/"]')) tag("event","whatsapp_click");
+    }, true);
+    const script = document.createElement("script");
+    script.src = "https://www.googletagmanager.com/gtag/js?id=" + id;
+    script.async = true;
+    document.head.append(script);
+  }
+  function apply(choice) {
+    if (choice === "yes" && !blocked) return start();
+    window["ga-disable-" + id] = true;
+    for (const name of ["_ga", "_ga_" + id.slice(2)]) {
+      for (const scope of ["", " domain=analystvarun.com;", " domain=www.analystvarun.com;"])
+        document.cookie = name + "=; Max-Age=0; path=/;" + scope;
+    }
+    if (active) location.reload();
+  }
+  const settings = document.querySelector("#ga-settings");
+  if (blocked) {
+    settings.hidden = true;
+    apply("no");
+    return;
+  }
+  const box = document.createElement("aside");
+  box.id = "ga-choice";
+  box.setAttribute("aria-label","Analytics cookies");
+  box.innerHTML = '<strong>Google Analytics cookies</strong><p>Allow Google to measure visits and interactions? This site also counts visits and actions without cookies, independently of your Google choice. <a href="/privacy" target="_blank" rel="noopener">Privacy policy</a></p><div><button type="button">Decline</button><button type="button">Allow</button></div>';
+  document.body.append(box);
+  box.hidden = policy || !!read();
+  settings.onclick = () => {
+    box.hidden = false;
+    box.querySelector("button").focus();
+  };
+  box.querySelectorAll("button").forEach((button, i) => {
+    button.onclick = () => {
+      const choice = i ? "yes" : "no";
+      try { localStorage.setItem(key, choice); } catch {}
+      box.hidden = true;
+      window["ga-disable-" + id] = !i;
+      apply(choice);
+    };
+  });
+  addEventListener("storage", e => {
+    if (e.key === key || !e.key) {
+      box.hidden = policy || !!read();
+      window["ga-disable-" + id] = read() !== "yes";
+      apply(read());
+    }
+  });
+  addEventListener("pageshow", e => {
+    if (e.persisted && active && read() !== "yes") apply("no");
+  });
+  if (read()) apply(read());
+})();

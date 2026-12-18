@@ -1,0 +1,16 @@
+#ga-choice {
+  box-sizing:border-box; position:fixed; z-index:2147483600; right:16px; bottom:max(16px,env(safe-area-inset-bottom));
+  width:min(360px,calc(100vw - 32px)); max-height:80dvh; overflow:auto;
+  background:#191613; color:#fff8ef; padding:18px; border:1px solid #695041;
+  border-radius:16px; box-shadow:0 10px 40px #0005; text-align:left;
+  font:14px/1.45 system-ui,sans-serif; letter-spacing:normal;
+}
+#ga-choice[hidden],#ga-settings[hidden]{display:none}
+#ga-choice strong {font-size:16px}
+#ga-choice p {font:inherit;color:#e0d5ce;margin:6px 0 14px}
+#ga-choice a {color:inherit;text-decoration:underline}
+#ga-choice div {display:flex;gap:10px}
+#ga-choice button {flex:1;cursor:pointer;min-height:42px;border-radius:24px;border:1px solid #db805a;background:#29211d;color:#fff3e9;font:600 14px system-ui}
+#ga-choice button:hover,#ga-choice button:focus-visible {color:#17120e;background:#ff8655}
+#ga-settings {font:inherit;text-decoration:underline;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+main > #ga-settings {display:block;margin:24px auto;font-size:14px}

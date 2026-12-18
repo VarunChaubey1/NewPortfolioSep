@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="/ga.css?v=stats3"><script defer src="/ga.js?v=stats3"></script>
+  <script src="/measure.js?v=stats3" defer></script>
+  <link rel="canonical" href="https://www.analystvarun.com/atm-analytics" /><meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website"><meta property="og:url" content="https://www.analystvarun.com/atm-analytics">
+<meta property="og:title" content="ATM Cost &amp; Transaction Dashboard in Power BI | Varun Chaubey">
+<meta property="og:description" content="Compare ATM transaction volumes, maintenance costs and revenue by state and machine type. Open the Power BI report to investigate a high-cost ATM.">
+<meta property="og:image:alt" content="Power BI dashboard comparing ATM maintenance costs, monthly revenue and transaction volumes">
+<meta property="og:image" content="https://www.analystvarun.com/images/report0.jpg">
+<meta name="twitter:title" content="ATM Cost &amp; Transaction Dashboard in Power BI | Varun Chaubey">
+<meta name="twitter:description" content="Compare ATM transaction volumes, maintenance costs and revenue by state and machine type. Open the Power BI report to investigate a high-cost ATM.">
+<meta name="twitter:image" content="https://www.analystvarun.com/images/report0.jpg">
+<title>ATM Cost &amp; Transaction Dashboard in Power BI | Varun Chaubey</title><meta name="robots" content="index,follow" /><meta
+    name="description"
+    content="Compare ATM transaction volumes, maintenance costs and revenue by state and machine type. Open the Power BI report to investigate a high-cost ATM."
+  /><link rel="stylesheet" href="portfolio.css" /><link rel="stylesheet" href="studio.css" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "CreativeWork",
+      "name": "ATM Cost & Transaction Dashboard in Power BI",
+      "url": "https://www.analystvarun.com/atm-analytics",
+      "description": "Compare ATM transaction volumes, maintenance costs and revenue by state and machine type. Open the Power BI report to investigate a high-cost ATM.",
+      "author": {
+        "@id": "https://www.analystvarun.com/#person",
+        "@type": "Person",
+        "name": "Varun Chaubey",
+        "url": "https://www.analystvarun.com/"
+      },
+      "isPartOf": {
+        "@id": "https://www.analystvarun.com/#website",
+        "@type": "WebSite",
+        "url": "https://www.analystvarun.com/",
+        "name": "Analyst Varun"
+      },
+      "image": "https://www.analystvarun.com/images/report0.jpg"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Portfolio",
+          "item": "https://www.analystvarun.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "ATM costs and transactions",
+          "item": "https://www.analystvarun.com/atm-analytics"
+        }
+      ]
+    }
+  ]
+}
+</script>
+  <main class="desk">
+    <nav><a href="/#work">← Selected work</a><small>Varun Chaubey / Power BI</small></nav>
+    <h1>ATM Analytics Dashboard<em>.</em></h1>
+    <div class="two">
+      <img alt="Power BI dashboard comparing ATM maintenance costs, monthly revenue and transaction volumes" decoding="async" srcset="images/report0-small.webp 640w, images/report0.webp 1200w" sizes="(max-width: 800px) 94vw, 50vw" src="images/report0.jpg" />
+      <article class="panel">
+        <small>Banking / Case study</small>
+        <h2>Which machines need a maintenance review?</h2>
+        <p>Compare the cost of keeping an ATM online with how often customers use it. A busy machine and a quiet one can have the same service bill.</p>
+        <small>Try this comparison</small>
+        <p>Select December, choose a state and compare machines of the same type. Check uptime before interpreting low transaction volume.</p>
+        <a
+          href="https://app.powerbi.com/view?r=eyJrIjoiZGRlMDNkNjItZTg2Mi00ZjQyLTk5MjgtM2FmYTAwNWNhNTJjIiwidCI6ImYzMjM4N2U3LTY3NWMtNDZjNS05MTZjLWNlNTNiMzIwMzU0ZiIsImMiOjEwfQ%3D%3D"
+          target="_blank"
+          rel="noopener"
+          >Open Power BI report →</a
+        ><a href="/#contact">Discuss a project →</a>
+      </article>
+    </div>
+    <section class="study" aria-labelledby="finding">
+      <figure>
+        <figcaption>December revenue breakdown</figcaption>
+        <dl>
+          <div class="bar-row"><dt>Monthly revenue</dt><dd><span aria-hidden="true" style="width:100.000%"></span>143M</dd></div>
+          <div class="bar-row"><dt>MHA revenue</dt><dd><span aria-hidden="true" style="width:6.993%"></span>10M</dd></div>
+        </dl>
+        <p>Source — Power BI preview above. Values reflect the filters shown.</p>
+      </figure>
+      <div>
+        <small>What stands out</small>
+        <h2 id="finding"><strong>153M</strong> total ATM revenue</h2>
+        <p>The two revenue cards add up to 153M. Monthly revenue accounts for roughly 93.5% of that total. The overview also shows 94.8% average uptime and a 60.2% gross profit margin.</p>
+        <h3>Next step</h3>
+        <p>Compare cost per transaction across similar machines. If a machine has high unit costs and low uptime, review its outage history before deciding whether to move it.</p>
+      </div>
+      <div>
+        <small>Suggested data model</small>
+        <h2>One row per ATM per month</h2>
+        <p>Use an ATM table for state and machine type. Link it to monthly activity by ATM ID and filter activity by month. If there are several maintenance invoices, total them by machine and month before joining them to activity.</p>
+      </div>
+      <div>
+        <small>DAX example</small>
+        <h2>Cost per transaction</h2>
+        <p>This weights each transaction equally. A month with no transactions returns blank and needs a separate downtime check.</p>
+        <details>
+          <summary>View example measure</summary>
+          <pre><code>Cost per transaction =
+DIVIDE(
+    SUM('ATM Month'[Total Cost]),
+    SUM('ATM Month'[Transactions])
+)</code></pre>
+          <p>This example uses illustrative table and column names for the suggested model.</p>
+        </details>
+      </div>
+    </section>
+    <nav class="related" aria-label="Related Power BI work">
+      <small>Explore more Power BI work</small>
+      <a href="/election-analysis">UP Assembly election results →</a>
+      <a href="/education-recruitment">Student recruitment and commissions →</a>
+      <a href="/library">DAX examples and cheat sheet →</a>
+    </nav>
+    <button id="ga-settings" type="button">Cookie settings</button>
+  </main>
+</html>

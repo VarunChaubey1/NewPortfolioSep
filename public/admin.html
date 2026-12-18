@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <title>Studio · AnalystVarun</title>
+    <link rel="stylesheet" href="/admin.css" />
+    <script defer src="/console.js?v=stats2"></script>
+    <script defer src="/admin.js"></script>
+  </head>
+  <body>
+    <header>
+      <a href="/"><b>VC</b> AnalystVarun</a><span>Private workspace</span
+      ><button hidden id="logout">Sign out</button>
+    </header>
+    <main>
+      <form id="login" hidden>
+        <small>Owner access</small>
+        <h1>Studio dashboard<span>.</span></h1>
+        <label
+          >Admin access key<input type="password" id="key" autocomplete="current-password" required
+        /></label>
+        <button class="hot">Sign in →</button>
+      </form>
+      <p id="error" role="alert"></p>
+      <section id="inbox" hidden>
+        <h1>Studio <span>dashboard.</span></h1>
+        <nav id="views" class="row" aria-label="Dashboard">
+          <button data-pane="reports">Analytics</button><button data-pane="messages">Inbox</button
+          ><button data-pane="editor">Content</button><button data-pane="delivery">Email</button>
+        </nav>
+        <section id="reports" hidden>
+          <div class="row">
+            <h2>Website traffic</h2>
+            <select id="period" aria-label="Date range">
+              <option value="7">7 days</option>
+              <option selected value="30">30 days</option></select
+            ><button id="reloadStats">Refresh</button>
+          </div>
+          <p id="report-note" role="status"></p>
+          <div id="charts"></div>
+        </section>
+        <section id="editor" hidden>
+          <h2>Portfolio content</h2>
+          <div class="panels">
+            <article>
+              <label>Section<select id="field"></select></label>
+              <label>Public text<textarea rows="6" id="copy"></textarea></label>
+              <p>
+                Only publish authorised content. Clear the text to restore the original value. Clearing the quote hides Prem Gill’s endorsement. Only use his authorised wording here.
+              </p>
+              <button id="publish">Publish text</button>
+            </article>
+            <article>
+              <h2>Résumé</h2>
+              <a href="/Varun-Chaubey-Resume.pdf" target="_blank">Current PDF ↗</a>
+              <p>
+                Choose a public PDF under 1.5 MB. This changes all download links. Keep the source file as a
+                backup.
+              </p>
+              <input aria-label="New résumé" type="file" accept="application/pdf" id="resume" /><a
+                id="inspect"
+                target="_blank"
+                rel="noopener"
+                hidden
+                >Review selected PDF ↗</a
+              >
+              <button id="upload" disabled>Publish résumé</button>
+            </article>
+          </div>
+          <p id="saved" role="status"></p>
+        </section>
+        <section id="delivery" hidden>
+          <h2>Delivery settings</h2>
+          <p id="delivery-state"></p>
+          <article>
+            <small>Owner notification</small>
+            <h2>New portfolio enquiry</h2>
+            <p>
+              Owner emails include the visitor’s name, email, enquiry type, message and reference. Use Direct Reply to start a new email or open the dashboard for full details.
+            </p>
+          </article>
+          <article>
+            <small>Visitor confirmation</small>
+            <h2>Thanks for reaching out.</h2>
+            <p>Your message has been received. Keep your enquiry reference for any follow-up.</p>
+          </article>
+        </section>
+        <section id="messages">
+          <div class="row">
+            <h2>Enquiries</h2>
+            <button id="export">Export filtered CSV ↓</button>
+            <button id="refresh">Refresh</button>
+          </div>
+          <p id="mail"></p>
+          <div id="metrics"></div>
+          <div class="row tools">
+            <input
+              type="search"
+              id="search"
+              aria-label="Search enquiries"
+              placeholder="Search name, email or reference"
+            />
+            <select id="kind" aria-label="Type">
+              <option value="">All types</option>
+              <option value="hire">Recruiter</option>
+              <option value="client">Freelance client</option>
+              <option value="general">General enquiry</option>
+            </select>
+            <select id="filter" aria-label="Status">
+              <option value="">All statuses</option>
+              <option>New</option>
+              <option>Contacted</option>
+              <option>Closed</option>
+            </select>
+          </div>
+          <p id="due" role="status"></p>
+          <div id="items"></div>
+        </section>
+      </section>
+    </main>
+  </body>
+</html>

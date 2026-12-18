@@ -1,52 +1,39 @@
-# AnalystVarun — Portfolio
+# AnalystVarun cinematic portfolio V12
 
-Live at https://www.analystvarun.com (GitHub Pages + custom domain via CNAME).
+Edit `public/` for the current site. Wrangler runs `node build.mjs` to rebuild `dist/` from those sources before deployment. Run `npm ci` and `npm run build` to inspect the generated site locally. The build replaces the contents of `dist/` and generates cacheable assets under `dist/static/`. The top-level HTML, legacy assets and SETUP.md belong to the previous GitHub Pages version. The main branch remains available for fallback.
 
-The entire site is a single `index.html` — all CSS and JS are inline. There is
-no build step and no external `script.js`/`style.css`. The only other assets are
-`images/` and the self-hosted font in `fonts/` (Geist, SIL Open Font License —
-licence file is in the folder).
+## Development
 
-Page content (projects, case studies, services, process, pricing, FAQ) is plain
-HTML inside `index.html`, so search engines, link previews and AI crawlers see it
-without running JavaScript. JavaScript is only used for behaviour (hero report
-demo, nav, forms, WhatsApp widget, popup, USD pricing switch).
+Use Node 24 and run `npm ci`. Set ADMIN_KEY in an ignored .dev.vars file to a random local string of at least 32 characters. Never use a production key for local tests.
 
-## Local development
+1. Run `npx wrangler d1 migrations apply DB --local`.
+2. Run `npm run dev`.
+3. In another terminal run `node --env-file=.dev.vars tests/inbox.mjs`. This writes a synthetic enquiry to local D1 only.
 
-```powershell
-python -m http.server 8000
-```
+## Production
 
-Then open http://localhost:8000
+Use `npx wrangler login` in the owner's account and check the DB binding in wrangler.jsonc. Run `npm run migrate` before deploying schema changes. Run `npm run deploy` from this branch to publish. Git pushes alone do not deploy. Keep ADMIN_KEY in Worker secrets. Rotate with `npx wrangler secret put ADMIN_KEY`. Rotation invalidates existing sessions.
 
-## Where to edit things
+The www CNAME and apex GitHub Pages A records need Cloudflare proxying for the two Worker routes. Leave email records alone. Verify the homepage, résumé, /admin login and logout and all four report dialogs. To roll back the application use Wrangler rollback to a verified version. To restore the prior GitHub Pages site return the original web records to DNS only while Pages is still configured. This bypasses the inbox and leaves D1 intact.
 
-Everything lives in `index.html`. Search for these markers:
+## Enquiries
 
-| Setting | Search for |
-|---|---|
-| Free meeting link (cal.com) | `var BOOKING` |
-| Contact email (one place) | `var CONTACT` |
-| Contact form email (EmailJS key) | `var EMAILJS_CONFIG` |
-| GA4 / Clarity IDs | `var ANALYTICS` |
-| Google Reviews | `var GOOGLE_REVIEWS` |
-| Testimonials (section stays hidden until this has entries) | `var TESTIMONIALS` |
-| Lead webhook (Google Sheet) | `var LEADS` |
-| Projects / portfolio cards (HTML) | `id="projGrid"` |
-| Extra dashboards gallery (HTML) | `id="moreGrid"` |
-| Case studies (HTML) | `id="caseGrid"` |
-| Services + industries (HTML) | `id="svcGrid"`, `id="indGrid"` |
-| Process steps (HTML) | `id="stepGrid"` |
-| Pricing plans (HTML; `data-u` = text shown outside India) | `id="planGrid"` |
-| FAQs (HTML; also update the FAQPage JSON-LD in `<head>`) | `id="faqGrid"` |
-| Hero report sample data | `var Report` |
-| Colours / design tokens | `:root{` |
+The private inbox is at /admin. Treat submissions as personal data. Sessions last eight hours. Email notifications stay queued until MAIL_FROM and RESEND_API_KEY are configured. New enquiries trigger immediate delivery. Cron retries pending messages. The owner notification includes personal data and a reply link. Keep MAIL_TO private and include the mailbox in deletion requests. The visitor receipt never echoes the submitted message.
 
-Removed in the September 2026 cleanup (no longer in the code): visitor counter,
-"online now" heartbeat, AdSense slots, Buy-Me-a-Coffee/UPI button, credentials
-gallery, IP-based geo lookup (ipapi.co) and silent visit logging. USD pricing for
-non-India visitors is now decided from the browser time zone, with no network call.
-`images/achievement/` is no longer referenced and can be deleted.
+## Studio V12
 
-Full setup instructions: see `SETUP.md`.
+Run migrations 0002 and 0003 before deploying V12. They extend the leads table in place. Roll back the Worker independently if needed. Preserve the D1 database during rollback.
+
+Use /admin for Analytics, Inbox, Content and Email. Dates for the analytics range use UTC. Daily counts estimate people by daily keyed hash of address and screen class. Browser blocking, repeat days and shared networks affect totals. No client messages or identities go into the analytics table. A scheduled task removes old events. CSV export follows the current inbox filters.
+
+Content overrides are plain text stored in D1. Clearing an override restores the original HTML. The résumé uploaded in Content takes precedence over the repository PDF. Save a copy before replacing it. Only use authorised public documents under 1.5 MB. No CMS changes are committed to GitHub.
+
+Use Worker secrets for RESEND_API_KEY and MAIL_FROM after verifying a sender and checking provider limits. New submissions received with these configured queue a transactional receipt. Older submissions never generate a visitor receipt. Domain forwarding is independent. Run node tests/notifications.mjs to check both paths with mocked delivery.
+
+The Campaign Booster chart uses illustrative weekly figures and anonymous brand labels. Keep non-public audit documents out of this repository. Absolute Barbecues and Channelplay artwork comes from https://www.absolutebarbecues.com/images/logo.webp and https://www.channelplay.in/images/logo.svg respectively.
+
+### Enquiry spam protection
+
+The public Turnstile site key is in wrangler.jsonc. Before deploying, set TURNSTILE_SECRET_KEY as an encrypted production Worker secret for the same Managed widget. Never commit the secret. The review step loads the widget on demand, and the Worker checks the enquiry action and exact hostname before storing a lead or sending email. Verification failures leave email and WhatsApp available. Local inbox tests run on loopback without a secret.
+
+Run node tests/turnstile.mjs for mocked Siteverify checks and node tests/instant.mjs for delivery tests. Verify a real submission after deployment.

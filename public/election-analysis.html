@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="/ga.css?v=stats3"><script defer src="/ga.js?v=stats3"></script>
+  <script src="/measure.js?v=stats3" defer></script>
+  <link rel="canonical" href="https://www.analystvarun.com/election-analysis" /><meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website"><meta property="og:url" content="https://www.analystvarun.com/election-analysis">
+<meta property="og:title" content="UP Assembly Election Results in Power BI | Varun Chaubey">
+<meta property="og:description" content="Explore Uttar Pradesh Assembly election results by constituency in Power BI. Compare party vote share, turnout and postal votes alongside general votes.">
+<meta property="og:image:alt" content="Power BI report of Uttar Pradesh Assembly votes by party, constituency and voting method">
+<meta property="og:image" content="https://www.analystvarun.com/images/report1.jpg">
+<meta name="twitter:title" content="UP Assembly Election Results in Power BI | Varun Chaubey">
+<meta name="twitter:description" content="Explore Uttar Pradesh Assembly election results by constituency in Power BI. Compare party vote share, turnout and postal votes alongside general votes.">
+<meta name="twitter:image" content="https://www.analystvarun.com/images/report1.jpg">
+<title>UP Assembly Election Results in Power BI | Varun Chaubey</title><meta name="robots" content="index,follow" /><meta
+    name="description"
+    content="Explore Uttar Pradesh Assembly election results by constituency in Power BI. Compare party vote share, turnout and postal votes alongside general votes."
+  /><link rel="stylesheet" href="portfolio.css" /><link rel="stylesheet" href="studio.css" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "CreativeWork",
+      "name": "UP Assembly Election Results in Power BI",
+      "url": "https://www.analystvarun.com/election-analysis",
+      "description": "Explore Uttar Pradesh Assembly election results by constituency in Power BI. Compare party vote share, turnout and postal votes alongside general votes.",
+      "author": {
+        "@id": "https://www.analystvarun.com/#person",
+        "@type": "Person",
+        "name": "Varun Chaubey",
+        "url": "https://www.analystvarun.com/"
+      },
+      "isPartOf": {
+        "@id": "https://www.analystvarun.com/#website",
+        "@type": "WebSite",
+        "url": "https://www.analystvarun.com/",
+        "name": "Analyst Varun"
+      },
+      "image": "https://www.analystvarun.com/images/report1.jpg"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Portfolio",
+          "item": "https://www.analystvarun.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "UP Assembly election results",
+          "item": "https://www.analystvarun.com/election-analysis"
+        }
+      ]
+    }
+  ]
+}
+</script>
+  <main class="desk">
+    <nav><a href="/#work">← Selected work</a><small>Varun Chaubey / Power BI</small></nav>
+    <h1>Election Dashboard<em>.</em></h1>
+    <div class="two">
+      <img alt="Power BI report of Uttar Pradesh Assembly votes by party, constituency and voting method" decoding="async" srcset="images/report1-small.webp 640w, images/report1.webp 1200w" sizes="(max-width: 800px) 94vw, 50vw" src="images/report1.jpg" />
+      <article class="panel">
+        <small>Public data / Case study</small>
+        <h2>How close are the party vote counts?</h2>
+        <p>Compare parties within one Uttar Pradesh Assembly constituency. Keep postal and general votes separate when checking how the total was calculated.</p>
+        <small>Try this comparison</small>
+        <p>Choose one constituency and leave the party filter on All. Compare the two largest bars, then check whether the vote cards reflect the same selection.</p>
+        <a
+          href="https://app.powerbi.com/view?r=eyJrIjoiZDgxYTcyNjQtNDI3Yi00OWJiLTlhZjgtYjIwOWFlZGY4Y2JhIiwidCI6ImYzMjM4N2U3LTY3NWMtNDZjNS05MTZjLWNlNTNiMzIwMzU0ZiIsImMiOjEwfQ%3D%3D"
+          target="_blank"
+          rel="noopener"
+          >Open Power BI report →</a
+        ><a href="/#contact">Discuss a project →</a>
+      </article>
+    </div>
+    <section class="study" aria-labelledby="finding">
+      <figure>
+        <figcaption>Votes shown in the party chart</figcaption>
+        <dl>
+          <div class="bar-row"><dt>SP</dt><dd><span aria-hidden="true" style="width:100.000%"></span>106,839</dd></div>
+          <div class="bar-row"><dt>BJP</dt><dd><span aria-hidden="true" style="width:96.757%"></span>103,374</dd></div>
+          <div class="bar-row"><dt>BSP</dt><dd><span aria-hidden="true" style="width:50.655%"></span>54,119</dd></div>
+        </dl>
+        <p>Source — Power BI preview above. Values reflect the filters shown.</p>
+      </figure>
+      <div>
+        <small>What stands out</small>
+        <h2 id="finding"><strong>3,465</strong> votes between SP and BJP</h2>
+        <p>The SP bar exceeds the BJP bar by 3,465 votes. The preview shows “All” in the constituency selector and “Agra Cantt.” on a separate card. The gap describes the bars shown here. It cannot establish a constituency winner.</p>
+        <h3>Next step</h3>
+        <p>Before reporting a result, confirm the election year and seat across all visuals. Reconcile postal and general votes with the exact total. Rounded values in millions can hide a narrow gap.</p>
+      </div>
+      <div>
+        <small>Suggested data model</small>
+        <h2>One result per candidate and constituency</h2>
+        <p>Keep election, constituency and party as separate filters. Store the electorate once per constituency and election so summing candidate rows cannot multiply the voter count.</p>
+      </div>
+      <div>
+        <small>DAX example</small>
+        <h2>Party vote share</h2>
+        <p>Use the party dimension for the chart and slicer. The denominator keeps the election and seat filters while including all parties. Include NOTA as a separate choice if it belongs in the total.</p>
+        <details>
+          <summary>View example measure</summary>
+          <pre><code>Party vote share =
+DIVIDE(
+    SUM(Results[Votes]),
+    CALCULATE(
+        SUM(Results[Votes]),
+        REMOVEFILTERS(Party)
+    )
+)</code></pre>
+          <p>This example uses illustrative table and column names for the suggested model.</p>
+        </details>
+      </div>
+    </section>
+    <nav class="related" aria-label="Related Power BI work">
+      <small>Explore more Power BI work</small>
+      <a href="/restaurant-analytics">Zomato restaurant analysis →</a>
+      <a href="/atm-analytics">ATM costs and transactions →</a>
+      <a href="/library">DAX examples and cheat sheet →</a>
+    </nav>
+    <button id="ga-settings" type="button">Cookie settings</button>
+  </main>
+</html>

@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="/ga.css?v=stats3"><script defer src="/ga.js?v=stats3"></script>
+  <script src="/measure.js?v=stats3" defer></script>
+  <link rel="canonical" href="https://www.analystvarun.com/library" /><meta name="description" content="Download a cheat sheet with 10 Power BI DAX measures. See how to calculate interactions per 1,000 views and compare completed weeks using a date table."><meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website"><meta property="og:url" content="https://www.analystvarun.com/library">
+<meta property="og:title" content="Power BI DAX Cheat Sheet &amp; Examples | Varun Chaubey">
+<meta property="og:description" content="Download a cheat sheet with 10 Power BI DAX measures. See how to calculate interactions per 1,000 views and compare completed weeks using a date table.">
+<meta property="og:image" content="https://www.analystvarun.com/share.png">
+<meta name="twitter:title" content="Power BI DAX Cheat Sheet &amp; Examples | Varun Chaubey">
+<meta name="twitter:description" content="Download a cheat sheet with 10 Power BI DAX measures. See how to calculate interactions per 1,000 views and compare completed weeks using a date table.">
+<meta name="twitter:image" content="https://www.analystvarun.com/share.png">
+<title>Power BI DAX Cheat Sheet &amp; Examples | Varun Chaubey</title><link href="portfolio.css" rel="stylesheet" /><link href="studio.css" rel="stylesheet" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "CollectionPage",
+      "name": "Power BI DAX Cheat Sheet & Examples",
+      "url": "https://www.analystvarun.com/library",
+      "description": "Download a cheat sheet with 10 Power BI DAX measures. See how to calculate interactions per 1,000 views and compare completed weeks using a date table.",
+      "author": {
+        "@id": "https://www.analystvarun.com/#person",
+        "@type": "Person",
+        "name": "Varun Chaubey",
+        "url": "https://www.analystvarun.com/"
+      },
+      "isPartOf": {
+        "@id": "https://www.analystvarun.com/#website",
+        "@type": "WebSite",
+        "url": "https://www.analystvarun.com/",
+        "name": "Analyst Varun"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Portfolio",
+          "item": "https://www.analystvarun.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "DAX examples and cheat sheet",
+          "item": "https://www.analystvarun.com/library"
+        }
+      ]
+    }
+  ]
+}
+</script>
+  <main class="desk">
+    <nav>
+      <a href="/#services">← Studio</a><a download href="dax-cheatsheet.pdf">Download 10 DAX measures ↓</a>
+    </nav>
+    <h1>Power BI <em>field notes.</em></h1><a href="/power-bi-case-studies.pdf" download>Download five case studies (PDF) ↓</a>
+    <article class="panel"><small>Performance / Fabric</small><h2>Three minutes to under 30 seconds</h2><p>A guide to timing visuals, testing DAX totals and checking Direct Lake models.</p><a href="/bi-performance">Read the walkthrough →</a></article>
+    <article class="panel">
+      <small>01 / Marketing analytics</small>
+      <h2>When views rise and interactions fall</h2>
+      <p>
+        In my weekly audit, I found that Instagram views and interactions could move in opposite directions. I use interactions per 1,000 views to compare weeks with different audience sizes, then check the content mix before suggesting a change.</p>
+      <p>
+        Use a ratio of totals across brands. Averaging each brand’s rate gives the smallest account the same
+        weight as the largest one.
+      </p>
+      <pre>
+Interactions per 1K =
+DIVIDE ( SUM ( Posts[Interactions] ) * 1000, SUM ( Posts[Views] ) )</pre>
+      <a href="/#campaign">Read my audit notes →</a>
+    </article>
+    <article class="panel">
+      <small>02 / Time intelligence</small>
+      <h2>Compare complete weeks</h2>
+      <p>
+        Select a completed seven-day period in a continuous date table related to your fact table. Compare the
+        same weekdays and check whether the prior period has data.
+      </p>
+      <pre>
+Prior Week Views =
+CALCULATE ( SUM ( Posts[Views] ), DATEADD ( 'Date'[Date], -7, DAY ) )</pre>
+    </article>
+    <nav class="related" aria-label="Related Power BI work">
+      <small>Explore more Power BI work</small>
+      <a href="/atm-analytics">ATM costs and transactions →</a>
+      <a href="/election-analysis">UP Assembly election results →</a>
+      <a href="/restaurant-analytics">Zomato restaurant analysis →</a>
+      <a href="/education-recruitment">Student recruitment and commissions →</a>
+    </nav>
+    <button id="ga-settings" type="button">Cookie settings</button>
+  </main>
+</html>

@@ -1,0 +1,41 @@
+#quote-email {
+  max-width:min(540px,calc(100vw - 28px));
+  max-height:90dvh;
+  padding:clamp(18px,4vw,32px);
+  background:radial-gradient(ellipse at top right,#43251a,transparent 54%),#171513;
+  border:1px solid #815037;
+  margin:auto;
+  overscroll-behavior:contain;
+}
+#quote-close {
+  border:1px solid #ffffff38;
+  color:inherit;
+  background:transparent;
+  border-radius:50%;
+  width:42px;
+  height:42px;
+  font:24px/1 system-ui;
+}
+#quote-email h2 {font-size:clamp(30px,6vw,42px);margin:10px 0 18px}
+#quote-title span,#quote-email .tiny {color:#ff8555}
+#quote-email p {font-size:14px;line-height:1.6;overflow-wrap:anywhere}
+#quote-email strong {margin-left:6px;color:#fff8ee;font-weight:500}
+#quote-body {
+  margin:18px 0;
+  padding:16px;
+  font:inherit;
+  font-size:16px;
+  line-height:1.5;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+  user-select:text;
+  background:#100f0e;
+  border:1px solid #ffffff26;
+  border-radius:10px;
+  max-height:26dvh;
+  overflow:auto;
+}
+.quote-actions {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#quote-email .pill {justify-content:center;padding:12px 6px;font-size:14px}
+#quote-status {margin-top:16px}
+@media(max-width:365px){.quote-actions {grid-template-columns:1fr}}

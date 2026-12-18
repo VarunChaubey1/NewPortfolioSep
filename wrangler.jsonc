@@ -1,0 +1,15 @@
+{
+  "name": "analystvarun-portfolio",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-01-01",
+  "workers_dev": true,
+  "routes": [{"zone_name":"analystvarun.com","pattern":"www.analystvarun.com/*"},{"zone_name":"analystvarun.com","pattern":"analystvarun.com/*"}],
+  "preview_urls": false,
+  "triggers": {"crons": ["*/5 * * * *"]},
+  "build": { "command": "node build.mjs", "watch_dir": "public" },
+  "assets": { "directory": "./dist", "binding": "ASSETS", "not_found_handling": "404-page", "run_worker_first": ["/", "/api/*","/Varun-Chaubey-Resume.pdf"] },
+  "d1_databases": [
+    {"binding": "DB", "database_name": "analystvarun-enquiries", "database_id": "9b892931-7b60-492f-8775-b67b4b45e09e"}
+  ],
+  "vars": {"TURNSTILE_SITE_KEY":"0x4AAAAAAG0Dlxo0ZpqdMbWq","SITE_URL":"https://www.analystvarun.com","MAIL_TO":"varunchaubey34@gmail.com"}
+}

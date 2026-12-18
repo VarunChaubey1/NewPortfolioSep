@@ -1,0 +1,112 @@
+.navlinks [data-recruiter] {
+  background: none;
+  padding: 0;
+  border: 0;
+  color: var(--accent);
+  text-align: left;
+  font-weight: 650;
+}
+.navlinks [data-recruiter]:hover {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+@media (min-width: 801px) and (max-width: 1150px) {
+  #navlinks {
+    gap: 6px 9px;
+    flex: 1 1 0;
+    min-width: 0;
+    flex-wrap: wrap;
+    justify-content: center;
+    line-height: 1.2;
+  }
+  .nav-inner .brand,
+  .navend .pill {
+    white-space: nowrap;
+  }
+  .nav-inner {
+    gap: 12px;
+  }
+}
+#experience [data-recruiter] {
+  margin-top: 20px;
+  border-color: #ff784975;
+}
+#recruiter {
+  max-width: min(630px, calc(100vw - 24px));
+  max-height: calc(100dvh - 32px);
+  padding: clamp(18px, 4vw, 34px);
+  background: radial-gradient(ellipse at 94% 0%, #512a19, transparent 48%), #151412;
+  border: 1px solid #ff99554d;
+  overscroll-behavior: contain;
+}
+html:not(.motion-off) #recruiter[open] {
+  animation: open-scene 0.28s ease-out;
+}
+#recruiter .icon-btn {
+  font-size: 22px;
+}
+#recruiter h2 {
+  margin: 18px 0 4px;
+  font-size: clamp(32px, 6vw, 52px);
+}
+#recruiter p {
+  margin: 0;
+  line-height: 1.5;
+}
+#recruiter .role-line {
+  color: var(--ink);
+  font-size: 16px;
+}
+#recruiter dl {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr;
+  gap: 16px 10px;
+  margin: 20px 0;
+  padding: 18px 0;
+  border-block: 1px solid var(--line);
+}
+#recruiter dt,
+#recruiter h3 {
+  font: 11px var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #c1b9af;
+  margin: 0 0 6px;
+}
+#recruiter dd {
+  margin: 0;
+  font-weight: 600;
+  line-height: 1.35;
+}
+#recruiter .joining {
+  color: var(--accent);
+}
+#recruiter .tags {
+  margin: 10px 0 20px;
+}
+#recruiter .actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 24px;
+}
+#recruiter .actions a {
+  min-height: 44px;
+}
+@media (max-width: 460px) {
+  #recruiter {
+    font-size: 14px;
+  }
+  #recruiter .actions a {
+    flex: 1 1 auto;
+    padding-inline: 11px;
+  }
+  #recruiter dl {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (min-width: 801px) {
+  #navlinks > * {
+    white-space: nowrap;
+  }
+}
