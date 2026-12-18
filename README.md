@@ -1,6 +1,20 @@
-# AnalystVarun cinematic portfolio V12
+# Varun Chaubey | Power BI portfolio
 
-Edit `public/` for the current site. Wrangler runs `node build.mjs` to rebuild `dist/` from those sources before deployment. Run `npm ci` and `npm run build` to inspect the generated site locally. The build replaces the contents of `dist/` and generates cacheable assets under `dist/static/`. The top-level HTML, legacy assets and SETUP.md belong to the previous GitHub Pages version. The main branch remains available for fallback.
+Explore Power BI dashboards, data models and reporting automation on [AnalystVarun](https://www.analystvarun.com/).
+
+## Selected work
+
+- [Absolute Barbecues](https://www.analystvarun.com/absolute-barbecues) covers revenue and guest trends across 21 restaurant outlets.
+- [ATM analytics](https://www.analystvarun.com/atm-analytics) compares revenue, operating costs and profitability.
+- [Power BI performance](https://www.analystvarun.com/bi-performance) walks through semantic model, DAX and Microsoft Fabric improvements.
+
+[Download the case studies (PDF)](https://www.analystvarun.com/power-bi-case-studies.pdf) · [Browse the library](https://www.analystvarun.com/library) · [View consulting services](https://www.analystvarun.com/power-bi-services)
+
+## Repository layout
+
+The Cloudflare portfolio from `cloudflare-v11` is now included in `main`. Edit the site in `public/`, Worker code in `worker/` and D1 schema changes in `migrations/`. The root HTML and `SETUP.md` document the earlier GitHub Pages site.
+
+Run `npm ci` and `npm run build` with Node 24. The build replaces `dist/` and generates cacheable assets in `dist/static/`. Wrangler runs the same build before deployment.
 
 ## Development
 
@@ -12,9 +26,9 @@ Use Node 24 and run `npm ci`. Set ADMIN_KEY in an ignored .dev.vars file to a ra
 
 ## Production
 
-Use `npx wrangler login` in the owner's account and check the DB binding in wrangler.jsonc. Run `npm run migrate` before deploying schema changes. Run `npm run deploy` from this branch to publish. Git pushes alone do not deploy. Keep ADMIN_KEY in Worker secrets. Rotate with `npx wrangler secret put ADMIN_KEY`. Rotation invalidates existing sessions.
+Use `npx wrangler login` in the owner's account and check the DB binding in wrangler.jsonc. Run `npm run migrate` before deploying schema changes. Run `npm run deploy` from the verified release commit to publish. Git pushes alone do not deploy. Keep ADMIN_KEY in Worker secrets. Rotate with `npx wrangler secret put ADMIN_KEY`. Rotation invalidates existing sessions.
 
-The www CNAME and apex GitHub Pages A records need Cloudflare proxying for the two Worker routes. Leave email records alone. Verify the homepage, résumé, /admin login and logout and all four report dialogs. To roll back the application use Wrangler rollback to a verified version. To restore the prior GitHub Pages site return the original web records to DNS only while Pages is still configured. This bypasses the inbox and leaves D1 intact.
+The www CNAME and apex GitHub Pages A records need Cloudflare proxying for the two Worker routes. Leave email records alone. Verify the homepage, résumé, /admin login and logout and the report links. To roll back the application use Wrangler rollback to a verified version. To restore the prior GitHub Pages site return the original web records to DNS only while Pages is still configured. This bypasses the inbox and leaves D1 intact.
 
 ## Enquiries
 
