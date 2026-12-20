@@ -4,15 +4,15 @@ Explore Power BI dashboards, data models and reporting automation on [AnalystVar
 
 ## Selected work
 
-- [Absolute Barbecues](https://www.analystvarun.com/absolute-barbecues) covers revenue and guest trends across 21 restaurant outlets.
-- [ATM analytics](https://www.analystvarun.com/atm-analytics) compares revenue, operating costs and profitability.
+- [Reusable reporting models](https://www.analystvarun.com/semantic-modeling) covers DAX reuse, build time and validation.
+- [ATM analytics](https://www.analystvarun.com/atm-analytics) compares maintenance costs using synthetic data.
 - [Power BI performance](https://www.analystvarun.com/bi-performance) walks through semantic model, DAX and Microsoft Fabric improvements.
 
 [Download the case studies (PDF)](https://www.analystvarun.com/power-bi-case-studies.pdf) · [Browse the library](https://www.analystvarun.com/library) · [View consulting services](https://www.analystvarun.com/power-bi-services)
 
 ## Repository layout
 
-The Cloudflare portfolio from `cloudflare-v11` is now included in `main`. Edit the site in `public/`, Worker code in `worker/` and D1 schema changes in `migrations/`. The root HTML and `SETUP.md` document the earlier GitHub Pages site.
+The Cloudflare portfolio from `cloudflare-v11` is now included in `main`. Edit the site in `public/`, Worker code in `worker/` and D1 schema changes in `migrations/`. The root HTML is a minimal fallback for the earlier GitHub Pages site.
 
 Run `npm ci` and `npm run build` with Node 24. The build replaces `dist/` and generates cacheable assets in `dist/static/`. Wrangler runs the same build before deployment.
 
@@ -32,7 +32,7 @@ The www CNAME and apex GitHub Pages A records need Cloudflare proxying for the t
 
 ## Enquiries
 
-The private inbox is at /admin. Treat submissions as personal data. Sessions last eight hours. Email notifications stay queued until MAIL_FROM and RESEND_API_KEY are configured. New enquiries trigger immediate delivery. Cron retries pending messages. The owner notification includes personal data and a reply link. Keep MAIL_TO private and include the mailbox in deletion requests. The visitor receipt never echoes the submitted message.
+The private inbox is at /admin. Treat submissions as personal data. Sessions expire after 30 minutes of inactivity or eight hours total. Email notifications stay queued until MAIL_FROM and RESEND_API_KEY are configured. New enquiries trigger immediate delivery. Cron retries pending messages. The owner notification includes personal data and a reply link. Keep MAIL_TO private and include the mailbox in deletion requests. The visitor receipt never echoes the submitted message.
 
 ## Studio V12
 
@@ -40,14 +40,27 @@ Run migrations 0002 and 0003 before deploying V12. They extend the leads table i
 
 Use /admin for Analytics, Inbox, Content and Email. Dates for the analytics range use UTC. Daily counts estimate people by daily keyed hash of address and screen class. Browser blocking, repeat days and shared networks affect totals. No client messages or identities go into the analytics table. A scheduled task removes old events. CSV export follows the current inbox filters.
 
-Content overrides are plain text stored in D1. Clearing an override restores the original HTML. The résumé uploaded in Content takes precedence over the repository PDF. Save a copy before replacing it. Only use authorised public documents under 1.5 MB. No CMS changes are committed to GitHub.
+Content overrides are plain text stored in D1. Clearing an override restores the original HTML. New uploads use the public-resume-v2 document key and take precedence over the packaged public PDF. Earlier uploads are preserved under the old key for rollback. Save a copy before replacing it. Only use authorised public documents under 1.5 MB. No CMS changes are committed to GitHub.
 
 Use Worker secrets for RESEND_API_KEY and MAIL_FROM after verifying a sender and checking provider limits. New submissions received with these configured queue a transactional receipt. Older submissions never generate a visitor receipt. Domain forwarding is independent. Run node tests/notifications.mjs to check both paths with mocked delivery.
 
-The Campaign Booster chart uses illustrative weekly figures and anonymous brand labels. Keep non-public audit documents out of this repository. Absolute Barbecues and Channelplay artwork comes from https://www.absolutebarbecues.com/images/logo.webp and https://www.channelplay.in/images/logo.svg respectively.
+Keep client records, private report URLs and source datasets out of this public repository.
 
 ### Enquiry spam protection
 
 The public Turnstile site key is in wrangler.jsonc. Before deploying, set TURNSTILE_SECRET_KEY as an encrypted production Worker secret for the same Managed widget. Never commit the secret. The review step loads the widget on demand, and the Worker checks the enquiry action and exact hostname before storing a lead or sending email. Verification failures leave email and WhatsApp available. Local inbox tests run on loopback without a secret.
 
 Run node tests/turnstile.mjs for mocked Siteverify checks and node tests/instant.mjs for delivery tests. Verify a real submission after deployment.
+
+## Review and rollback for the December portfolio refresh
+
+The branch starts at `cc5bdb262b188f5c1fa7689c098dc712572192e9`. Switching back to the unchanged main branch restores the old code. After a merge, use a revert commit to preserve subsequent work. A Worker release is independent of Git. Record the deployed Worker version before publishing and roll back to that version if needed. This refresh adds no database migrations, deletes no enquiries and does not call Microsoft to disable existing Power BI links. An earlier release may expose previously published reports again.
+
+### Release checks
+
+1. Build with Node 24 and run `npm run check`. After applying the three existing migrations locally, start Wrangler with a local configuration without production routes and a temporary local ADMIN_KEY. Run `npm run check:local` in another terminal. Keep live secrets out of the local environment.
+2. Check 320, 390, 768 and 1440 pixel widths in a staging browser. Test keyboard focus and Escape in dialogs, the sales sample, page anchors, downloadable files, training enquiries, the cookie opt-out, and both motion settings. The new BI lab deliberately has no analytics. The report-only Trusted Types header is for staging diagnostics. It does not enforce Trusted Types.
+3. Review the current résumé before release. This version starts from the public PDF and ignores older D1 uploads. Republish only a reviewed public version. Confirm that the availability and job history still match the current résumé. New session IDs require one fresh admin login.
+4. Review existing embed codes in Power BI Service. Remove any unapproved publication at its source. Removing links from this branch cannot invalidate copied URLs, caches or Git history. Avoid uploading client records, private credentials and original reports.
+5. Confirm HTTPS and certificate renewal before applying the one-year host-only HSTS setting. Test Turnstile and email with separate staging credentials. Verify authenticated inbox access, expected redirects and all security headers on the deployed host. Confirm the contact mailbox, SPF, DKIM and DMARC with the domain owner. Verify MFA on hosting, repository and email accounts. Document retention and restore a local backup before changing any deletion schedules.
+6. Check Search Console indexing, submit the updated sitemap and compare mobile field performance, case study clicks, résumé clicks, enquiry reviews, failed saves and actual saved enquiries. Use synthetic staging data for monitoring. Do not send visitors' form fields or pasted rows to analytics.

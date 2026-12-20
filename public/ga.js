@@ -5,7 +5,7 @@
   const page = document.querySelector('link[rel="canonical"]').href;
   const path = new URL(page).pathname;
   const policy = path.startsWith("/privacy");
-  const projects = ["/atm-analytics", "/election-analysis", "/restaurant-analytics", "/education-recruitment", "/absolute-barbecues", "/crm-automation"];
+  const projects = ["/atm-analytics", "/restaurant-analytics", "/education-recruitment", "/bi-performance", "/semantic-modeling", "/crm-automation"];
   let active = false;
   function read() {
     try { return localStorage.getItem(key); } catch { return null; }
@@ -63,10 +63,25 @@
   const box = document.createElement("aside");
   box.id = "ga-choice";
   box.setAttribute("aria-label","Analytics cookies");
-  box.innerHTML = '<strong>Google Analytics cookies</strong><p>Allow Google to measure visits and interactions? This site also counts visits and actions without cookies, independently of your Google choice. <a href="/privacy" target="_blank" rel="noopener">Privacy policy</a></p><div><button type="button">Decline</button><button type="button">Allow</button></div>';
+  box.innerHTML = '<strong>Google Analytics cookies</strong><p>Allow Google Analytics? You can change the separate portfolio statistics setting below at any time. <a href="/privacy" target="_blank" rel="noopener">Privacy policy</a></p><div><button type="button">Decline Google</button><button type="button">Allow Google</button></div>';
+  const stats = document.createElement("input");
+  stats.type = "checkbox";
+  const label = document.createElement("label");
+  label.append(stats, " Count portfolio visits and actions without cookies");
+  box.querySelector("div").before(label);
+  const refresh = () => {
+    try { stats.checked = localStorage.getItem("av.stats.off") !== "1"; }
+    catch { stats.checked = !window.portfolioOptOut; }
+  };
+  refresh();
+  stats.onchange = () => {
+    window.portfolioOptOut = !stats.checked;
+    try { localStorage.setItem("av.stats.off", stats.checked ? "0" : "1"); } catch {}
+  };
   document.body.append(box);
   box.hidden = policy || !!read();
   settings.onclick = () => {
+    refresh();
     box.hidden = false;
     box.querySelector("button").focus();
   };
@@ -80,6 +95,7 @@
     };
   });
   addEventListener("storage", e => {
+    if (e.key === "av.stats.off") { window.portfolioOptOut = e.newValue === "1"; refresh(); }
     if (e.key === key || !e.key) {
       box.hidden = policy || !!read();
       window["ga-disable-" + id] = read() !== "yes";

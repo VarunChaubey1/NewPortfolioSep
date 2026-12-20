@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sales calculator for revenue and gross margin | Varun Chaubey</title>
+<meta name="description" content="Try a browser-based calculator for revenue, orders, gross margin and average order value. Filter by region, channel and quarter.">
+<link rel="canonical" href="https://www.analystvarun.com/bi-lab">
+<meta property="og:title" content="Sales calculator for revenue and gross margin | Varun Chaubey"><meta property="og:description" content="Try a browser-based calculator for revenue, orders, gross margin and average order value. Filter by region, channel and quarter.">
+<meta property="og:image" content="https://www.analystvarun.com/share.png"><meta property="og:url" content="https://www.analystvarun.com/bi-lab">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/portfolio.css"><link rel="stylesheet" href="/studio.css">
+<link rel="stylesheet" href="/ga.css"><link rel="stylesheet" href="/focus.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Sales calculator for revenue and gross margin", "description": "Try a browser-based calculator for revenue, orders, gross margin and average order value. Filter by region, channel and quarter.", "url": "https://www.analystvarun.com/bi-lab", "author": {"@type": "Person", "name": "Varun Chaubey", "url": "https://www.analystvarun.com/"}}</script>
+<script src="/lab.js" defer></script>
+</head><body>
+<main class="desk brief">
+<nav><a href="/">← Varun Chaubey</a><a href="/library">DAX resources</a></nav>
+<small>BI lab / INR</small><h1>Check your <em>sales metrics.</em></h1>
+<p>Start with two fictional rows. The sample should give ₹3,000 revenue, 15 orders, 16.7% gross margin and ₹200 per order.</p>
+<details class="lab importer" open><summary>Analyse your own sales data <span>Region · Channel · Quarter</span></summary>
+<p>Enter aggregated figures only. Do not paste confidential data or personal information. This tool runs in your tab. Refresh or clear the form to discard your data.</p>
+<div class="case-links"><button class="pill" type="button" id="sample">Load sample data</button><a href="/sales-template.tsv" download>Download Excel-compatible template ↓</a></div>
+<form id="paste" autocomplete="off"><label for="rows">Paste six columns from Excel, one row per monthly total for a single year. Use plain numbers in INR, without a header. Each month, region and channel combination must be unique. Orders and revenue must be non-negative. Gross profit can be negative.</label>
+<p>Month (1–12) · Region · Channel · Orders · Revenue · Gross profit</p><textarea id="rows" rows="3" required maxlength="100000" placeholder="Paste tab-separated rows here"></textarea>
+<button class="pill hot">Calculate</button> <button class="pill" type="reset">Clear data</button>
+<p role="status" id="hint">Values stay in this browser tab.</p></form><div id="calculated" hidden>
+            <div class="lab-bar">
+              <span class="lab-title">◉ / COMMERCIAL INTELLIGENCE</span
+              ><span class="lab-badge">YOUR INPUT · INR</span>
+            </div>
+            <div class="lab-body">
+              <div class="lab-controls">
+                <label
+                  >Region<select id="lab-region">
+                    <option value="all">All regions</option>
+                    <option>North</option>
+                    <option>South</option>
+                    <option>West</option>
+                    <option>East</option>
+                  </select></label
+                ><label
+                  >Channel<select id="lab-channel">
+                    <option value="all">All channels</option>
+                    <option>Online</option>
+                    <option>Retail</option>
+                  </select></label
+                ><label
+                  >Period<select id="lab-period">
+                    <option value="all">Full year</option>
+                    <option value="0">Q1</option>
+                    <option value="1">Q2</option>
+                    <option value="2">Q3</option>
+                    <option value="3">Q4</option>
+                  </select></label
+                ><button class="pill" id="lab-reset">Reset filters ↺</button>
+              </div>
+              <div aria-live="polite" class="lab-kpis">
+                <div class="lab-kpi"><small>Revenue</small><strong id="k-revenue">—</strong></div>
+                <div class="lab-kpi"><small>Orders</small><strong id="k-orders">—</strong></div>
+                <div class="lab-kpi"><small>Gross margin</small><strong id="k-margin">—</strong></div>
+                <div class="lab-kpi"><small>Avg. order value</small><strong id="k-aov">—</strong></div>
+              </div>
+              <div class="lab-chart-grid">
+                <div class="lab-chart">
+                  <h3>Revenue trend</h3>
+                  <p>Monthly revenue · INR</p>
+                  <svg
+                    aria-label="Monthly revenue from entered rows"
+                    id="lab-trend"
+                    role="img"
+                    viewbox="0 0 540 235"
+                  ></svg>
+                </div>
+                <div class="lab-chart">
+                  <h3>Revenue by region</h3>
+                  <p>Share of selected revenue</p>
+                  <div class="lab-breakdown" id="lab-breakdown"></div>
+                </div>
+              </div>
+            </div>
+            <div class="lab-foot">
+              <span>Based on your entries · Missing months are excluded</span
+              ><span id="lab-rows">—</span>
+            </div>
+          </div></details>
+
+<h2>How the figures work</h2><p>Gross margin divides total gross profit by total revenue. Average order value divides revenue by orders. A dash indicates a zero denominator. Missing months are excluded. Displayed money values are rounded.</p>
+<nav><a href="/projects">All projects →</a><a href="/#project-brief">Discuss a project →</a></nav>
+</main></body></html>

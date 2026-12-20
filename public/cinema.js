@@ -2,42 +2,11 @@
   const $ = (s) => document.querySelector(s),
     all = (s) => [...document.querySelectorAll(s)],
     off = () => document.documentElement.classList.contains("motion-off");
-  const rail = $(".live-grid"),
-    slides = all(".live-grid article");
-  function sync() {
-    const visible = slides.filter((s) => !s.hidden);
-    const i = Math.min(visible.length - 1, Math.round(rail.scrollLeft / rail.clientWidth));
-    $("#position").textContent = "0" + (slides.indexOf(visible[i]) + 1) + " / 04";
-    for (const button of all(".arrows button")) button.hidden = visible.length === 1;
-  }
-  function move(step) {
-    const i = (Math.round(rail.scrollLeft / rail.clientWidth) + step + slides.length) % slides.length;
-    rail.scrollTo({ left: i * rail.clientWidth, behavior: off() ? "instant" : "smooth" });
-  }
-  $("#earlier").onclick = () => move(-1);
-  $("#later").onclick = () => move(1);
-  rail.addEventListener("scroll", sync, { passive: true });
-  $(".filters").addEventListener("click", () => {
-    rail.scrollLeft = 0;
-    sync();
-  });
-  rail.addEventListener("focusin", (e) => {
-    const card = e.target.closest("article");
-    if (card && !card.hidden)
-      rail.scrollLeft = slides.filter((x) => !x.hidden).indexOf(card) * rail.clientWidth;
-  });
-  rail.onkeydown = (e) => {
-    if (["ArrowLeft", "ArrowRight"].includes(e.key)) {
-      e.preventDefault();
-      move(e.key === "ArrowLeft" ? -1 : 1);
-    }
-  };
-  sync();
   $("#related").onclick = () => {
     const slot = Number($(".eco-node[aria-pressed=true]").dataset.eco);
     all("[data-project]")[[2, 1, 0, 2, 0, 3][slot]].click();
   };
-  for (const target of all(".service-card,.live-grid .report-cover,#contact .pill")) {
+  for (const target of all(".service-card,#contact .pill")) {
     const reset = () => {
       for (const key of ["--rx", "--ry", "--spot", "translate"]) target.style.removeProperty(key);
     };

@@ -1,0 +1,43 @@
+import assert from "node:assert/strict";
+import { readFileSync, readdirSync } from "node:fs";
+const origin = "http://localhost:8787";
+const headers = { "Content-Type": "application/json", "X-Portfolio": "1" };
+const post = (path, data, extra = {}) => fetch(origin + "/api/" + path, {
+  method: "POST", headers: {...headers, ...extra}, body: JSON.stringify(data),
+});
+const files = readdirSync("dist");
+const pages = files.filter(f => f.endsWith(".html"));
+for (const file of pages) {
+  const html = readFileSync("dist/" + file, "utf8");
+  assert.doesNotMatch(html, /app\.powerbi\.com|<iframe|channelplay|absolute barbecues|\sonerror=/i, file);
+  const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map(m => m[1]);
+  assert.equal(ids.length, new Set(ids).size, file);
+  for (const [,json] of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g))
+    JSON.parse(json);
+  if (file === "404.html") continue;
+  const route = file === "index.html" ? "/" : "/" + file.slice(0, -5);
+  const res = await fetch(origin + route, { redirect: "manual" });
+  assert.equal(res.status, 200, route);
+  assert.match(res.headers.get("content-security-policy"), /frame-ancestors 'none'/);
+  assert.match(res.headers.get("strict-transport-security"), /max-age=31536000/);
+  assert.match(res.headers.get("cross-origin-opener-policy"), /same-origin/);
+  await res.body.cancel();
+}
+for (const route of ["/absolute-barbecues","/election-analysis"]) {
+  const r = await fetch(origin + route,{redirect:"manual"});
+  assert.equal(r.status, 302);
+  assert.equal(new URL(r.headers.get("location"), origin).pathname, "/projects");
+}
+assert.doesNotMatch(readFileSync("dist/bi-lab.html","utf8"),/ga\.js|measure\.js/);
+assert.doesNotMatch(readFileSync("dist/lab.js","utf8"),/fetch\(|sendBeacon|localStorage/);
+const sample = {intent:"hire",person:"Recruiter",role:"BI Developer",work:"Remote",
+  message:"Local test",email:"test@example.org",consent:true};
+assert.equal((await post("enquiries", sample)).status,201);
+assert.equal((await post("enquiries", sample, {Origin:"https://example.org"})).status,403);
+assert.equal((await post("enquiries", {...sample, role:""})).status,400);
+const login = await post("login",{key:process.env.ADMIN_KEY});
+assert.equal(login.status,200);
+const Cookie = login.headers.get("set-cookie").split(";")[0];
+assert.equal((await post("private/content",{field:"client0",value:"old"},{Cookie})).status,400);
+assert.equal((await post("private/logout",{},{Cookie})).status,200);
+console.log("Portfolio, headers, redirects and enquiry checks passed for",pages.length,"pages.");

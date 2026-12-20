@@ -37,7 +37,7 @@ import { enquiryCheck } from "./enquiry-check.js";
     find("#save-error").textContent = "";
     form.hidden = review;
     find("#review").hidden = !review;
-    if (review) check.start();
+    if (review) { check.start(); document.dispatchEvent(new Event("av:review")); }
     else check.clear();
     find("#step").textContent = review ? "02 / Review" : "01 / Enquiry details";
     find("#enquiry-title").firstChild.textContent = review ? "Your message" : "Get in touch";
@@ -178,6 +178,7 @@ import { enquiryCheck } from "./enquiry-check.js";
       error.textContent =
         "We could not confirm receipt. Retry with the same details or contact Varun by email.";
     } finally {
+      if (error.textContent) document.dispatchEvent(new Event("av:failed"));
       pending = false;
       save.textContent = "Submit enquiry →";
       controls.forEach((control) => (control.disabled = false));
@@ -194,15 +195,17 @@ import { enquiryCheck } from "./enquiry-check.js";
     active = null;
     find("#summary").textContent = "";
     for (const link of dialog.querySelectorAll("#send-chat, #send-mail")) link.onclick = null;
-    if (location.hash === "#enquiry") {
+    if (["#enquiry","#course","#project-brief"].includes(location.hash)) {
       history.replaceState(history.state, "", location.pathname + location.search + "#contact");
       document.querySelector("#contact [data-enquiry]").focus();
     }
   });
   function route() {
-    if (location.hash === "#enquiry") {
+    if (["#enquiry","#course","#project-brief"].includes(location.hash)) {
       document.querySelector("#contact").scrollIntoView({ behavior: "instant" });
-      open("general");
+      if (location.hash === "#course") open("client", "Online training & mentorship");
+      else if (location.hash === "#project-brief") open("client");
+      else open("general");
     } else if (dialog.open) dialog.close();
   }
   addEventListener("hashchange", route);

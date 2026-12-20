@@ -26,7 +26,7 @@
       ? "Tablet"
       : "Desktop";
   function send(action, seconds) {
-    if (optedOut()) return;
+    if (window.portfolioOptOut || optedOut()) return;
     fetch("/api/activity", {
       method: "POST",
       credentials: "omit",
@@ -45,7 +45,9 @@
       send("halfway");
     }
   }, { passive: true });
-  document.addEventListener("av:report", () => send("viewer"));
+  for (const action of ["review", "failed", "case"]) {
+    document.addEventListener("av:" + action, () => send(action));
+  }
   let start = document.hidden ? null : performance.now();
   function flush() {
     if (start !== null) {
@@ -62,7 +64,7 @@
   addEventListener("pageshow", (e) => {
     if (e.persisted) start = performance.now();
   });
-  const ids = ["atm", "election", "food", "education"];
+
   document.addEventListener(
     "click",
     (event) => {
@@ -73,21 +75,10 @@
       if (el.matches('a[download][href$="Varun-Chaubey-Resume.pdf"]')) return send("download");
       if (el.matches('a[href$="Varun-Chaubey-Resume.pdf"]')) return send("preview");
       const href = el.getAttribute("href") || "";
-      const card = el.closest(".published-card");
-      if (card) return send(ids[[...document.querySelectorAll(".published-card")].indexOf(card)]);
       if (el.hasAttribute("data-recruiter")) return send("recruiter");
       if (el.hasAttribute("data-enquiry")) return send("enquiry");
-      if (href.includes("app.powerbi.com")) {
-        if (el.closest(".ab-story") || location.pathname === "/absolute-barbecues") return send("barbecues");
-        const i = [
-          "atm-analytics",
-          "election-analysis",
-          "restaurant-analytics",
-          "education-recruitment",
-        ].indexOf(location.pathname.slice(1));
-        if (i >= 0) send(ids[i]);
-        return;
-      }
+      if (el.hasAttribute("data-case")) return send("case");
+      if (href === "/training") return send("training");
       for (const [part, key] of Object.entries({
         "dax-cheatsheet.pdf": "dax",
         "linkedin.com": "linkedin",

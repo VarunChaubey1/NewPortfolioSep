@@ -1,1 +1,17 @@
-{"private":true,"type":"module","scripts":{"build":"node build.mjs","dev":"wrangler dev","deploy":"wrangler deploy","migrate":"wrangler d1 migrations apply DB --remote"},"devDependencies":{"esbuild":"0.28.2","sharp":"0.35.5","wrangler":"4.174.0"}}
+{
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "migrate": "wrangler d1 migrations apply DB --remote",
+    "check": "npm run build && node tests/owner.mjs && node tests/stats.mjs && node tests/notifications.mjs && node tests/instant.mjs && node tests/turnstile.mjs",
+    "check:local": "node --env-file=.dev.vars tests/inbox.mjs && node --env-file=.dev.vars tests/preflight.mjs && node --env-file=.dev.vars tests/audit.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "sharp": "0.35.5",
+    "wrangler": "4.174.0"
+  }
+}

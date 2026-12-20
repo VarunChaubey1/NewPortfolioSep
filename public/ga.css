@@ -14,3 +14,7 @@
 #ga-choice button:hover,#ga-choice button:focus-visible {color:#17120e;background:#ff8655}
 #ga-settings {font:inherit;text-decoration:underline;color:inherit;background:none;border:0;cursor:pointer;padding:0}
 main > #ga-settings {display:block;margin:24px auto;font-size:14px}
+
+#ga-choice label {display:flex;align-items:center;gap:10px;min-height:44px;margin:0 0 12px;cursor:pointer}
+#ga-choice input {flex:none;width:20px;height:20px;accent-color:#ff8655}
+#ga-choice button {min-height:44px}

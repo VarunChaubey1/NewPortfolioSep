@@ -42,7 +42,7 @@ function validate(raw) {
     )
       return;
     if (value.trim()) body[field] = value.trim();
-    else if (!["budget", "timeline"].includes(field)) return;
+    else if (!["budget", "timeline", "company"].includes(field)) return;
   }
   if (/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(body.email)) return JSON.stringify(body);
 }
@@ -109,7 +109,7 @@ async function api(request, env, url, ctx) {
     if (row.hits > (login ? 12 : 20)) return fail(429);
   }
   const raw = post && !pdf ? await parse(request) : {};
-  if (!raw || typeof raw !== "object") return fail(400);
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return fail(400);
   if (post && path === "/api/activity") return record(request, raw, sql, digest, reply, fail);
   if (post && path === "/api/login") {
     if (
@@ -122,8 +122,8 @@ async function api(request, env, url, ctx) {
       ))
     )
       return fail(401);
-    const id = crypto.randomUUID() + crypto.randomUUID();
-    await sql("INSERT INTO sessions VALUES (?,?)", await digest("session:" + id), now + 28800).run();
+    const id = now + "." + crypto.randomUUID() + crypto.randomUUID();
+    await sql("INSERT INTO sessions VALUES (?,?)", await digest("session:" + id), now + 1800).run();
     return reply({ ok: true }, 200, cookie(id, 28800));
   }
   if (post && path === "/api/enquiries") {
@@ -153,10 +153,17 @@ async function api(request, env, url, ctx) {
   }
   if (path.startsWith("/api/private/")) {
     const id = request.headers.get("Cookie")?.match(/(?:^|;\s*)av_inbox=([^;]+)/)?.[1];
-    if (!id) return fail(401);
+    // The keyed digest binds the creation time to this session. Cap idle extensions at eight hours.
+    if (!id || !/^\d{10}\.[a-f0-9-]{72}$/.test(id)) return fail(401);
+    const deadline = Number(id.slice(0, 10)) + 28800;
+    if (deadline <= now) return fail(401);
     const token = await digest("session:" + id);
-    if (!(await sql("SELECT 1 FROM sessions WHERE token=? AND expires>?", token, now).first()))
-      return fail(401);
+    const session = await sql("SELECT expires FROM sessions WHERE token=? AND expires>?", token, now).first();
+    if (!session) return fail(401);
+    if (path !== "/api/private/logout" && session.expires < Math.min(deadline, now + 1800)) {
+      await sql("UPDATE sessions SET expires=max(expires,?) WHERE token=? AND expires>?",
+        Math.min(deadline, now + 1800), token, now).run();
+    }
     if (pdf) return upload(request, env, reply, fail);
     if (!post && path === "/api/private/stats")
       return reply(await stats(env.DB, url.searchParams.get("days") === "7" ? 7 : 30));
@@ -176,7 +183,7 @@ async function api(request, env, url, ctx) {
     if (post && path === "/api/private/content") {
       if (
         typeof raw.field !== "string" ||
-        !/^(availability|joining|testimonial|project[0-3]|client[0-2]|role[0-3]|quote[0-8])$/.test(
+        !/^(availability|joining|testimonial|client2|role[0-3]|quote[0-8])$/.test(
           raw.field,
         ) ||
         typeof raw.value !== "string" ||
@@ -214,19 +221,28 @@ async function api(request, env, url, ctx) {
 export default {
   scheduled,
   async fetch(request, env, ctx) {
-    const url = new URL(request.url);
-    if (url.hostname === "analystvarun.com" && url.pathname === "/") {
-      url.hostname = "www.analystvarun.com";
-      url.protocol = "https:";
-      return Response.redirect(url.href, 301);
-    }
-    if (url.pathname === "/") return home(request, env);
-    if (url.pathname === "/Varun-Chaubey-Resume.pdf") return resume(request, env);
-    if (!url.pathname.startsWith("/api/")) return env.ASSETS.fetch(request);
-    try {
-      return await api(request, env, url, ctx);
-    } catch {
-      return fail(503);
-    }
+    const response = await route(request, env, ctx);
+    const result = new Response(response.body, response);
+    result.headers.set("Strict-Transport-Security", "max-age=31536000");
+    result.headers.set("X-Content-Type-Options", "nosniff");
+    result.headers.set("Cross-Origin-Opener-Policy", "same-origin-allow-popups");
+    return result;
   },
 };
+
+async function route(request, env, ctx) {
+  const url = new URL(request.url);
+  if (url.hostname === "analystvarun.com" && url.pathname === "/") {
+    url.hostname = "www.analystvarun.com";
+    url.protocol = "https:";
+    return Response.redirect(url.href, 301);
+  }
+  if (url.pathname === "/") return home(request, env);
+  if (url.pathname === "/Varun-Chaubey-Resume.pdf") return resume(request, env);
+  if (!url.pathname.startsWith("/api/")) return env.ASSETS.fetch(request);
+  try {
+    return await api(request, env, url, ctx);
+  } catch {
+    return fail(503);
+  }
+}

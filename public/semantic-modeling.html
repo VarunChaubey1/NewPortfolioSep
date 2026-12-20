@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Power BI semantic models and reusable DAX | Varun Chaubey</title>
+<meta name="description" content="How a shared DAX library and report theme reduced dashboard build time from ten days to six at AGL.">
+<link rel="canonical" href="https://www.analystvarun.com/semantic-modeling">
+<meta property="og:title" content="Power BI semantic models and reusable DAX | Varun Chaubey"><meta property="og:description" content="How a shared DAX library and report theme reduced dashboard build time from ten days to six at AGL.">
+<meta property="og:image" content="https://www.analystvarun.com/share.png"><meta property="og:url" content="https://www.analystvarun.com/semantic-modeling">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/portfolio.css"><link rel="stylesheet" href="/studio.css">
+<link rel="stylesheet" href="/ga.css"><link rel="stylesheet" href="/focus.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "name": "Power BI semantic models and reusable DAX", "description": "How a shared DAX library and report theme reduced dashboard build time from ten days to six at AGL.", "url": "https://www.analystvarun.com/semantic-modeling", "author": {"@type": "Person", "name": "Varun Chaubey", "url": "https://www.analystvarun.com/"}}</script>
+
+<script defer src="/measure.js"></script><script defer src="/ga.js"></script></head><body>
+<main class="desk brief">
+<nav><a href="/">← Varun Chaubey</a><a href="/library">DAX resources</a></nav>
+<small>AGL / Power BI and Git</small>
+<h1>From ten days <em>to six.</em></h1>
+<p>I worked across six accounts at Adglobal360. A shared DAX library and Power BI theme reduced the time I needed to build a dashboard by four days.</p>
+<div class="example"><small>Reported build time per dashboard</small>
+<div class="bar-caption">Before <strong>10 days</strong></div><div class="track" aria-hidden="true"><i style="width:100%"></i></div>
+<div class="bar-caption">After <strong>6 days</strong></div><div class="track" aria-hidden="true"><i style="width:60%"></i></div>
+</div>
+<h2>A model for two million records</h2><p>I used a star schema and a composite model. I kept reusable DAX in Git and managed releases through development, test and production.</p>
+<h2>How to validate a reusable measure</h2><p>Take an illustrative margin calculation. For two orders with sales of 100 and 900 and profits of 40 and 90, the combined margin is 130 / 1,000, or 13%. Averaging the two margins gives 25% and overweights the smaller order.</p>
+<pre><code>Gross margin = DIVIDE([Gross profit], [Revenue])</code></pre>
+<p>Check totals, individual slices and zero revenue in each model before publishing. These example figures are synthetic.</p>
+<nav><a href="/projects">All projects →</a><a href="/#project-brief">Discuss a project →</a></nav>
+<button id="ga-settings" type="button">Cookie settings</button></main></body></html>

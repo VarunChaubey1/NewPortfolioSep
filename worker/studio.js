@@ -1,5 +1,6 @@
-const pages = ["home", "library", "atm-analytics", "election-analysis", "restaurant-analytics", "education-recruitment", "absolute-barbecues", "bi-performance", "crm-automation", "power-bi-services"];
+const pages = ["home", "training", "projects", "semantic-modeling", "bi-lab", "library", "atm-analytics", "election-analysis", "restaurant-analytics", "education-recruitment", "absolute-barbecues", "bi-performance", "crm-automation", "power-bi-services"];
 const actions = [
+  "review", "failed", "case", "training",
   "halfway", "viewer", "download", "preview",
   "view",
   "time",
@@ -110,7 +111,7 @@ export async function home(request, env) {
 export async function resume(request, env) {
   let row;
   try {
-    row = await env.DB.prepare("SELECT data FROM documents WHERE name='resume'").first();
+    row = await env.DB.prepare("SELECT data FROM documents WHERE name='public-resume-v2'").first();
   } catch {
     return env.ASSETS.fetch(request);
   }
@@ -135,6 +136,6 @@ export async function upload(request, env, reply, fail) {
     /\/(JavaScript|JS|Launch|EmbeddedFile|Encrypt)\b/i.test(text)
   )
     return fail(400);
-  await env.DB.prepare("INSERT OR REPLACE INTO documents(name,data) VALUES('resume',?)").bind(pdf).run();
+  await env.DB.prepare("INSERT OR REPLACE INTO documents(name,data) VALUES('public-resume-v2',?)").bind(pdf).run();
   return reply({ ok: true });
 }

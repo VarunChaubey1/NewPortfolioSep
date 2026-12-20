@@ -25,9 +25,7 @@ ki script sirf tab load hoti hai jab `EMAILJS_CONFIG.publicKey` bhara ho. About 
 ki photo ab `images/varun-cut.webp` (background hata kar) use karti hai; hero ka chhota
 avatar abhi bhi `images/varun.webp` hai.
 
-**Ab bhi manual kaam (sabse zyada asar):** 2–3 LinkedIn recommendations lekar
-`var TESTIMONIALS` bharo; Zomato/Election thumbnails ko clean dashboard screenshots se
-badlo; Absolute Barbecues aur Airtable case studies ke liye real screenshot + number.
+**Current public portfolio** uses the Cloudflare setup in README.md. Do not add live Power BI links or private screenshots to the fallback.
 
 ---
 

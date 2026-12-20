@@ -12,13 +12,12 @@ const dashboard = (() => {
     fileURL,
     version = 0;
   const names = {
+    client2: "Client · Campaign Booster",
     availability: "Hero availability",
     joining: "Recruiter joining time",
     testimonial: "Prem Gill · approved quote",
   };
   for (const [prefix, titles] of Object.entries({
-    project: ["ATM", "Elections", "Zomato", "Education"],
-    client: ["Absolute Barbecues", "Channelplay", "Campaign Booster"],
     role: ["TCS", "Gleuhr", "AGL", "Varahe"],
     quote: [
       "Power BI",
@@ -42,12 +41,6 @@ const dashboard = (() => {
   };
   const defaults = {
     "availability": "Open to BI roles · Immediate joining",
-    "project0": "Pick an ATM and compare its transaction volume with its maintenance costs.",
-    "project1": "Choose a constituency to see turnout, candidate vote shares and postal votes.",
-    "project2": "Compare the mix of restaurants, cuisines and ratings by city.",
-    "project3": "Track enquiry-to-enrolment conversion, commission, marketing channels, university partners and office performance across Dubai, London and Manchester.",
-    "client0": "I joined as a permanent employee and built Power BI dashboards from scratch for 21 outlets. I used SAP and Excel data to compare financial performance and growth, then presented the results directly to the CFO. I automated refreshes and used Power Automate to email weekly and monthly PDFs. That saved reporting time and reduced confusion over which spreadsheet to use.",
-    "client1": "As a permanent Channelplay employee assigned to Nykaa, I handled hourly, daily, weekly and monthly sales reporting across North, South, East and West India. I closed sales each day, tracked individual targets, calculated incentives and bonuses, and monitored offers. I used Tableau data, Excel, Power Query, VBA and Power BI to automate reports for sales and zonal managers. I presented directly to the Sales Director.",
     "client2": "I manage 15 pages and run Meta ads, from campaign setup and audience targeting to budgets and optimisation. I compare organic and paid results, track competitors and recommend what to try next. My dashboards cover reach, views, engagement, follower growth, spend, CTR and CPC.",
     "testimonial": "“What I value most about Varun is his honesty. He is someone I can trust completely.”",
     "role0": "Senior Associate",
@@ -102,14 +95,14 @@ const dashboard = (() => {
       const hit = (k) => data.actions.find((x) => x.label === k)?.n || 0;
       const total = elem("div", null, "totals");
       const pageNames = {
-        home: "Homepage", library: "Library", "atm-analytics": "ATM",
+        home: "Homepage", projects: "Projects", training: "Training", "bi-lab": "BI lab", "semantic-modeling": "Semantic models", library: "Library", "atm-analytics": "ATM",
         "election-analysis": "Election", "restaurant-analytics": "Zomato",
-        "education-recruitment": "Education", "absolute-barbecues": "Absolute Barbecues", "crm-automation": "CRM automation", "bi-performance": "Performance guide", "power-bi-services": "Services", unknown: "Earlier views · page unknown"
+        "education-recruitment": "Education", "absolute-barbecues": "Archived project", "crm-automation": "CRM automation", "bi-performance": "Performance guide", "power-bi-services": "Services", unknown: "Earlier views · page unknown"
       };
       for (const [title, num] of [
         ["Daily visitors · sum", sum("visitors")],
         ["Page views", sum("n")],
-        ["Dashboard opens", hit("viewer")],
+        ["Case study clicks", hit("case")],
         ["Résumé downloads · clicks", hit("download")],
         ["Email clicks", hit("email")],
         ["WhatsApp clicks", hit("whatsapp")],
@@ -155,8 +148,8 @@ const dashboard = (() => {
           })),
         ),
         bars(
-          "Report clicks",
-          list({ atm: "ATM", election: "Election", food: "Zomato", education: "Education", barbecues: "Absolute Barbecues" }),
+          "Earlier report clicks",
+          list({ atm: "ATM", election: "Election", food: "Zomato", education: "Education", barbecues: "Archived project" }),
         ),
         bars("Device width", data.devices),
         bars(
@@ -181,7 +174,10 @@ const dashboard = (() => {
       engagement.append(
         elem("h2", sum("n") ? Math.round(time / sum("n")) + "s per view" : "No views yet"),
         row("Scrolled halfway", hit("halfway")),
-        row("Dashboard opens", hit("viewer")),
+        row("Case study clicks", hit("case")),
+        row("Enquiry reviews", hit("review")),
+        row("Enquiry save errors", hit("failed")),
+        row("Training clicks", hit("training")),
         elem("p", "Time counts when the page is visible. Scroll counts once per load. New metrics start with this update. Follow-ups include all dates."),
       );
       group.append(engagement);

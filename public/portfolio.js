@@ -3,14 +3,7 @@
   const $ = (s) => document.querySelector(s),
     $$ = (s) => Array.from(document.querySelectorAll(s));
   let paused = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const sceneState = (window.portfolioScene = { progress: 0, paused });
-  let progress = 0;
-  let chapterIndex;
   const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
-  const ease = (x) => {
-    x = clamp(x);
-    return x * x * (3 - 2 * x);
-  };
   const projects = [
     {
       title: "A faster executive dashboard",
@@ -101,6 +94,7 @@
   function showCase(index) {
     current = (index + projects.length) % projects.length;
     const p = projects[current];
+    document.dispatchEvent(new Event("av:case"));
     $("#challenge").textContent = goals[current];
     $("#case-tag").textContent = p.tag;
     $("#case-title").textContent = p.title;
@@ -164,18 +158,7 @@
 
     $("#motion").setAttribute("aria-label", paused ? "Resume animation" : "Pause animation");
     $("#motion").title = paused ? "Resume animation" : "Pause animation";
-    if (paused) {
-      $("#hero-copy").style.opacity = "1";
-      $("#hero-copy").inert = false;
-      $("#hero-copy").removeAttribute("aria-hidden");
-      $("#chapter").style.opacity = "0";
-      $("#chapter").setAttribute("aria-hidden", "true");
-      $("#chapter3").style.opacity = "0";
-      $("#chapter3").setAttribute("aria-hidden", "true");
-      $("#hero-copy").style.transform = "none";
-    }
     scroll();
-    sceneState.paused = paused;
     window.dispatchEvent(new Event("motionchange"));
   }
   document.addEventListener("keydown", (e) => {
@@ -204,68 +187,9 @@
   );
   document.documentElement.classList.add("js");
   $$(".reveal").forEach((e) => io.observe(e));
-  const counts = new IntersectionObserver(
-    (es) =>
-      es.forEach((e) => {
-        if (!e.isIntersecting) return;
-        const n = e.target,
-          goal = +n.dataset.n;
-        counts.unobserve(n);
-        if (paused) return;
-        const start = performance.now();
-        function tick(t) {
-          const f = clamp((t - start) / 850);
-          n.textContent =
-            (n.dataset.p || "") + Math.round(goal * (1 - Math.pow(1 - f, 3))) + (n.dataset.s || "");
-          if (f < 1 && !paused) requestAnimationFrame(tick);
-          else n.textContent = (n.dataset.p || "") + goal + (n.dataset.s || "");
-        }
-        requestAnimationFrame(tick);
-      }),
-    { threshold: 0.4 },
-  );
-  $$("[data-n]").forEach((n) => counts.observe(n));
-  const journey = $(".journey");
   function scroll() {
     const max = document.documentElement.scrollHeight - innerHeight;
     $("#progress").style.transform = "scaleX(" + (max > 0 ? clamp(scrollY / max) : 0) + ")";
-    progress = paused
-      ? 0
-      : clamp(
-          -journey.getBoundingClientRect().top / Math.max(1, journey.offsetHeight - $(".stage").offsetHeight),
-        );
-    sceneState.progress = progress;
-    if (!paused) {
-      const a = ease((progress - 0.06) / 0.22),
-        b = ease((progress - 0.22) / 0.17) * (1 - ease((progress - 0.51) / 0.18)),
-        c = ease((progress - 0.66) / 0.19);
-      $("#hero-copy").style.opacity = 1 - a;
-      $("#hero-copy").style.transform = `translateY(${-65 * a}px)`;
-      $("#hero-copy").inert = a > 0.95;
-      $("#hero-copy").setAttribute("aria-hidden", a > 0.95 ? "true" : "false");
-      for (const [id, v] of [
-        ["#chapter", b],
-        ["#chapter3", c],
-      ]) {
-        const el = $(id);
-        el.style.opacity = v;
-        el.style.transform = `translateY(${(innerWidth <= 800 ? 0 : -50) + 35 * (1 - v)}%)`;
-        el.setAttribute("aria-hidden", v < 0.5 ? "true" : "false");
-      }
-      const index = progress > 0.66 ? 3 : progress > 0.28 ? 2 : 1;
-      if (index !== chapterIndex) {
-        chapterIndex = index;
-        $("#scene-index").textContent = (progress > 0.66 ? "03" : progress > 0.28 ? "02" : "01") + " — 03";
-        $(".scene-note").innerHTML =
-          "<b>● DATA SCULPTURE</b><br>" +
-          (progress > 0.66
-            ? "03 / ANALYTICS ENGINE"
-            : progress > 0.28
-              ? "02 / DATA NETWORK"
-              : "01 / SEMANTIC CORE") +
-          "<br>MOVE POINTER TO EXPLORE";
-      }
-    }
     let active = "";
     for (const s of $$("main section[id]")) if (s.getBoundingClientRect().top < 150) active = s.id;
     $$(".navlinks a").forEach((a) => a.classList.toggle("active", a.hash === "#" + active));
@@ -285,6 +209,19 @@
     { passive: true },
   );
   addEventListener("resize", scroll);
-  scroll();
+  function revealTarget() {
+    if (!location.hash) return;
+    const target = document.getElementById(location.hash.slice(1));
+    if (!target || target.matches("dialog")) return;
+    let opened = false;
+    for (let el = target; el; el = el.parentElement) {
+      if (el.matches("details:not([open])")) { el.open = true; opened = true; }
+    }
+    if (opened) target.scrollIntoView({behavior:"instant"});
+  }
+  addEventListener("hashchange", revealTarget);
+  revealTarget();
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  reduced.addEventListener("change", e => { paused = e.matches; setMotion(); });
   setMotion();
 })();
