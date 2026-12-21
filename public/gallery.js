@@ -19,7 +19,7 @@
   function filter(kind) {
     root.querySelectorAll("video").forEach(video => video.pause());
     for (const card of cards) card.hidden = kind !== "all" && card.dataset.kind !== kind;
-    root.querySelector(".power-grid").hidden = !["all","live"].includes(kind);
+    root.querySelector("#dashboards").hidden = !["all","live"].includes(kind);
     root.querySelector(".gallery-grid").hidden = kind === "live";
     for (const button of filterButtons) button.setAttribute("aria-pressed", String(button.dataset.kind === kind));
     position.textContent = cards.filter(c=>!c.hidden).length + " of " + cards.length + " projects";

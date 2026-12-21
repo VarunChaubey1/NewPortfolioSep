@@ -4,7 +4,7 @@ let draw;
 self.onmessage = ({data}) => {
   try {
     if (data.surface) {
-      data.surface.addEventListener("webglcontextlost", () => self.postMessage("failed"));
+      data.surface.addEventListener("contextlost", () => self.postMessage("failed"));
       draw = createRenderer(data.surface);
       return;
     }

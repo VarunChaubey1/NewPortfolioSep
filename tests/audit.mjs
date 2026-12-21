@@ -68,7 +68,11 @@ const gallery = html => [...html.matchAll(/<article data-kind="(demo|case)" data
 const projects = readFileSync("dist/projects.html","utf8");
 const entries = gallery(projects);
 const featured = [...home.matchAll(/href="\/projects#(report-[a-z]+)"/g)].map(m=>m[1]);
-assert.deepEqual(featured, ["report-education","report-atm","report-spotify"]);
+assert.deepEqual(featured, ["report-education","report-atm","report-spotify","report-barbeque","report-ola","report-zomato"]);
+for (const html of [home,projects]) {
+  assert.match(html,/aria-roledescription="carousel"/);
+  assert.match(html,/src="\/(static\/)?report-slider(-[a-f0-9]+)?\.js"/);
+}
 for (const id of featured) assert.ok(projects.includes('id="'+id+'"'),id);
 assert.equal((projects.match(/data-kind="live" id="report-/g)||[]).length, reports.length);
 assert.equal(new Set(entries.map(([,viz])=>viz)).size,6);

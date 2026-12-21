@@ -11,8 +11,10 @@
 <link rel="stylesheet" href="/ga.css"><link rel="stylesheet" href="/focus.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Power BI projects and case studies", "description": "Explore six Power BI reports covering student recruitment, ATMs, Spotify, restaurant revenue, Ola and Zomato, plus case studies in Fabric, DAX and Python.", "url": "https://www.analystvarun.com/projects", "author": {"@type": "Person", "name": "Varun Chaubey", "url": "https://www.analystvarun.com/"}}</script>
 
-<script defer src="/gallery.js?v=6reports"></script><script defer src="/measure.js"></script><script defer src="/ga.js"></script><link rel="stylesheet" href="/guide.css"><link rel="stylesheet" href="/depth.css">
+<script defer src="/gallery.js?v=slider"></script><script defer src="/measure.js"></script><script defer src="/ga.js"></script><link rel="stylesheet" href="/guide.css"><link rel="stylesheet" href="/depth.css">
 <script defer src="/depth.js"></script>
+<link rel="stylesheet" href="/report-slider.css">
+<script defer src="/report-slider.js"></script>
 </head><body>
 <main class="desk brief">
 <nav><a href="/">← Varun Chaubey</a><a href="/library">DAX resources</a></nav>
@@ -26,7 +28,8 @@
     <button type="button" aria-pressed="false" data-kind="case">Case studies</button>
     <span role="status"></span>
   </div>
-  <div class="power-grid" id="dashboards" role="region" aria-label="Interactive Power BI dashboards">
+  <div class="report-slider" id="dashboards" role="region" aria-label="Interactive Power BI dashboards" aria-roledescription="carousel">
+    <div class="power-grid" id="dashboard-cards">
     <article class="power-card" data-kind="live" id="report-education">
       <a class="power-cover" href="https://app.powerbi.com/view?r=eyJrIjoiNDU4OWI1OGEtZmVhZi00ZTI3LWFiZmMtZDJmYWY5YjliODNlIiwidCI6ImYzMjM4N2U3LTY3NWMtNDZjNS05MTZjLWNlNTNiMzIwMzU0ZiIsImMiOjEwfQ%3D%3D&amp;pageName=2ef0c0e85bb598dbf966" target="_blank" rel="noopener noreferrer" aria-label="Open Student recruitment and commissions in Power BI in a new tab">
         <img src="/images/education-report.jpg" width="1128" height="634" loading="lazy" decoding="async" alt="Enrolment funnel showing enquiries, applicants, offers and enrolments by office and channel">
@@ -132,6 +135,7 @@
         </details>
       </div>
     </article>
+  </div>
   </div>
   <dialog id="power-viewer" aria-labelledby="power-title">
     <div class="power-toolbar">

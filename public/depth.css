@@ -1,24 +1,7 @@
 /* The canvas occupies its own column, so pointer motion never covers the copy. */
 #lab.showpiece {background:none;isolation:auto;min-width:0;perspective:1550px;position:relative}
-.orbit-face {display:none}
-.has-model .turntable {
-  display:grid;grid-template-columns:minmax(0,1fr);align-items:center;
-  min-height:clamp(370px,35vw,536px);transform-style:preserve-3d;
-  transition:transform .78s cubic-bezier(.28,.04,.16,1)
-}
-.has-model .turntable>* {grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden}
-.has-model .proof {transform:rotateY(180deg);width:100%}
-.has-model.results-visible .turntable {transform:rotateY(180deg)}
-.has-model .orbit-face {display:block;position:relative;align-self:stretch;
-  background:radial-gradient(closest-side,#db592126,transparent 100%);touch-action:pan-y pinch-zoom}
-#scene canvas {position:absolute;width:100%;height:100%;inset:0;display:block;pointer-events:none}
-#home #scene .fallback-orb {display:none}
-.mode-switch:not([hidden]) {display:flex;width:fit-content;margin:0 auto;padding:3px;gap:2px;
-  border:1px solid #ffffff29;border-radius:32px;background:#191615}
-.mode-switch button {border:0;border-radius:25px;background:none;color:#d5ccc3;padding:9px 19px;
-  font:600 14px/1.4 Geist,system-ui,sans-serif;min-height:42px;transition:background .22s ease,color .22s ease}
-.mode-switch button[aria-pressed=true] {background:#ff8557;color:#19120f}
-.mode-switch button[aria-pressed=false]:hover {background:#352119;color:#fff}
+#scene {position:relative;aspect-ratio:720/570;width:100%;touch-action:pan-y pinch-zoom}
+#scene canvas {position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .opening {padding-top:clamp(78px,5.7vw,100px)}
 .opening-grid {row-gap:clamp(16px,1.8vw,30px)}
 #main #experience .trail {display:block}
@@ -75,25 +58,20 @@
   .opening {padding-top:96px}
   #lab.showpiece {grid-row:2;width:100%;max-width:560px;margin:auto}
   .opening-grid .numbers {grid-row:3}
-  .has-model .turntable {min-height:0}
-  #scene {min-height:clamp(240px,73vw,410px)}
   #home .opening-grid {gap:14px}
-  #lab:not(.results-visible).has-model .proof {position:absolute;width:100%;pointer-events:none}
-  #lab.results-visible .turntable {min-height:340px}
   #contact .art-finale {opacity:.2;mask-image:linear-gradient(90deg,transparent,#000)}
   #work .case-art {width:clamp(72px,24vw,112px)}
   #work .impact .tiny {font-size:10px;letter-spacing:.03em}
   #work .impact {padding:16px 18px 22px}
   #main .case-grid {gap:16px}
   #main #experience .trail {left:0}
-  .mode-switch button {min-height:44px}
 }
 @media(max-width:375px){
   #work .case-art {width:62px}
   #work .impact .tiny {font-size:9px}
 }
 @media(prefers-reduced-motion:reduce){
-  .depth-card,.case-art,.turntable,.mode-switch button {transition:none!important;animation:none!important}
+  .depth-card,.case-art {transition:none!important;animation:none!important}
 }
 
 /* On touch screens the card settles flat at reading height. */
