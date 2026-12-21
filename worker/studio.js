@@ -1,4 +1,4 @@
-const pages = ["home", "recruiter", "marketing-analytics", "reporting-automation", "training", "projects", "semantic-modeling", "bi-lab", "library", "atm-analytics", "election-analysis", "restaurant-analytics", "education-recruitment", "absolute-barbecues", "bi-performance", "crm-automation", "power-bi-services"];
+const pages = ["home", "recruiter", "marketing-analytics", "reporting-automation", "training", "projects", "semantic-modeling", "bi-lab", "library", "atm-analytics", "election-analysis", "restaurant-analytics", "education-recruitment", "absolute-barbecues", "bi-performance", "crm-automation", "power-bi-services", "excel-to-power-bi"];
 const actions = [
   "review", "failed", "case", "training",
   "halfway", "viewer", "download", "preview",

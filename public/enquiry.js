@@ -204,7 +204,13 @@ import { enquiryCheck } from "./enquiry-check.js";
     if (["#enquiry","#hire","#course","#project-brief"].includes(location.hash)) {
       document.querySelector("#contact").scrollIntoView({ behavior: "instant" });
       if (location.hash === "#course") open("client", "Online training & mentorship");
-      else if (location.hash === "#project-brief") open("client", "Other / Help me decide");
+      else if (location.hash === "#project-brief") {
+        const services=new Map([
+          ["migration","Single dashboard"],["dashboard","Power BI dashboards"],
+          ["social","Social media analytics"],["automation","Full BI solution"],["audit","Dashboard audit"]
+        ]);
+        open("client",services.get(new URLSearchParams(location.search).get("service"))||"Other / Help me decide");
+      }
       else if (location.hash === "#hire") open("hire");
       else open("general");
     } else if (dialog.open && !pending) dialog.close();

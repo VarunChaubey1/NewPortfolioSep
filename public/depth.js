@@ -5,7 +5,7 @@
   const off = () => document.documentElement.classList.contains("motion-off") ||
     (reduced.matches && !document.querySelector("#motion"));
   const cards = [...document.querySelectorAll(
-    ".report-picks a,.case-grid .impact,.power-card,.gallery-grid article,.evidence-grid a,.service-card,.tool-picker button"
+    ".report-picks a,.case-grid .impact,.power-card,.gallery-grid article,.evidence-grid a,.service-card"
   )];
   const incoming = new IntersectionObserver(entries => {
     for (const entry of entries) {

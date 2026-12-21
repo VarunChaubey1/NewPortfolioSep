@@ -36,6 +36,11 @@
     }).catch(() => {});
   }
   send("view");
+  document.addEventListener("av:dashboard",e=>{
+    const action = {"report-education":"education","report-atm":"atm","report-spotify":"spotify",
+      "report-barbeque":"barbecues","report-ola":"ola","report-zomato":"food"}[e.detail];
+    if (action) send(action);
+  });
   let halfway = false;
   document.addEventListener("scroll", () => {
     if (halfway || scrollY <= 0) return;

@@ -32,6 +32,18 @@ const options = { write: false, bundle: true, minify: true, target: "es2020", fo
 const worker = await build({ ...options, entryPoints: ["public/scene-worker.js"] });
 const workerPath = await asset("scene", "js", worker.outputFiles[0].contents);
 html = html.replace('data-worker="/scene-worker.js"', 'data-worker="' + workerPath + '"');
+// Reuse the six public links from the gallery. Never load an embed until requested.
+const gallery = await read("projects.html");
+const reports = Object.fromEntries([...gallery.matchAll(/data-kind="live" id="(report-[a-z]+)">\s*<a class="power-cover" href="([^"]+)"/g)]
+  .map(([,id,link]) => {
+    const url = new URL(link.replaceAll("&amp;","&"));
+    if(url.origin !== "https://app.powerbi.com" || url.pathname !== "/view" || !url.searchParams.get("r"))
+      throw Error("Invalid report link for "+id);
+    return [id,url.href];
+  }));
+for(const [,id] of html.matchAll(/href="\/projects#(report-[a-z]+)"/g)) {
+  if (!reports[id]) throw Error("Missing gallery report: "+id);
+}
 for (const match of scripts) {
   const [tag, name] = match;
   if (group.includes(match) && match !== group[0]) {
@@ -40,7 +52,7 @@ for (const match of scripts) {
   }
   const entries = match === group[0] ? group.map(m => m[1]) : [name];
   const contents = entries.map(file => 'import "./public/' + file + '";').join("\n");
-  const result = await build({ ...options, stdin: { contents, resolveDir: process.cwd() } });
+  const result = await build({ ...options, define: name==="showcase.js" ? {PUBLIC_REPORTS:JSON.stringify(reports)} : {}, stdin: { contents, resolveDir: process.cwd() } });
   const file = await asset(name.slice(0,-3), "js", result.outputFiles[0].contents);
   html = html.replace(tag, tag.replace(/src="[^"]+"/, 'src="' + file + '"'));
 }

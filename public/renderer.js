@@ -113,7 +113,7 @@ export function createRenderer(canvas) {
         box(-201+13*j,-78-h,12,h,2,linear(0,-115,0,-78,"#ffed83","#ffb608","#f59405"));
       }
       text("Power BI",-149,-80,32,"#fff5e4",700);
-      for(let i=0;i<3;i++)oval(158+i*17,-91,4,4,["#7b4b32","#c67642","#ffc267"][i]);
+      text(String(1200+Math.floor(t*13)%800)+" rows",71,-83,23,"#ffbf83");
       path([[-200,-63],[201,-63]],"#ffffff26",1);
       for(let i=0;i<4;i++)path([[-196,-39+32*i],[13,-39+32*i]],"#ffffff1a",1);
       // Bars are prisms. Top and side faces project towards the rear of the panel.
@@ -178,5 +178,19 @@ export function createRenderer(canvas) {
     model("Sales","Amount",a,b,-.28+mx*.16+.08*sin(t),pitch*.84);
     model("Products","Category",u,v,.34+mx*.15+.08*cos(t),pitch*.84);
     spark(a+93,b+9,4);spark(u-91,v+9,4);
+    const steps=["SQL","Python ETL","Fabric","Model","Power BI"];
+    const cursor=t*.68%5;
+    c.save();
+    c.textAlign="center";
+    for (let i=0;i<steps.length;i++) {
+      const x=62+148*i, active=i===Math.floor(cursor);
+      if(i<4) {
+        path([[x+18,541],[x+130,541]],"#8e5139",2);
+        if(active) spark(x+18+(cursor-i)*112,541,4);
+      }
+      oval(x,541,6,6,active?"#ffe099":"#b86940");
+      text(steps[i],x,565,20,active?"#fff4da":"#f4b486",600);
+    }
+    c.restore();
   };
 }
