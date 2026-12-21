@@ -217,3 +217,47 @@ html:not(.js) #home .fallback-orb {display:block}
   .showcase .project-tabs button {font-size:14px;padding:8px 10px}
   .gallery-grid article>a {padding:16px 10px 12px}
 }
+
+/* Public Power BI reports stay separate from the synthetic examples. */
+.power-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin:0 0 30px}
+.power-card {
+  display:flex;flex-direction:column;min-width:0;padding:10px;
+  background:linear-gradient(155deg,#31261f,#191817 70%);border:1px solid #ffffff26;
+  border-radius:22px;transition:border-color .24s,box-shadow .24s
+}
+.power-card:is(:hover,:focus-within) {border-color:#fc9767;box-shadow:0 16px 42px #0005}
+.power-cover {display:block;overflow:hidden;border-radius:13px;background:#10100f}
+.power-cover img {display:block;width:100%;height:auto;transition:transform .45s ease}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+  html:not(.motion-off) .power-cover:hover img {transform:scale(1.025)}
+}
+.power-caption {display:flex;flex-direction:column;flex:1;padding:20px 14px 14px}
+.power-card small {font:13px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.05em;color:#ffa178}
+.power-card h3 {margin:8px 0 0;font-size:clamp(24px,2.3vw,34px);line-height:1.1;letter-spacing:-.045em}
+.power-card p {margin:12px 0 22px;color:#c7c2bb;font-size:1rem;line-height:1.5}
+.power-actions,.power-toolbar {display:flex;align-items:center;gap:8px 18px;flex-wrap:wrap}
+.power-actions {margin-top:auto}
+.power-actions a,.power-toolbar a {display:inline-flex;align-items:center;min-height:44px;font-weight:600;color:#ffab88;text-decoration:underline;text-underline-offset:4px}
+.showcase .power-actions button {color:#1f130f;background:var(--accent);font-weight:650;border-color:transparent}
+.showcase .power-actions button:hover {background:#ffae8a}
+body:has(#power-viewer[open]) {overflow:hidden}
+#power-viewer {padding:14px 18px;max-width:min(1480px,96vw);width:96vw;max-height:96dvh;margin:auto}
+#power-viewer[open] {display:flex;flex-direction:column;gap:12px}
+#power-viewer .power-toolbar h2 {margin:0 auto 0 0;font-size:clamp(18px,2vw,26px);line-height:1.25;letter-spacing:-.03em}
+#power-viewer p {margin:0;font-size:14px;color:#cdc8be}
+.power-screen {background:#171717;flex:auto;min-height:180px;height:min(72dvh,57vw)}
+.power-screen iframe {display:block;border:0;width:100%;height:100%}
+@media(max-width:820px) {
+  .power-grid {grid-template-columns:minmax(0,1fr)}
+  .power-caption {padding:16px 8px 8px}
+  #power-viewer {padding:12px}
+  .power-screen {height:60dvh}
+  .power-toolbar {justify-content:space-between}
+  .power-toolbar h2 {width:100%}
+}
+@media(max-height:500px) {
+  #power-viewer {gap:4px;padding:6px 10px}
+  #power-viewer p,#power-viewer .power-toolbar h2 {display:none}
+  .power-toolbar {justify-content:space-between}
+  .power-screen {height:calc(96dvh - 76px)}
+}

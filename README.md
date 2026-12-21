@@ -44,7 +44,7 @@ Content overrides are plain text stored in D1. Clearing an override restores the
 
 Use Worker secrets for RESEND_API_KEY and MAIL_FROM after verifying a sender and checking provider limits. New submissions received with these configured queue a transactional receipt. Older submissions never generate a visitor receipt. Domain forwarding is independent. Run node tests/notifications.mjs to check both paths with mocked delivery.
 
-Keep client records, private report URLs and source datasets out of this public repository.
+Keep client records, private report URLs and source datasets out of this public repository. The four existing public Power BI reports use local thumbnails. View dashboard creates one frame on demand. Closing the viewer removes it. Direct links open Microsoft in a new tab. The audit test pins the four URLs by digest. Review report permissions before changing them.
 
 ### Enquiry spam protection
 

@@ -1,6 +1,6 @@
 (function(){
   "use strict";
-  // Only fixed illustrative figures and public case-study summaries are used here.
+  // Screenshots are local. Contact Microsoft only after a visitor opens a report.
   const root = document.querySelector(".showcase");
   if (!root) return;
   const cards = [...root.querySelectorAll("article")];
@@ -12,6 +12,8 @@
       card.hidden = kind !== "all" && card.dataset.kind !== kind;
       if (!card.hidden) count++;
     }
+    root.querySelector(".power-grid").hidden = !["all", "live"].includes(kind);
+    root.querySelector(".gallery-grid").hidden = kind === "live";
     for (const button of filterButtons)
       button.setAttribute("aria-pressed", String(button.dataset.kind === kind));
     tabs.querySelector("[role=status]").textContent = `${count} of ${cards.length} projects`;
@@ -19,6 +21,35 @@
   for (const button of filterButtons) button.onclick = () => filter(button.dataset.kind);
   filter("all");
   tabs.hidden = false;
+
+  const viewer = root.querySelector("#power-viewer");
+  const screen = viewer.querySelector(".power-screen");
+  const external = viewer.querySelector("a");
+  viewer.querySelector("button").onclick = () => viewer.close();
+  viewer.addEventListener("close", () => {
+    screen.replaceChildren();
+    external.removeAttribute("href");
+  });
+  for (const card of root.querySelectorAll(".power-card")) {
+    const cover = card.querySelector(".power-cover");
+    const link = card.querySelector(".power-actions a");
+    const title = card.querySelector("h3").textContent;
+    const open = card.querySelector("button");
+    if (!viewer.showModal || link.origin !== "https://app.powerbi.com" ||
+        link.pathname !== "/view" || link.href !== cover.href) continue;
+    open.hidden = false;
+    open.onclick = () => {
+      const frame = document.createElement("iframe");
+      frame.title = title;
+      frame.referrerPolicy = "no-referrer";
+      frame.allowFullscreen = true;
+      viewer.querySelector("#power-title").textContent = title;
+      external.href = link.href;
+      viewer.showModal();
+      frame.src = link.href;
+      screen.replaceChildren(frame);
+    };
+  }
 
   function bars(labels, values, widths) {
     return labels.map((label,i) => `<g transform="translate(24 ${92+i*50})">
@@ -63,7 +94,7 @@
     dax: [["","Build time saved",rings(40,"4 days","10 days down to 6")]]
   };
 
-  for (const card of cards) {
+  for (const card of root.querySelectorAll("[data-viz]")) {
     const data = views[card.dataset.viz];
     const panel = document.createElement("div");
     panel.className = "viz-panel";
