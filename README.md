@@ -54,6 +54,8 @@ Run node tests/turnstile.mjs for mocked Siteverify checks and node tests/instant
 
 ## Review and rollback for the December portfolio refresh
 
+The 21 December 2026 release uses the application files reviewed at `7f7f4a0`. Immediately before this release, Worker `analystvarun-portfolio` served 100% of traffic from version `33a63751` (18 December 2026, 11:11:25 UTC). For an immediate rollback, confirm the version and timestamp in Cloudflare deployment history, restore that version and check the home page, résumé and enquiry form. Check the current deployment history first if there have been subsequent releases.
+
 The branch starts at `cc5bdb262b188f5c1fa7689c098dc712572192e9`. Switching back to the unchanged main branch restores the old code. After a merge, use a revert commit to preserve subsequent work. A Worker release is independent of Git. Record the deployed Worker version before publishing and roll back to that version if needed. This refresh adds no database migrations, deletes no enquiries and does not call Microsoft to disable existing Power BI links. An earlier release may expose previously published reports again.
 
 ### Release checks
