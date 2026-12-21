@@ -1,0 +1,5 @@
+EventDate,OrderID,Event,AmountINR
+2026-12-01,A,Sale,1200
+2026-12-01,B,Sale,900
+2026-12-02,C,Sale,600
+2026-12-02,B,Refund,-300

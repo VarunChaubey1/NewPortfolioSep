@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Power BI Dashboard Examples for Sales, Finance and Operations</title>
+<meta name="description" content="Check four worked KPI examples for sales, margin, open tickets and executive reporting. See how date filters, refunds and averages change the answer.">
+<link rel="canonical" href="https://www.analystvarun.com/power-bi-dashboard-examples">
+<meta property="og:url" content="https://www.analystvarun.com/power-bi-dashboard-examples"><meta property="og:type" content="article">
+<meta property="og:title" content="Power BI Dashboard Examples for Sales, Finance and Operations"><meta property="og:description" content="Check four worked KPI examples for sales, margin, open tickets and executive reporting. See how date filters, refunds and averages change the answer.">
+<meta property="og:image" content="https://www.analystvarun.com/share.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/portfolio.css"><link rel="stylesheet" href="/studio.css">
+<link rel="stylesheet" href="/ga.css"><link rel="stylesheet" href="/guide.css"><link rel="stylesheet" href="/field-notes.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Power BI Dashboard Examples for Sales, Finance and Operations", "url": "https://www.analystvarun.com/power-bi-dashboard-examples", "description": "Check four worked KPI examples for sales, margin, open tickets and executive reporting. See how date filters, refunds and averages change the answer.", "author": {"@type": "Person", "name": "Varun Chaubey", "url": "https://www.analystvarun.com/", "@id": "https://www.analystvarun.com/#person"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Varun Chaubey", "item": "https://www.analystvarun.com/"}, {"@type": "ListItem", "position": 2, "name": "Power BI field notes", "item": "https://www.analystvarun.com/library"}, {"@type": "ListItem", "position": 3, "name": "Power BI Dashboard Examples for Sales, Finance and Operations", "item": "https://www.analystvarun.com/power-bi-dashboard-examples"}]}]}</script>
+<script defer src="/measure.js"></script><script defer src="/ga.js"></script>
+</head><body><main class="desk sheet field">
+<nav><a href="/">← Varun Chaubey</a><a href="/library">Power BI field notes</a></nav>
+<small>KPI calculations · By Varun Chaubey</small>
+<h1>Power BI dashboard <em>examples</em></h1>
+<p>Which number would change a decision in your next review? Here are four checks I use when planning reports. All figures below are fictional so you can reproduce each calculation.</p>
+<div class="evidence-grid">
+<a href="#sales">Sales<b>₹2,400</b>after a partial refund ↓</a>
+<a href="#finance">Finance<b>25%</b>gross margin across two products ↓</a>
+<a href="#operations">Operations<b>20 open</b>tickets at close of day ↓</a>
+<a href="#executive">Executive review<b>96%</b>of the sales target reached ↓</a>
+</div>
+<section id="sales"><h2>Sales dashboard</h2>
+<p><strong>Did we sell less today, or did we process a return?</strong> Three orders worth ₹1,200, ₹900 and ₹600 bring in ₹2,700. A partial refund of ₹300 brings net sales down to ₹2,400. The order count stays at three.</p>
+<p>Show sales and refunds separately by transaction date. Give the reviewer a way to drill through to the original order. Include a partial return in acceptance testing so the team can check both days.</p>
+<a href="/woocommerce-power-bi">Filter the ecommerce dashboard and download the CSV →</a></section>
+<section id="finance"><h2>Finance dashboard</h2>
+<p><strong>Can we rely on the margin total?</strong> Product A generates ₹900 in revenue and ₹180 gross profit. Product B generates ₹100 and ₹70. Averaging their margins gives 45%, which overstates profitability because the smaller product carries the larger margin.</p>
+<pre><code>Gross Margin % = DIVIDE([Gross Profit], [Revenue])</code></pre>
+<p>With both products selected the calculation is ₹250 ÷ ₹1,000 = 25%. Select B alone and expect 70%. For a zero-revenue period, keep the ratio blank and show the underlying amounts.</p>
+<a href="/semantic-modeling">See how relationships affect the calculation →</a></section>
+<section id="operations"><h2>Operations dashboard</h2>
+<p><strong>Is the support queue growing?</strong> Start with 18 open tickets. Add 12 new and 2 reopened tickets, then subtract 12 closures. The queue ends at 20. A chart showing only new and closed tickets would suggest no change.</p>
+<p>Agree on the time zone and cutoff before comparing teams. Keep the timestamp of each status change so you can reconstruct a previous day’s queue. Compare the closing count to a list of open IDs at the same cutoff.</p>
+<a href="/#live-reporting">See my live ticket reporting work →</a></section>
+<section id="executive"><h2>Executive KPI dashboard</h2>
+<p><strong>How far are we from target?</strong> The sample store’s ₹2,400 in net sales against a ₹2,500 target gives 96% attainment and a ₹100 shortfall. Using the ₹2,700 figure before refunds would show 108% and reverse the decision.</p>
+<p>Display the reporting period, last successful update and target definition beside the headline KPI. Give the reviewer a link to refunds before asking the sales team to explain the gap.</p>
+<a href="/bi-performance">How I sped up an executive Power BI report →</a></section>
+<h2>Explore working dashboards</h2><p><a href="/projects">Open my Power BI project gallery</a> or <a href="/power-bi-services">review the scope of a dashboard build</a>.</p>
+<nav><a href="/recruiter" data-recruiter>View my developer profile →</a><a href="/?service=dashboard#project-brief" data-enquiry="client">Discuss a dashboard →</a></nav>
+<button id="ga-settings" type="button">Cookie settings</button></main></body></html>

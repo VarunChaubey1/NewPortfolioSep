@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Export WooCommerce to Power BI | Ecommerce Dashboard Example</title>
+<meta name="description" content="Export orders to CSV, load them in Power Query and reconcile refunds in DAX. Try an interactive ecommerce analytics dashboard with four sample transactions.">
+<link rel="canonical" href="https://www.analystvarun.com/woocommerce-power-bi">
+<meta property="og:url" content="https://www.analystvarun.com/woocommerce-power-bi"><meta property="og:type" content="article">
+<meta property="og:title" content="Export WooCommerce to Power BI | Ecommerce Dashboard Example"><meta property="og:description" content="Export orders to CSV, load them in Power Query and reconcile refunds in DAX. Try an interactive ecommerce analytics dashboard with four sample transactions.">
+<meta property="og:image" content="https://www.analystvarun.com/share.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/portfolio.css"><link rel="stylesheet" href="/studio.css">
+<link rel="stylesheet" href="/ga.css"><link rel="stylesheet" href="/guide.css"><link rel="stylesheet" href="/field-notes.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Export WooCommerce to Power BI | Ecommerce Dashboard Example", "url": "https://www.analystvarun.com/woocommerce-power-bi", "description": "Export orders to CSV, load them in Power Query and reconcile refunds in DAX. Try an interactive ecommerce analytics dashboard with four sample transactions.", "author": {"@type": "Person", "name": "Varun Chaubey", "url": "https://www.analystvarun.com/", "@id": "https://www.analystvarun.com/#person"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Varun Chaubey", "item": "https://www.analystvarun.com/"}, {"@type": "ListItem", "position": 2, "name": "Power BI field notes", "item": "https://www.analystvarun.com/library"}, {"@type": "ListItem", "position": 3, "name": "Export WooCommerce to Power BI | Ecommerce Dashboard Example", "item": "https://www.analystvarun.com/woocommerce-power-bi"}]}]}</script>
+<script defer src="/measure.js"></script><script defer src="/ga.js"></script><script defer src="/order-events.js"></script>
+</head><body><main class="desk sheet field">
+<nav><a href="/">← Varun Chaubey</a><a href="/library">Power BI field notes</a></nav>
+<small>Ecommerce analytics · By Varun Chaubey</small>
+<h1>How to export WooCommerce orders to <em>Power BI</em></h1>
+<p>In WooCommerce, open <strong>Analytics → Orders</strong>, set the date range and download the table as CSV. In Power BI Desktop, choose <strong>Get data → Text/CSV → Transform Data</strong>. Before you load the file, check whether the same order appears twice because of a refund.</p>
+<section class="ledger" aria-labelledby="demo-heading">
+<small>Interactive example · Fictional data · INR</small>
+<h2 id="demo-heading">Ecommerce analytics dashboard</h2>
+<div class="filters" hidden role="group" aria-label="Filter transactions">
+<button type="button" aria-pressed="true" data-period="all">Both days</button>
+<button type="button" aria-pressed="false" data-period="01">1 Dec</button>
+<button type="button" aria-pressed="false" data-period="02">2 Dec</button>
+</div>
+<div aria-live="polite" aria-atomic="true">
+<dl><div><dt>Orders sold</dt><dd>3</dd></div><div><dt>Sales</dt><dd>₹2,700</dd></div><div><dt>Refunds</dt><dd>₹300</dd></div><div><dt>Net sales</dt><dd>₹2,400</dd></div></dl>
+<p id="reading">Order B appears twice. Keep the ₹900 sale and the ₹300 partial refund. Removing the refund overstates net sales by ₹300.</p>
+</div>
+<table aria-label="Example order events in December 2026">
+<thead><tr><th>Date</th><th>Order</th><th>Event</th><th>Amount</th></tr></thead>
+<tbody>
+<tr><td><time datetime="2026-12-01">1 Dec</time></td><td>A</td><td>Sale</td><td data-inr="1200">₹1,200</td></tr>
+<tr><td><time datetime="2026-12-01">1 Dec</time></td><td>B</td><td>Sale</td><td data-inr="900">₹900</td></tr>
+<tr><td><time datetime="2026-12-02">2 Dec</time></td><td>C</td><td>Sale</td><td data-inr="600">₹600</td></tr>
+<tr><td><time datetime="2026-12-02">2 Dec</time></td><td>B</td><td>Refund</td><td data-inr="-300">−₹300</td></tr>
+</tbody></table>
+<a href="/woocommerce-orders.csv" download>Download the four sample rows (.csv) ↓</a>
+</section>
+<h2>Prepare the orders in Power Query</h2>
+<p>The download is a simplified example of the table after cleanup. The raw export can have different column names. For this example I use merchandise value after discounts, excluding tax and shipping. All amounts use one currency.</p>
+<ol>
+<li><strong>Define one row per event.</strong> Keep the order number as text in <code>OrderID</code>. Identify each sale or refund from the source details and label it in <code>Event</code>. If an export has only a final balance per order, obtain the refund history before building a daily view.</li>
+<li><strong>Use the event date.</strong> Map the original sale and refund dates to <code>EventDate</code> and set its type to Date. A refund on 2 December reduces that day’s sales even when the order was placed on 1 December.</li>
+<li><strong>Check the sign.</strong> Set <code>AmountINR</code> to fixed decimal. A ₹300 refund must contribute −300 exactly once. Check whether your source already applied the negative sign.</li>
+<li><strong>Name the query</strong> <code>Orders</code>, choose Close &amp; Apply and add these two measures separately. Use <code>EventDate</code> for the date filter.</li>
+</ol>
+<h2>Calculate net sales and order count in DAX</h2>
+<pre><code>Net Sales = SUM(Orders[AmountINR])</code></pre>
+<pre><code>Orders Sold =
+COALESCE(
+    CALCULATE(
+        DISTINCTCOUNT(Orders[OrderID]),
+        KEEPFILTERS(Orders[Event] = "Sale")
+    ),
+    0
+)</code></pre>
+<p>Check 2 December first. The expected result is one new order and ₹300 net sales. If you get two orders, the count includes the refunded order. If you get ₹900, the refund is being added as revenue.</p>
+<h2>From CSV to automated reporting</h2>
+<p>A downloaded CSV captures a point in time. For automated reporting, check how the source exposes corrections and partial refunds. When a job retries, match the original event using a stable transaction or refund ID. If none is available, replace a complete, reconciled date range instead of appending overlapping files.</p>
+<p><a href="/crm-automation#data-accuracy">Try a duplicate import and a correction →</a></p>
+<p>For a live report, I test how long a source change takes to reach the dashboard and reconcile a closed period before release. <a href="/power-bi-services">See my Power BI consulting services →</a></p>
+<p class="sources">Source documentation · <a href="https://woocommerce.com/document/woocommerce-analytics/">WooCommerce CSV downloads</a> · <a href="https://woocommerce.com/document/woocommerce-analytics/orders-report/">Orders and refunds</a> · <a href="https://learn.microsoft.com/en-us/power-query/connectors/text-csv">Power Query Text/CSV</a></p>
+<nav><a href="/recruiter" data-recruiter>View my developer profile →</a><a href="/?service=dashboard#project-brief" data-enquiry="client">Discuss a dashboard →</a></nav>
+<button id="ga-settings" type="button">Cookie settings</button></main></body></html>

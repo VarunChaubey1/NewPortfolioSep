@@ -75,5 +75,7 @@ ON CONFLICT (order_id) DO UPDATE
 SET amount = EXCLUDED.amount,
     updated_at = EXCLUDED.updated_at
 WHERE orders.updated_at &lt; EXCLUDED.updated_at;</code></pre>
-<p>Illustrative PostgreSQL with a unique order ID and non-null source timestamps. Commit the batch before advancing its checkpoint. Reconcile unique IDs and totals after a retry.</p><nav><a href="/bi-performance">How I reduced dashboard load time →</a><a href="/#project-brief">Discuss a project →</a></nav>
+<p>Illustrative PostgreSQL with a unique order ID and non-null source timestamps. Commit the batch before advancing its checkpoint. Reconcile unique IDs and totals after a retry.</p>
+<p>What if two rows belong to the same order? <a href="/woocommerce-power-bi">See how I handle partial refunds in Power BI →</a></p>
+<nav><a href="/recruiter" data-recruiter>View my developer profile →</a><a href="/bi-performance">How I reduced dashboard load time →</a><a href="/#project-brief">Discuss a project →</a></nav>
 <button id="ga-settings" type="button">Cookie settings</button></main></body></html>

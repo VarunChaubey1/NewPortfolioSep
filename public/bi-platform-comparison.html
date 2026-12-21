@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Power BI vs Tableau vs Looker Studio | A Reporting Checklist</title>
+<meta name="description" content="Compare Power BI, Tableau and Looker Studio using one reporting task. Decide whether to hire a freelance Power BI consultant or an agency for delivery.">
+<link rel="canonical" href="https://www.analystvarun.com/bi-platform-comparison">
+<meta property="og:url" content="https://www.analystvarun.com/bi-platform-comparison"><meta property="og:type" content="article">
+<meta property="og:title" content="Power BI vs Tableau vs Looker Studio | A Reporting Checklist"><meta property="og:description" content="Compare Power BI, Tableau and Looker Studio using one reporting task. Decide whether to hire a freelance Power BI consultant or an agency for delivery.">
+<meta property="og:image" content="https://www.analystvarun.com/share.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/portfolio.css"><link rel="stylesheet" href="/studio.css">
+<link rel="stylesheet" href="/ga.css"><link rel="stylesheet" href="/guide.css"><link rel="stylesheet" href="/field-notes.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "headline": "Power BI vs Tableau vs Looker Studio | A Reporting Checklist", "url": "https://www.analystvarun.com/bi-platform-comparison", "description": "Compare Power BI, Tableau and Looker Studio using one reporting task. Decide whether to hire a freelance Power BI consultant or an agency for delivery.", "author": {"@type": "Person", "name": "Varun Chaubey", "url": "https://www.analystvarun.com/", "@id": "https://www.analystvarun.com/#person"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Varun Chaubey", "item": "https://www.analystvarun.com/"}, {"@type": "ListItem", "position": 2, "name": "Power BI field notes", "item": "https://www.analystvarun.com/library"}, {"@type": "ListItem", "position": 3, "name": "Power BI vs Tableau vs Looker Studio | A Reporting Checklist", "item": "https://www.analystvarun.com/bi-platform-comparison"}]}]}</script>
+<script defer src="/measure.js"></script><script defer src="/ga.js"></script>
+</head><body><main class="desk sheet field">
+<nav><a href="/">← Varun Chaubey</a><a href="/library">Power BI field notes</a></nav>
+<small>Choosing a BI tool · By Varun Chaubey</small>
+<h1>Power BI, Tableau or <em>Looker Studio?</em></h1>
+<p>I’d give each candidate the same task. Take two days of campaign data, correct yesterday’s spend and show today’s cost per lead to a manager. Time the update, check the calculation and ask the manager to find the changed campaign without help.</p>
+<p><a href="#looker-studio">Looker Studio</a> · <a href="#tableau">Tableau</a> · <a href="#consultant-vs-agency">Consultant or agency</a></p>
+<section id="looker-studio"><h2>Power BI vs Looker Studio</h2>
+<p>For a marketing team already maintaining one clean Google Sheet, I’d try Looker Studio first. Connect the worksheet, change one spend figure and check when the chart reflects the edit. Test the report with a viewer’s account to catch permission issues.</p>
+<p>If the same sales, refund and campaign definitions need to appear in several reports, I’d test a shared Power BI semantic model. Keep spend at campaign and day level. Joining it directly to every order could repeat a day’s spend for each conversion.</p>
+<p><a href="/reporting-automation">How I handled campaign reporting at Varahe Analytics →</a></p></section>
+<section id="tableau"><h2>Power BI vs Tableau</h2>
+<p>When a team already works in Tableau and investigates outliers visually, I’d prototype a filter action. Select a spike on the trend chart to see which campaigns contributed. In Power BI I’d test the same interaction and check whether the measure behaves consistently across the team’s existing reports.</p>
+<p>Use a simple test case. Campaign A spends ₹500 for 10 leads and campaign B spends ₹500 for 2. Their individual costs per lead are ₹50 and ₹250. Together they cost ₹1,000 ÷ 12 = ₹83.33 per lead. A result of ₹150 means the report averaged the two rates.</p>
+<pre><code>Cost per Lead = DIVIDE(SUM(Campaigns[Spend]), SUM(Campaigns[Leads]))</code></pre>
+<p>That DAX example assumes one row per campaign per day and leads attributed once. Test a day with spend and no leads, then check whether the campaign still appears when you clear the filter.</p></section>
+<section id="consultant-vs-agency"><h2>Power BI consultant vs agency</h2>
+<p>For one report with a named business owner, a freelance consultant can take responsibility for the source, model, acceptance tests and handover. I’d favour an agency if the project needs several teams working in parallel, ongoing shift coverage or a backup developer from day one.</p>
+<p>Ask both for the same quote. Include data access, refresh failures, viewer licences, documentation and post-release support. Ask who will own the workspace and who will test a correction after handover.</p>
+<p><a href="/power-bi-services">See what I include in a Power BI project →</a></p></section>
+<h2>Run a small pilot</h2>
+<p>Use the <a href="/woocommerce-power-bi">sample orders and refund</a> as a second test. Record the total before and after filtering, the time until a change appears and the effort needed to add another viewer. Compare those results with your team’s requirements before choosing.</p>
+<p class="sources">Source documentation · <a href="https://docs.cloud.google.com/data-studio/connect-to-google-sheets">Google Sheets connector</a> · <a href="https://help.tableau.com/current/pro/desktop/en-gb/actions_filter.htm">Tableau filter actions</a> · <a href="https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-relationships-understand">Power BI relationships</a></p>
+<nav><a href="/recruiter" data-recruiter>View my developer profile →</a><a href="/?service=dashboard#project-brief" data-enquiry="client">Discuss a dashboard →</a></nav>
+<button id="ga-settings" type="button">Cookie settings</button></main></body></html>

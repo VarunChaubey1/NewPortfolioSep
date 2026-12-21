@@ -58,3 +58,23 @@ const home = pages.get("/");
 const initial = [...home.matchAll(/(?:href|src|data-worker)="(\/static\/[^"]+\.(?:js|css))"/g)].map(m=>m[1]);
 const bytes = [Buffer.from(home),...initial.map(path=>readFileSync("dist"+path))].reduce((n,b)=>n+gzipSync(b).length,0);
 console.log("Checked",pages.size,"pages,",links,"internal references,",downloads.size,"downloads and",sitemap.length,"sitemap entries. Homepage HTML, CSS and JS gzip estimate:",bytes,"bytes.");
+
+// Old search results should go directly to a real resource or section.
+const redirects = new Map();
+for (const line of read("_redirects").trim().split(/\r?\n/)) {
+  if (!line.trim() || line.startsWith("#")) continue;
+  const [source,destination,status] = line.split(/\s+/);
+  assert.ok(!redirects.has(source),source);
+  redirects.set(source,status);
+  const target = new URL(destination,base);
+  assert.equal(target.origin,base,source);
+  const html = pages.get(target.pathname);
+  assert.ok(html || existsSync("dist"+target.pathname),line);
+  if (target.hash) assert.ok(html?.includes('id="'+target.hash.slice(1)+'"'),line);
+}
+for (const path of ["/solutions/ecommerce-analytics/","/compare/consultant-vs-agency/","/blog/category/power-bi/"])
+  assert.equal(redirects.get(path),"301",path);
+const sample = read("woocommerce-orders.csv").trim().split(/\r?\n/).slice(1);
+const rows = [...pages.get("/woocommerce-power-bi").matchAll(/<time datetime="([^"]+)">[^<]+<\/time><\/td><td>([^<]+)<\/td><td>([^<]+)<\/td><td data-inr="([^"]+)"/g)];
+assert.equal(rows.length,4);
+assert.deepEqual(rows.map(m=>m.slice(1).join(",")),sample);

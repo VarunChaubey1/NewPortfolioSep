@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="/guide.css"></head><body><main class="desk notes">
 <nav><a href="/">← Varun Chaubey</a><a href="/library">Power BI field notes</a></nav>
 
-<small>Field notes / Power BI performance</small><h1>Where did the <em>three minutes</em> go?</h1>
+<small>Field notes / Power BI performance</small><h1>Power BI performance tuning <em>from 3 minutes to under 30 seconds</em></h1>
 <p>At Gleuhr Wellness I worked on an executive dashboard used by more than 80 people. Load time dropped from three minutes to under 30 seconds after model changes, DAX rewrites and moving workloads to Direct Lake in Microsoft Fabric. The combined result does not isolate the gain from any one change.</p>
 <div class="evidence-grid"><div><small>Before</small><b>180 seconds</b>Executive dashboard load</div><div><small>After</small><b>Under 30 seconds</b>Over 83% less waiting</div></div>
 <p>Report opening and report delivery were separate problems. I also automated publishing and distribution with Power BI Service and paginated reports. That reduced reporting turnaround from a full day to under 30 minutes.</p>
@@ -28,5 +28,5 @@ DIVIDE(
 <article><small>03 / Microsoft Fabric</small><h2>Check the storage path.</h2><p>For a Direct Lake model, review column cardinality and how much data each visual requests. Check capacity and, where supported, whether queries fall back to DirectQuery. Keep a record of model version, user role, filter selection and elapsed time. Re-run the original business interaction after each change.</p><a href="https://learn.microsoft.com/en-us/fabric/fundamentals/direct-lake-overview">Microsoft Direct Lake documentation →</a></article>
 <h2>Which interaction slows your team down?</h2><p>Tell me which page, filter or visual takes the longest and how long you wait. I can review one report and prioritise the fixes to test first.</p>
 <a class="pill" href="/?service=audit#project-brief">Request a dashboard audit →</a>
-<nav><a href="/#work">Explore case studies →</a><a href="/#project-brief">Discuss a project →</a></nav>
+<nav><a href="/recruiter" data-recruiter>View my developer profile →</a><a href="/#project-brief">Discuss a project →</a></nav>
 <button id="ga-settings" type="button">Cookie settings</button></main></body></html>
