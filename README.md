@@ -26,7 +26,7 @@ Use Node 24 and run `npm ci`. Set ADMIN_KEY in an ignored .dev.vars file to a ra
 
 ## Production
 
-Use `npx wrangler login` in the owner's account and check the DB binding in wrangler.jsonc. Run `npm run migrate` before deploying schema changes. Run `npm run deploy` from the verified release commit to publish. Git pushes alone do not deploy. Keep ADMIN_KEY in Worker secrets. Rotate with `npx wrangler secret put ADMIN_KEY`. Rotation invalidates existing sessions.
+Use `npx wrangler login` in the owner's account and check the DB binding in wrangler.jsonc. Run `npm run migrate` before deploying schema changes. Cloudflare Workers Builds is connected to `improve/portfolio-audit-20261220` on this repository. Pushing to that branch triggers a production build. Review changes and run `npm run check` before pushing. Check the build result and the active version on both domains before announcing a release. For a manual release when the integration is disconnected, use `npm run deploy` from the verified release commit. Keep ADMIN_KEY in Worker secrets. Rotate with `npx wrangler secret put ADMIN_KEY`. Rotation invalidates existing sessions.
 
 The www CNAME and apex GitHub Pages A records need Cloudflare proxying for the two Worker routes. Leave email records alone. Verify the homepage, résumé, /admin login and logout and the report links. To roll back the application use Wrangler rollback to a verified version. To restore the prior GitHub Pages site return the original web records to DNS only while Pages is still configured. This bypasses the inbox and leaves D1 intact.
 
@@ -52,11 +52,17 @@ The public Turnstile site key is in wrangler.jsonc. Before deploying, set TURNST
 
 Run node tests/turnstile.mjs for mocked Siteverify checks and node tests/instant.mjs for delivery tests. Verify a real submission after deployment.
 
-## Review and rollback for the December portfolio refresh
+## Portfolio and recruiter release, 21 December 2026
 
-The 21 December 2026 release uses the application files reviewed at `7f7f4a0`. Immediately before this release, Worker `analystvarun-portfolio` served 100% of traffic from version `33a63751` (18 December 2026, 11:11:25 UTC). For an immediate rollback, confirm the version and timestamp in Cloudflare deployment history, restore that version and check the home page, résumé and enquiry form. Check the current deployment history first if there have been subsequent releases.
+The site changes are in `5697878`. Immediately before this release, Worker `analystvarun-portfolio` served version `a1c19a9a` at 100% (21 December 2026, 05:14:26 UTC). If this release needs a rollback, verify those details in Cloudflare before restoring the previous Worker version. That version includes a fourth public report with inconsistent election filter scopes. Check the active report list after rollback. No database migration is needed for this release.
 
-The branch starts at `cc5bdb262b188f5c1fa7689c098dc712572192e9`. Switching back to the unchanged main branch restores the old code. After a merge, use a revert commit to preserve subsequent work. A Worker release is independent of Git. Record the deployed Worker version before publishing and roll back to that version if needed. This refresh adds no database migrations, deletes no enquiries and does not call Microsoft to disable existing Power BI links. An earlier release may expose previously published reports again.
+Check the [recruiter profile](https://www.analystvarun.com/recruiter), [report tours](https://www.analystvarun.com/projects), [BI lab](https://www.analystvarun.com/bi-lab#practice) and both enquiry paths. The three tours are captioned snapshots of existing public reports. Update their numbers and recordings when replacing screenshots. Synthetic examples are in [examples](examples/README.md).
+
+## Review and rollback for the earlier December portfolio refresh
+
+The earlier 21 December 2026 release used the application files reviewed at `7f7f4a0`. Immediately before this release, Worker `analystvarun-portfolio` served 100% of traffic from version `33a63751` (18 December 2026, 11:11:25 UTC). For an immediate rollback, confirm the version and timestamp in Cloudflare deployment history, restore that version and check the home page, résumé and enquiry form. Check the current deployment history first if there have been subsequent releases.
+
+The branch starts at `cc5bdb262b188f5c1fa7689c098dc712572192e9`. Switching back to the unchanged main branch restores the old code. After a merge, use a revert commit to preserve subsequent work. A Git commit alone does not confirm successful deployment. Record the deployed Worker version before publishing and roll back to that version if needed. This refresh adds no database migrations, deletes no enquiries and does not call Microsoft to disable existing Power BI links. An earlier release may expose previously published reports again.
 
 ### Release checks
 
