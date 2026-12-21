@@ -3,6 +3,30 @@
   const $ = (s) => document.querySelector(s),
     $$ = (s) => Array.from(document.querySelectorAll(s));
   let paused = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const sceneState = window.portfolioScene = {paused, progress:0, showing:true};
+  const stage = $("#scene"), results = $("#result-face");
+  const front = $("#orbit-view"), back = $("#result-view");
+  function turn(showResults) {
+    sceneState.showing = !showResults;
+    stage.inert = showResults;
+    results.inert = !showResults;
+    front.setAttribute("aria-pressed", String(!showResults));
+    back.setAttribute("aria-pressed", String(showResults));
+    $("#lab").classList.toggle("results-visible",showResults);
+    window.dispatchEvent(new Event("scenechange"));
+  }
+  front.onclick = () => turn(false);
+  back.onclick = () => {
+    turn(true);
+    const lab = $("#lab");
+    if (matchMedia("(max-width: 820px)").matches &&
+        lab.getBoundingClientRect().bottom > innerHeight - 80) {
+      lab.scrollIntoView({block:"center",behavior:paused ? "instant" : "smooth"});
+    }
+  };
+  $(".mode-switch").hidden = false;
+  turn(["#lab","#bi-lab","#result-face"].includes(location.hash));
+  $("#lab").classList.add("has-model");
   const projects = [
     {
       title: "A faster executive dashboard",
@@ -160,6 +184,7 @@
     setTimeout(() => ($("#copy").textContent = "Copy email"), 2200);
   };
   function setMotion() {
+    sceneState.paused = paused;
     document.documentElement.classList.toggle("motion-off", paused);
     $("#motion").setAttribute("aria-label", paused ? "Resume animation" : "Pause animation");
     $("#motion").title = paused ? "Resume animation" : "Pause animation";
@@ -179,6 +204,8 @@
     setMotion();
   };
   function scroll() {
+    const box = stage.getBoundingClientRect();
+    sceneState.progress = Math.min(.54, Math.max(0, (100 - box.top) / Math.max(box.height,1) * .53));
     const max = document.documentElement.scrollHeight - innerHeight;
     $("#progress").style.transform = "scaleX(" + (max > 0 ? Math.min(1, Math.max(0,scrollY / max)) : 0) + ")";
     $(".totop").hidden = scrollY < innerHeight;
@@ -209,6 +236,8 @@
   addEventListener("resize", scroll);
   function revealTarget() {
     if (!location.hash) return;
+    if (["#lab","#bi-lab","#result-face"].includes(location.hash)) turn(true);
+    if (location.hash === "#scene") turn(false);
     if (["#campaign","#video-case"].includes(location.hash)) return location.replace("/marketing-analytics"+location.hash);
     if (/^#(report-|dashboards$|project-strip$)/.test(location.hash)) return location.replace("/projects"+(location.hash==="#project-strip" ? "#dashboards" : location.hash));
     const target = document.getElementById(location.hash.slice(1));

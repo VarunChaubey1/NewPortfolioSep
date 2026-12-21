@@ -211,7 +211,7 @@ export function createRenderer(canvas) {
       gl.viewport(0, 0, w, h);
     }
     const aspect = w / h,
-      f = 1 / Math.tan((35 * Math.PI) / 360),
+      f = Math.min(1, aspect) * 2.78,
       near = 0.1,
       far = 50;
     gl.uniformMatrix4fv(
@@ -245,8 +245,8 @@ export function createRenderer(canvas) {
       y = my * 0.25,
       rot = t * 0.15 + p * 2.3,
       scale = (1 + 0.11 * p) * (1 - 0.58 * ease((p - 0.63) / 0.3)),
-      off = desktop ? 0.45 : 0,
-      oy = desktop ? 0 : -0.15;
+      off = 0,
+      oy = 0;
     draw(rings[0], mat(0.82 + y + p * 0.75, -0.47 + x, rot, off, oy, 0), scale, [0.61, 0.23, 0.105], 1);
     draw(
       rings[1],

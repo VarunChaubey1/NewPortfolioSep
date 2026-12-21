@@ -15,8 +15,9 @@ import {createRenderer, ease} from "./renderer.js";
     mouseY = 0,
     mx = 0,
     my = 0;
-  const stage = $(".stage");
+  const stage = $("#home");
   stage.addEventListener("pointermove", (e) => {
+    if (state.paused || !state.showing) return;
     const r = stage.getBoundingClientRect();
     mouseX = ((e.clientX - r.left) / r.width) * 2 - 1;
     mouseY = ((e.clientY - r.top) / r.height) * 2 - 1;
@@ -29,7 +30,8 @@ import {createRenderer, ease} from "./renderer.js";
   function initSoftware() {
     if (software) return;
     const c = document.createElement("canvas");
-    c.setAttribute("aria-hidden", "true");
+    c.setAttribute("role", "img");
+    c.setAttribute("aria-label", "Rotating copper rings");
     canvas.after(c);
     canvas.style.display = "none";
     $(".fallback-orb").style.display = "none";
@@ -85,10 +87,9 @@ import {createRenderer, ease} from "./renderer.js";
     render = (t, p) => {
       if (!state.paused && t - lastDraw < 0.032 && lastDraw >= 0) return;
       lastDraw = t;
-      let r = c.getBoundingClientRect(),
-        d = Math.min(devicePixelRatio || 1, limited ? 1 : 1.35),
-        W = r.width,
-        H = r.height;
+      let d = Math.min(devicePixelRatio || 1, limited ? 1 : 1.35),
+        W = c.clientWidth,
+        H = c.clientHeight;
       if (!W || !H) return;
       if (c.width !== Math.round(W * d) || c.height !== Math.round(H * d)) {
         c.width = Math.round(W * d);
@@ -96,7 +97,7 @@ import {createRenderer, ease} from "./renderer.js";
       }
       ctx.setTransform(d, 0, 0, d, 0, 0);
       ctx.clearRect(0, 0, W, H);
-      let cx = W * (innerWidth > 800 ? 0.53 : 0.5),
+      let cx = W * 0.5,
         cy = H * 0.5,
         zoom = Math.min(W, H) * 1.43,
         scale = (1 + 0.12 * p) * (1 - 0.58 * ease((p - 0.63) / 0.3)),
@@ -235,11 +236,10 @@ import {createRenderer, ease} from "./renderer.js";
   let width, height, desktop;
   function snapshot(t, p) {
     if (sizeDirty) {
-      const rect = canvas.getBoundingClientRect();
       desktop = !smallScreen.matches;
       const dpr = Math.min(devicePixelRatio || 1, limited ? 1 : desktop ? 1.5 : 1.25) * resolution;
-      width = Math.max(1, Math.round(rect.width * dpr));
-      height = Math.max(1, Math.round(rect.height * dpr));
+      width = Math.max(1, Math.round(canvas.clientWidth * dpr));
+      height = Math.max(1, Math.round(canvas.clientHeight * dpr));
       sizeDirty = false;
     }
     return {t, p, mx, my, width, height, desktop};
@@ -303,16 +303,6 @@ import {createRenderer, ease} from "./renderer.js";
     }
   }
 
-  // Draw the first frame under the intro, then wait until its opaque cover starts lifting.
-  const intro = $("#intro-v3");
-  let covered = true;
-  intro.addEventListener("animationstart", e => {
-    if (e.animationName === "intro-out") covered = false;
-  });
-  // Cancel the cover early if the visitor skips the intro.
-  intro.addEventListener("animationcancel", e => {
-    if (e.animationName === "intro-out") covered = false;
-  });
   // Decrease pixel work only after sustained missed frames. Recover slowly to avoid oscillation.
   function adapt(delta) {
     if (software || delta > 250) return;
@@ -331,22 +321,21 @@ import {createRenderer, ease} from "./renderer.js";
     visible = false,
     queued = false;
   function schedule() {
-    if (!queued && visible && !document.hidden && (drawOnce || !state.paused)) {
+    if (!queued && visible && state.showing && !document.hidden && (drawOnce || !state.paused)) {
       queued = true;
       requestAnimationFrame(frame);
     }
   }
   function frame(now) {
     queued = false;
-    if (!visible || document.hidden) return;
+    if (!visible || !state.showing || document.hidden) return;
     const elapsed = now - last;
     const dt = Math.min(0.08, elapsed / 1000);
     const moving = Math.abs(state.progress - smooth) > 0.001 ||
       Math.abs(mouseX - mx) + Math.abs(mouseY - my) > 0.01;
     const responsive = moving && !software && !limited && !smallScreen.matches;
     const interval = responsive ? 15 : !moving && (limited || software || resolution < 1) ? 48 : 32;
-    if (covered && (!intro.classList.contains("play") || now > 1800)) covered = false;
-    if (!drawOnce && (state.paused || covered || elapsed < interval)) {
+    if (!drawOnce && (state.paused || elapsed < interval)) {
       schedule();
       return;
     }
@@ -372,8 +361,9 @@ import {createRenderer, ease} from "./renderer.js";
   new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
     redraw();
-  }).observe($(".journey"));
+  }).observe($("#scene"));
   new ResizeObserver(redraw).observe($("#scene"));
+  addEventListener("scenechange", redraw);
   addEventListener("motionchange", redraw);
   document.addEventListener("visibilitychange", redraw);
   startRenderer();

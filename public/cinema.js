@@ -2,32 +2,7 @@
   const $ = (s) => document.querySelector(s),
     all = (s) => [...document.querySelectorAll(s)],
     off = () => document.documentElement.classList.contains("motion-off");
-  $("#related").onclick = () => {
-    const slot = Number($(".eco-node[aria-pressed=true]").dataset.eco);
-    all("[data-project]")[[2, 1, 0, 2, 0, 3][slot]].click();
-  };
-  for (const target of all(".service-card,#contact .pill")) {
-    const reset = () => {
-      for (const key of ["--rx", "--ry", "--spot", "translate"]) target.style.removeProperty(key);
-    };
-    target.onpointerleave = reset;
-    window.addEventListener("motionchange", reset);
-    target.onpointermove = (e) => {
-      if (off() || e.pointerType === "touch") return;
-      const r = target.getBoundingClientRect(),
-        x = (e.clientX - r.left) / r.width,
-        y = (e.clientY - r.top) / r.height;
-      if (target.matches(".pill")) {
-        target.style.translate = (x - 0.5) * 14 + "px " + (y - 0.5) * 10 + "px";
-        return;
-      }
-      target.style.setProperty("--rx", (0.5 - y) * 10 + "deg");
-      target.style.setProperty("--ry", (x - 0.5) * 14 + "deg");
-      target.style.setProperty("--spot", 100 * x + "% " + 100 * y + "%");
-    };
-  }
   const jobs = $("#jobs"),
-    lab = $("#bi-lab"),
     portrait = $(".portrait-wrap");
   let frame = 0;
   function scroll() {
@@ -36,10 +11,6 @@
       center = innerHeight * 0.6;
     const distance = off() ? 1 : Math.min(1, Math.max(0, (center - bounds.top) / bounds.height));
     jobs.style.setProperty("--distance", 100 * distance + "%");
-    lab.style.setProperty(
-      "--pitch",
-      off() ? "0deg" : Math.min(10, Math.max(0, (lab.getBoundingClientRect().top - 130) / 48)) + "deg",
-    );
     portrait.style.setProperty(
       "--rise",
       off()
@@ -132,6 +103,23 @@
         'l12 -6 12 6 -12 6z" fill="#ffad75" stroke="#ffd6aa"/></g>';
     }
     el.insertAdjacentHTML("afterbegin", svg + "</svg>");
+    // Reuse the matching copper illustration on each featured case.
+    const slot = [2, 0, 1, -1, 3, -1][i];
+    const card = all(".case-grid .impact")[slot];
+    if (card) {
+      const art = el.querySelector(".service-glyph").cloneNode(true);
+      art.setAttribute("class", "case-art");
+      art.setAttribute("viewBox", "24 0 212 115");
+      const paint = art.querySelector("linearGradient");
+      paint.id = "case-metal" + slot;
+      for (const shape of art.querySelectorAll("[fill],[stroke]")) {
+        for (const attr of ["fill","stroke"]) {
+          if (shape.getAttribute(attr) === "url(#" + id + ")")
+            shape.setAttribute(attr, "url(#" + paint.id + ")");
+        }
+      }
+      card.querySelector(".tiny span").replaceWith(art);
+    }
   });
   // Project a rotating, twisted tube of copper filaments and a field of orbiting particles.
   const tau = 2 * Math.PI,
