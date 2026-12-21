@@ -63,7 +63,10 @@ import {createRenderer, ease} from "./renderer.js";
         }
       return { pts, norm, faces };
     }
-    const meshes = [tor(1.65, 0.25), tor(1.14, 0.16), tor(2.05, 0.032, 64, 8), tor(0.72, 0.065, 48, 12)];
+    // The software fallback projects, sorts and paints every face on the UI thread.
+    const meshes = smallScreen.matches || limited
+      ? [tor(1.65, 0.25, 48, 12), tor(1.14, 0.16, 48, 12), tor(2.05, 0.032, 48, 6), tor(0.72, 0.065, 36, 8)]
+      : [tor(1.65, 0.25), tor(1.14, 0.16), tor(2.05, 0.032, 64, 8), tor(0.72, 0.065, 48, 12)];
     function rotate(v, a, b, d) {
       let [x, y, z] = v,
         ca = Math.cos(a),
@@ -254,7 +257,8 @@ import {createRenderer, ease} from "./renderer.js";
     }
   }
   function startRenderer() {
-    if (smallScreen.matches || !canvas.transferControlToOffscreen || !window.Worker)
+    // Keep touch and scroll events responsive on phones that support offscreen rendering.
+    if (!canvas.transferControlToOffscreen || !window.Worker)
       return localRenderer();
     let worker, watchdog, busy = false, pending;
     function fallback() {
