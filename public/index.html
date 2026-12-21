@@ -201,73 +201,105 @@
               <div class="kicker">01 / Selected work</div>
               <h2>Power BI <em>dashboards.</em></h2>
             </div>
-            <p>Explore four interactive reports. Microsoft loads the dashboard when you open it. Sample calculations and case studies follow below.</p>
+            <p>Scroll sideways to explore four Power BI reports, sample calculations and case studies.</p>
           </div>
           <div class="showcase">
-            <div class="project-tabs" role="group" aria-label="Filter projects" hidden>
-              <button type="button" aria-pressed="true" data-kind="all">All projects</button>
-              <button type="button" aria-pressed="false" data-kind="live">Dashboards</button>
-              <button type="button" aria-pressed="false" data-kind="demo">Examples</button>
-              <button type="button" aria-pressed="false" data-kind="case">Case studies</button>
-              <span role="status"></span>
+            <div class="project-tools-row">
+              <div class="project-tabs" role="group" aria-label="Filter projects" hidden>
+                <button type="button" aria-pressed="true" data-kind="all">All projects</button>
+                <button type="button" aria-pressed="false" data-kind="live">Dashboards</button>
+                <button type="button" aria-pressed="false" data-kind="demo">Examples</button>
+                <button type="button" aria-pressed="false" data-kind="case">Case studies</button>
+              </div>
+              <div class="project-pager" hidden>
+                <span role="status" aria-atomic="true"></span>
+                <button type="button" aria-label="Previous projects" aria-controls="project-strip" disabled>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>
+                </button>
+                <button type="button" aria-label="Next projects" aria-controls="project-strip">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+                </button>
+              </div>
             </div>
-            <div class="power-grid" id="dashboards" role="region" aria-label="Interactive Power BI dashboards">
-              <article class="power-card" data-kind="live" id="report-atm">
-                <a class="power-cover" href="https://app.powerbi.com/view?r=eyJrIjoiZGRlMDNkNjItZTg2Mi00ZjQyLTk5MjgtM2FmYTAwNWNhNTJjIiwidCI6ImYzMjM4N2U3LTY3NWMtNDZjNS05MTZjLWNlNTNiMzIwMzU0ZiIsImMiOjEwfQ%3D%3D" target="_blank" rel="noopener noreferrer" aria-label="Open ATM transaction dashboard in Power BI in a new tab">
-                  <img src="/images/report0-small.webp" srcset="/images/report0-small.webp 640w, /images/report0.webp 1200w" sizes="(max-width: 820px) 92vw, 45vw" width="640" height="384" loading="lazy" decoding="async" alt="ATM transaction dashboard report preview">
-                </a>
-                <div class="power-caption">
-                  <small>Banking · Microsoft Power BI</small>
-                  <h3>ATM transaction dashboard</h3>
-                  <p>Compare maintenance costs, uptime and transaction volume by state, ATM type and machine.</p>
-                  <div class="power-actions">
-                    <button hidden type="button" aria-haspopup="dialog" aria-label="View dashboard for ATM transaction dashboard">View dashboard</button>
-                    <a href="https://app.powerbi.com/view?r=eyJrIjoiZGRlMDNkNjItZTg2Mi00ZjQyLTk5MjgtM2FmYTAwNWNhNTJjIiwidCI6ImYzMjM4N2U3LTY3NWMtNDZjNS05MTZjLWNlNTNiMzIwMzU0ZiIsImMiOjEwfQ%3D%3D" target="_blank" rel="noopener noreferrer" aria-label="Open ATM transaction dashboard in Power BI in a new tab">Open in Power BI</a>
+            <div id="project-strip" tabindex="0" role="region" aria-label="Power BI projects" aria-roledescription="carousel">
+              <div class="power-grid" id="dashboards">
+                <article class="power-card" data-kind="live" id="report-atm">
+                  <a class="power-cover" href="https://app.powerbi.com/view?r=eyJrIjoiZGRlMDNkNjItZTg2Mi00ZjQyLTk5MjgtM2FmYTAwNWNhNTJjIiwidCI6ImYzMjM4N2U3LTY3NWMtNDZjNS05MTZjLWNlNTNiMzIwMzU0ZiIsImMiOjEwfQ%3D%3D" target="_blank" rel="noopener noreferrer" aria-label="Open ATM transaction dashboard in Power BI in a new tab">
+                    <img src="/images/report0-small.webp" srcset="/images/report0-small.webp 640w, /images/report0.webp 1200w" sizes="(max-width: 820px) 92vw, 45vw" width="640" height="384" loading="lazy" decoding="async" alt="ATM transaction dashboard report preview">
+                  </a>
+                  <div class="power-caption">
+                    <small>Banking · Microsoft Power BI</small>
+                    <h3>ATM transaction dashboard</h3>
+                    <p>Compare maintenance costs, uptime and transaction volume by state, ATM type and machine.</p>
+                    <div class="power-actions">
+                      <button hidden type="button" aria-haspopup="dialog" aria-label="View dashboard for ATM transaction dashboard">View dashboard</button>
+                      <a href="https://app.powerbi.com/view?r=eyJrIjoiZGRlMDNkNjItZTg2Mi00ZjQyLTk5MjgtM2FmYTAwNWNhNTJjIiwidCI6ImYzMjM4N2U3LTY3NWMtNDZjNS05MTZjLWNlNTNiMzIwMzU0ZiIsImMiOjEwfQ%3D%3D" target="_blank" rel="noopener noreferrer" aria-label="Open ATM transaction dashboard in Power BI in a new tab">Open in Power BI</a>
+                    </div>
                   </div>
-                </div>
-              </article>
-              <article class="power-card" data-kind="live" id="report-elections">
-                <a class="power-cover" href="https://app.powerbi.com/view?r=eyJrIjoiZDgxYTcyNjQtNDI3Yi00OWJiLTlhZjgtYjIwOWFlZGY4Y2JhIiwidCI6ImYzMjM4N2U3LTY3NWMtNDZjNS05MTZjLWNlNTNiMzIwMzU0ZiIsImMiOjEwfQ%3D%3D" target="_blank" rel="noopener noreferrer" aria-label="Open UP Assembly elections in Power BI in a new tab">
-                  <img src="/images/report1-small.webp" srcset="/images/report1-small.webp 640w, /images/report1.webp 1200w" sizes="(max-width: 820px) 92vw, 45vw" width="640" height="384" loading="lazy" decoding="async" alt="UP Assembly elections report preview">
-                </a>
-                <div class="power-caption">
-                  <small>Public data · Microsoft Power BI</small>
-                  <h3>UP Assembly elections</h3>
-                  <p>Explore party and postal votes. Select one constituency before comparing totals. The default view mixes filter scopes.</p>
-                  <div class="power-actions">
-                    <button hidden type="button" aria-haspopup="dialog" aria-label="View dashboard for UP Assembly elections">View dashboard</button>
-                    <a href="https://app.powerbi.com/view?r=eyJrIjoiZDgxYTcyNjQtNDI3Yi00OWJiLTlhZjgtYjIwOWFlZGY4Y2JhIiwidCI6ImYzMjM4N2U3LTY3NWMtNDZjNS05MTZjLWNlNTNiMzIwMzU0ZiIsImMiOjEwfQ%3D%3D" target="_blank" rel="noopener noreferrer" aria-label="Open UP Assembly elections in Power BI in a new tab">Open in Power BI</a>
+                </article>
+                <article class="power-card" data-kind="live" id="report-elections">
+                  <a class="power-cover" href="https://app.powerbi.com/view?r=eyJrIjoiZDgxYTcyNjQtNDI3Yi00OWJiLTlhZjgtYjIwOWFlZGY4Y2JhIiwidCI6ImYzMjM4N2U3LTY3NWMtNDZjNS05MTZjLWNlNTNiMzIwMzU0ZiIsImMiOjEwfQ%3D%3D" target="_blank" rel="noopener noreferrer" aria-label="Open UP Assembly elections in Power BI in a new tab">
+                    <img src="/images/report1-small.webp" srcset="/images/report1-small.webp 640w, /images/report1.webp 1200w" sizes="(max-width: 820px) 92vw, 45vw" width="640" height="384" loading="lazy" decoding="async" alt="UP Assembly elections report preview">
+                  </a>
+                  <div class="power-caption">
+                    <small>Public data · Microsoft Power BI</small>
+                    <h3>UP Assembly elections</h3>
+                    <p>Explore party and postal votes. Select one constituency before comparing totals. The default view mixes filter scopes.</p>
+                    <div class="power-actions">
+                      <button hidden type="button" aria-haspopup="dialog" aria-label="View dashboard for UP Assembly elections">View dashboard</button>
+                      <a href="https://app.powerbi.com/view?r=eyJrIjoiZDgxYTcyNjQtNDI3Yi00OWJiLTlhZjgtYjIwOWFlZGY4Y2JhIiwidCI6ImYzMjM4N2U3LTY3NWMtNDZjNS05MTZjLWNlNTNiMzIwMzU0ZiIsImMiOjEwfQ%3D%3D" target="_blank" rel="noopener noreferrer" aria-label="Open UP Assembly elections in Power BI in a new tab">Open in Power BI</a>
+                    </div>
                   </div>
-                </div>
-              </article>
-              <article class="power-card" data-kind="live" id="report-zomato">
-                <a class="power-cover" href="https://app.powerbi.com/view?r=eyJrIjoiMDBiMzA2NWItNjE5My00NWRmLWIxZmMtOThiMGRhNjJkZTY0IiwidCI6ImYzMjM4N2U3LTY3NWMtNDZjNS05MTZjLWNlNTNiMzIwMzU0ZiIsImMiOjEwfQ%3D%3D" target="_blank" rel="noopener noreferrer" aria-label="Open Zomato restaurant analytics in Power BI in a new tab">
-                  <img src="/images/report2-small.webp" srcset="/images/report2-small.webp 640w, /images/report2.webp 1200w" sizes="(max-width: 820px) 92vw, 45vw" width="640" height="384" loading="lazy" decoding="async" alt="Zomato restaurant analytics report preview">
-                </a>
-                <div class="power-caption">
-                  <small>Restaurants · Microsoft Power BI</small>
-                  <h3>Zomato restaurant analytics</h3>
-                  <p>Choose a country or city to compare cuisines, restaurant counts, ratings and delivery options.</p>
-                  <div class="power-actions">
-                    <button hidden type="button" aria-haspopup="dialog" aria-label="View dashboard for Zomato restaurant analytics">View dashboard</button>
-                    <a href="https://app.powerbi.com/view?r=eyJrIjoiMDBiMzA2NWItNjE5My00NWRmLWIxZmMtOThiMGRhNjJkZTY0IiwidCI6ImYzMjM4N2U3LTY3NWMtNDZjNS05MTZjLWNlNTNiMzIwMzU0ZiIsImMiOjEwfQ%3D%3D" target="_blank" rel="noopener noreferrer" aria-label="Open Zomato restaurant analytics in Power BI in a new tab">Open in Power BI</a>
+                </article>
+                <article class="power-card" data-kind="live" id="report-zomato">
+                  <a class="power-cover" href="https://app.powerbi.com/view?r=eyJrIjoiMDBiMzA2NWItNjE5My00NWRmLWIxZmMtOThiMGRhNjJkZTY0IiwidCI6ImYzMjM4N2U3LTY3NWMtNDZjNS05MTZjLWNlNTNiMzIwMzU0ZiIsImMiOjEwfQ%3D%3D" target="_blank" rel="noopener noreferrer" aria-label="Open Zomato restaurant analytics in Power BI in a new tab">
+                    <img src="/images/report2-small.webp" srcset="/images/report2-small.webp 640w, /images/report2.webp 1200w" sizes="(max-width: 820px) 92vw, 45vw" width="640" height="384" loading="lazy" decoding="async" alt="Zomato restaurant analytics report preview">
+                  </a>
+                  <div class="power-caption">
+                    <small>Restaurants · Microsoft Power BI</small>
+                    <h3>Zomato restaurant analytics</h3>
+                    <p>Choose a country or city to compare cuisines, restaurant counts, ratings and delivery options.</p>
+                    <div class="power-actions">
+                      <button hidden type="button" aria-haspopup="dialog" aria-label="View dashboard for Zomato restaurant analytics">View dashboard</button>
+                      <a href="https://app.powerbi.com/view?r=eyJrIjoiMDBiMzA2NWItNjE5My00NWRmLWIxZmMtOThiMGRhNjJkZTY0IiwidCI6ImYzMjM4N2U3LTY3NWMtNDZjNS05MTZjLWNlNTNiMzIwMzU0ZiIsImMiOjEwfQ%3D%3D" target="_blank" rel="noopener noreferrer" aria-label="Open Zomato restaurant analytics in Power BI in a new tab">Open in Power BI</a>
+                    </div>
                   </div>
-                </div>
-              </article>
-              <article class="power-card" data-kind="live" id="report-education">
-                <a class="power-cover" href="https://app.powerbi.com/view?r=eyJrIjoiNDU4OWI1OGEtZmVhZi00ZTI3LWFiZmMtZDJmYWY5YjliODNlIiwidCI6ImYzMjM4N2U3LTY3NWMtNDZjNS05MTZjLWNlNTNiMzIwMzU0ZiIsImMiOjEwfQ%3D%3D" target="_blank" rel="noopener noreferrer" aria-label="Open Student recruitment and commissions in Power BI in a new tab">
-                  <img src="/images/report3-small.webp" srcset="/images/report3-small.webp 640w, /images/report3.webp 1200w" sizes="(max-width: 820px) 92vw, 45vw" width="640" height="384" loading="lazy" decoding="async" alt="Student recruitment and commissions report preview">
-                </a>
-                <div class="power-caption">
-                  <small>Education · Microsoft Power BI</small>
-                  <h3>Student recruitment and commissions</h3>
-                  <p>Filter by office and date to explore enquiries, enrolments and commission earned by partner.</p>
-                  <div class="power-actions">
-                    <button hidden type="button" aria-haspopup="dialog" aria-label="View dashboard for Student recruitment and commissions">View dashboard</button>
-                    <a href="https://app.powerbi.com/view?r=eyJrIjoiNDU4OWI1OGEtZmVhZi00ZTI3LWFiZmMtZDJmYWY5YjliODNlIiwidCI6ImYzMjM4N2U3LTY3NWMtNDZjNS05MTZjLWNlNTNiMzIwMzU0ZiIsImMiOjEwfQ%3D%3D" target="_blank" rel="noopener noreferrer" aria-label="Open Student recruitment and commissions in Power BI in a new tab">Open in Power BI</a>
+                </article>
+                <article class="power-card" data-kind="live" id="report-education">
+                  <a class="power-cover" href="https://app.powerbi.com/view?r=eyJrIjoiNDU4OWI1OGEtZmVhZi00ZTI3LWFiZmMtZDJmYWY5YjliODNlIiwidCI6ImYzMjM4N2U3LTY3NWMtNDZjNS05MTZjLWNlNTNiMzIwMzU0ZiIsImMiOjEwfQ%3D%3D" target="_blank" rel="noopener noreferrer" aria-label="Open Student recruitment and commissions in Power BI in a new tab">
+                    <img src="/images/report3-small.webp" srcset="/images/report3-small.webp 640w, /images/report3.webp 1200w" sizes="(max-width: 820px) 92vw, 45vw" width="640" height="384" loading="lazy" decoding="async" alt="Student recruitment and commissions report preview">
+                  </a>
+                  <div class="power-caption">
+                    <small>Education · Microsoft Power BI</small>
+                    <h3>Student recruitment and commissions</h3>
+                    <p>Filter by office and date to explore enquiries, enrolments and commission earned by partner.</p>
+                    <div class="power-actions">
+                      <button hidden type="button" aria-haspopup="dialog" aria-label="View dashboard for Student recruitment and commissions">View dashboard</button>
+                      <a href="https://app.powerbi.com/view?r=eyJrIjoiNDU4OWI1OGEtZmVhZi00ZTI3LWFiZmMtZDJmYWY5YjliODNlIiwidCI6ImYzMjM4N2U3LTY3NWMtNDZjNS05MTZjLWNlNTNiMzIwMzU0ZiIsImMiOjEwfQ%3D%3D" target="_blank" rel="noopener noreferrer" aria-label="Open Student recruitment and commissions in Power BI in a new tab">Open in Power BI</a>
+                    </div>
                   </div>
-                </div>
-              </article>
+                </article>
+              </div>
+              <div class="gallery-grid">
+                <article data-kind="demo" data-viz="atm">
+                  <a data-case href="/atm-analytics"><small>Banking · Sample data</small><h3>ATM operating costs</h3><p>Two machines cost the same to maintain. Why is one three times as expensive per transaction?</p><span>Explore the calculation</span></a>
+                </article>
+                <article data-kind="demo" data-viz="education">
+                  <a data-case href="/education-recruitment"><small>Education · Sample data</small><h3>Student recruitment</h3><p>Compare enrolment rates and total enrolments across referrals and paid search.</p><span>Explore the funnel</span></a>
+                </article>
+                <article data-kind="demo" data-viz="food">
+                  <a data-case href="/restaurant-analytics"><small>Restaurants · Sample data</small><h3>Cuisine coverage</h3><p>Count unique cuisines across two markets without counting shared cuisines twice.</p><span>Explore the model</span></a>
+                </article>
+                <article data-kind="case" data-viz="speed">
+                  <a data-case href="/bi-performance"><small>Gleuhr Wellness · Fabric</small><h3>Dashboard performance</h3><p>How model changes, DAX rewrites and Direct Lake cut the wait for 80+ users.</p><span>Read case study</span></a>
+                </article>
+                <article data-kind="case" data-viz="crm">
+                  <a data-case href="/crm-automation"><small>Gleuhr Wellness · Python</small><h3>CRM data pipeline</h3><p>Follow orders from an API into PostgreSQL and see how failed batches are retried.</p><span>Read case study</span></a>
+                </article>
+                <article data-kind="case" data-viz="dax">
+                  <a data-case href="/semantic-modeling"><small>Adglobal360 · DAX</small><h3>Reusable reporting models</h3><p>How a shared DAX library and a report theme saved four build days per dashboard.</p><span>Read case study</span></a>
+                </article>
+              </div>
             </div>
             <dialog id="power-viewer" aria-labelledby="power-title">
               <div class="power-toolbar">
@@ -278,26 +310,6 @@
               <div class="power-screen"></div>
               <p>If the report does not load, open it in Power BI in a new tab.</p>
             </dialog>
-            <div class="gallery-grid">
-              <article data-kind="demo" data-viz="atm">
-                <a data-case href="/atm-analytics"><small>Banking · Sample data</small><h3>ATM operating costs</h3><p>Two machines cost the same to maintain. Why is one three times as expensive per transaction?</p><span>Explore the calculation</span></a>
-              </article>
-              <article data-kind="demo" data-viz="education">
-                <a data-case href="/education-recruitment"><small>Education · Sample data</small><h3>Student recruitment</h3><p>Compare enrolment rates and total enrolments across referrals and paid search.</p><span>Explore the funnel</span></a>
-              </article>
-              <article data-kind="demo" data-viz="food">
-                <a data-case href="/restaurant-analytics"><small>Restaurants · Sample data</small><h3>Cuisine coverage</h3><p>Count unique cuisines across two markets without counting shared cuisines twice.</p><span>Explore the model</span></a>
-              </article>
-              <article data-kind="case" data-viz="speed">
-                <a data-case href="/bi-performance"><small>Gleuhr Wellness · Fabric</small><h3>Dashboard performance</h3><p>How model changes, DAX rewrites and Direct Lake cut the wait for 80+ users.</p><span>Read case study</span></a>
-              </article>
-              <article data-kind="case" data-viz="crm">
-                <a data-case href="/crm-automation"><small>Gleuhr Wellness · Python</small><h3>CRM data pipeline</h3><p>Follow orders from an API into PostgreSQL and see how failed batches are retried.</p><span>Read case study</span></a>
-              </article>
-              <article data-kind="case" data-viz="dax">
-                <a data-case href="/semantic-modeling"><small>Adglobal360 · DAX</small><h3>Reusable reporting models</h3><p>How a shared DAX library and a report theme saved four build days per dashboard.</p><span>Read case study</span></a>
-              </article>
-            </div>
           </div>
           <div class="case-links"><a href="/projects" class="pill hot">Full project gallery</a><a href="/power-bi-case-studies.pdf" download>Download 5 case studies (PDF) ↓</a><a href="/bi-lab">Try the sales calculator →</a></div>
 <details class="fold"><summary>Quick summaries and payroll reporting</summary>

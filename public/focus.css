@@ -261,3 +261,45 @@ body:has(#power-viewer[open]) {overflow:hidden}
   .power-toolbar {justify-content:space-between}
   .power-screen {height:calc(96dvh - 76px)}
 }
+
+/* One horizontal row on the homepage. Vertical page scrolling remains native. */
+#work .showcase {margin:18px 0}
+#work .head {margin-bottom:18px}
+.project-tools-row,.project-pager {display:flex;align-items:center;gap:10px}
+.project-tools-row {justify-content:space-between;flex-wrap:wrap;margin-bottom:14px}
+.project-tools-row .project-tabs {margin:0}
+.project-pager {margin-left:auto}
+.project-pager [role=status] {font:14px var(--mono);color:#d4cdc5;white-space:nowrap;margin-right:6px}
+.project-pager button {display:grid;place-items:center;padding:0;width:44px;height:44px}
+.project-pager button:disabled {opacity:.38;cursor:default;border-color:var(--line)}
+.project-pager button:not(:disabled):hover {background:var(--accent);color:#17120f}
+.project-pager svg {width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#project-strip {
+  display:grid;grid-auto-flow:column;grid-auto-columns:calc(50% - 10px);
+  column-gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;
+  overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:#d57752 #322922;
+  padding-block:2px 14px
+}
+#project-strip > :is(.power-grid,.gallery-grid):not([hidden]) {display:contents}
+#project-strip article {scroll-snap-align:start;box-shadow:none}
+#project-strip article:focus-within {border-color:var(--accent)}
+#project-strip .power-caption {padding:16px 12px 8px}
+#project-strip .power-card p {margin:8px 0 14px}
+#project-strip .viz-panel svg {max-height:270px}
+@media (prefers-reduced-motion:no-preference) {
+  html:not(.motion-off) #project-strip {scroll-behavior:smooth}
+}
+@media(max-width:820px) {
+  #project-strip {grid-auto-columns:100%;column-gap:14px}
+  #project-strip .power-caption {padding:14px 6px 6px}
+  #project-strip .power-actions {gap:4px 12px}
+  #project-strip .power-actions button {padding-inline:12px}
+  #project-strip .power-actions a {font-size:14px}
+}
+@media(max-width:580px) {
+  .project-tools-row {gap:6px}
+  .project-tools-row .project-tabs {width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .project-tools-row .project-tabs[hidden] {display:none}
+  .project-pager {width:100%}
+  .project-pager [role=status] {margin-right:auto}
+}

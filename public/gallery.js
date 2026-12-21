@@ -6,17 +6,61 @@
   const cards = [...root.querySelectorAll("article")];
   const tabs = root.querySelector(".project-tabs");
   const filterButtons = [...tabs.querySelectorAll("button")];
+  // Only the homepage uses a scrolling row. /projects keeps the full grid.
+  const strip = root.querySelector("#project-strip");
+  const pager = root.querySelector(".project-pager");
+  const position = root.querySelector(".project-pager [role=status], .project-tabs [role=status]");
+  let visible = cards;
+  function range() {
+    const stride = visible[0].getBoundingClientRect().width + parseFloat(getComputedStyle(strip).columnGap);
+    const size = stride > 0 ? Math.max(1, Math.round(strip.clientWidth / stride)) : 1;
+    const last = Math.max(0, visible.length - size);
+    const first = stride > 0 ? Math.max(0, Math.min(last, Math.round(strip.scrollLeft / stride))) : 0;
+    return { stride, first, size, last };
+  }
+  function sync() {
+    const { first, size, last } = range();
+    const end = Math.min(first + size, visible.length);
+    const label = (size > 1 ? (first + 1) + "–" + end : String(first + 1)) + " / " + visible.length;
+    if (position.textContent !== label) position.textContent = label;
+    const [previous, next] = pager.querySelectorAll("button");
+    previous.disabled = first === 0;
+    next.disabled = first === last;
+  }
+  if (strip) {
+    const move = direction => {
+      const { stride, first, size, last } = range();
+      const target = Math.max(0, Math.min(last, first + direction * size));
+      strip.scrollTo({ left: target * stride, behavior: "auto" });
+    };
+    const [previous, next] = pager.querySelectorAll("button");
+    previous.onclick = () => move(-1);
+    next.onclick = () => move(1);
+    strip.addEventListener("keydown", event => {
+      if (event.target !== strip || event.altKey || event.ctrlKey || event.metaKey) return;
+      if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
+      event.preventDefault();
+      move(event.key === "ArrowRight" ? 1 : -1);
+    });
+    strip.addEventListener("scroll", sync, { passive: true });
+    new ResizeObserver(sync).observe(strip);
+    pager.hidden = false;
+  }
   function filter(kind) {
-    let count = 0;
     for (const card of cards) {
       card.hidden = kind !== "all" && card.dataset.kind !== kind;
-      if (!card.hidden) count++;
     }
     root.querySelector(".power-grid").hidden = !["all", "live"].includes(kind);
     root.querySelector(".gallery-grid").hidden = kind === "live";
     for (const button of filterButtons)
       button.setAttribute("aria-pressed", String(button.dataset.kind === kind));
-    tabs.querySelector("[role=status]").textContent = `${count} of ${cards.length} projects`;
+    visible = cards.filter(card => !card.hidden);
+    if (strip) {
+      strip.scrollLeft = 0;
+      sync();
+    } else {
+      position.textContent = visible.length + " of " + cards.length + " projects";
+    }
   }
   for (const button of filterButtons) button.onclick = () => filter(button.dataset.kind);
   filter("all");
