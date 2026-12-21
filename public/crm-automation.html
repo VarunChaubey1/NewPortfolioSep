@@ -1,15 +1,15 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>CRM Automation with Python, PostgreSQL and Power BI | Varun Chaubey</title>
-<meta name="description" content="How I used Python and PostgreSQL to sync 60,000 to 700,000 records per run for a Power BI model with over one million records.">
-<meta property="og:title" content="CRM Automation with Python, PostgreSQL and Power BI | Varun Chaubey"><meta name="twitter:title" content="CRM Automation with Python, PostgreSQL and Power BI | Varun Chaubey">
-<meta property="og:description" content="How I used Python and PostgreSQL to sync 60,000 to 700,000 records per run for a Power BI model with over one million records."><meta name="twitter:description" content="How I used Python and PostgreSQL to sync 60,000 to 700,000 records per run for a Power BI model with over one million records.">
+<title>Live cloud reporting and CRM automation in Power BI | Varun Chaubey</title>
+<meta name="description" content="How I connected cloud data to Power BI for live updates at Gleuhr Wellness and handled CRM imports of 60,000 to 700,000 records per run.">
+<meta property="og:title" content="Live cloud reporting and CRM automation in Power BI | Varun Chaubey"><meta name="twitter:title" content="Live cloud reporting and CRM automation in Power BI | Varun Chaubey">
+<meta property="og:description" content="How I connected cloud data to Power BI for live updates at Gleuhr Wellness and handled CRM imports of 60,000 to 700,000 records per run."><meta name="twitter:description" content="How I connected cloud data to Power BI for live updates at Gleuhr Wellness and handled CRM imports of 60,000 to 700,000 records per run.">
 <meta property="og:image" content="https://www.analystvarun.com/share.png">
 <meta property="og:url" content="https://www.analystvarun.com/crm-automation"><link rel="canonical" href="https://www.analystvarun.com/crm-automation">
 <link href="/portfolio.css" rel="stylesheet"><link href="/studio.css" rel="stylesheet">
 <link href="/ga.css" rel="stylesheet"><script src="/ga.js" defer></script><script src="/measure.js" defer></script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "name": "CRM Automation with Python, PostgreSQL and Power BI | Varun Chaubey", "description": "How I used Python and PostgreSQL to sync 60,000 to 700,000 records per run for a Power BI model with over one million records.", "url": "https://www.analystvarun.com/crm-automation", "author": {"@type": "Person", "name": "Varun Chaubey", "url": "https://www.analystvarun.com/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "name": "Live cloud reporting and CRM automation in Power BI | Varun Chaubey", "description": "How I connected cloud data to Power BI for live updates at Gleuhr Wellness and handled CRM imports of 60,000 to 700,000 records per run.", "url": "https://www.analystvarun.com/crm-automation", "author": {"@type": "Person", "name": "Varun Chaubey", "url": "https://www.analystvarun.com/"}}</script>
 <style>
 .crm{max-width:1060px}
 .crm h1{max-width:19ch;margin:22px 0}
@@ -29,15 +29,17 @@
 <nav><a href="/#work">← Selected work</a><a href="/#contact">Contact Varun →</a></nav>
 <small>Gleuhr Wellness / CRM analytics</small>
 <h1>From a CRM update to a <em>Power&nbsp;BI report.</em></h1>
-<p>At Gleuhr, the team needed to compare ad spend with revenue and see which orders had been fulfilled. I brought Airtable, Meta and logistics data into PostgreSQL so the team could review all three in one report.</p>
-<figure><figcaption>How the data moves</figcaption>
+<p>At Gleuhr, the team needed to compare ad spend with revenue and see which orders had been fulfilled. I built the reporting workflow from the first source connection to deployment. It brought together Airtable records, Meta ad spend and logistics updates.</p>
+<article><h2>Live cloud updates</h2><p>I built a cloud-to-cloud connection for real-time Power BI updates. That connection did not need an intermediate third-party database. The team could follow orders and fulfilment as the data changed.</p></article>
+<figure><figcaption>How I processed CRM batches</figcaption>
+<p>I used Python and PostgreSQL for the batch imports. Each record count below is the volume processed in one run.</p>
 <ol>
 <li><b>Source APIs</b>Airtable records, Meta ad spend and delivery updates</li>
 <li><b>Python ETL</b>Full or incremental loads, batch inserts and retries</li>
 <li><b>PostgreSQL</b>CRM, marketing and logistics data in one database</li>
 <li><b>Power BI</b>Star schema for revenue, ROI and fulfilment</li>
 </ol></figure>
-<article><h2>What changed on each run?</h2><div><p>A full load established the reporting dataset. Incremental runs picked up changes so I could update the model without reloading its entire history.</p>
+<article><h2>What changed on each batch run?</h2><div><p>A full load established the reporting dataset. Incremental runs picked up changes so I could update the model without reloading its entire history.</p>
 <p>Each run processed <strong>60,000 to 700,000 records</strong>. The Power BI model held <strong>over one million records</strong> across runs.</p></div></article>
 <article><h2>What if a sync failed?</h2><p>I split writes into smaller batches, added retries for temporary failures and used structured logs to trace failed runs. That gave me a place to start when a report looked out of date.</p></article>
 <article><h2>What could the team decide?</h2><p>When revenue rose, the team could check ad spend and fulfilment alongside it. That helped them distinguish a rise in orders from a rise in completed deliveries.</p></article>

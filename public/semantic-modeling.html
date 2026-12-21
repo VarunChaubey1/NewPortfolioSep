@@ -16,12 +16,14 @@
 <nav><a href="/">← Varun Chaubey</a><a href="/library">DAX resources</a></nav>
 <small>AGL / Power BI and Git</small>
 <h1>From ten days <em>to six.</em></h1>
-<p>I worked across six accounts at Adglobal360. A shared DAX library and Power BI theme reduced the time I needed to build a dashboard by four days.</p>
+<p>I worked across six accounts at AdGlobal360. A shared DAX library and Power BI theme reduced the time I needed to build a dashboard by four days.</p>
 <div class="example"><small>Reported build time per dashboard</small>
 <div class="bar-caption">Before <strong>10 days</strong></div><div class="track" aria-hidden="true"><i style="width:100%"></i></div>
 <div class="bar-caption">After <strong>6 days</strong></div><div class="track" aria-hidden="true"><i style="width:60%"></i></div>
 </div>
-<h2>A model for two million records</h2><p>I used a star schema and a composite model. I kept reusable DAX in Git and managed releases through development, test and production.</p>
+<h2>Live post performance</h2>
+<p>I connected the Meta API to Power BI so clients could follow post performance as it changed. A shared set of measures helped me keep the definitions consistent across reports.</p>
+<h2>A model for two million records</h2><p>I used a star schema and a composite model. I kept reusable DAX in Git and managed the release from development to production. I applied feedback in user acceptance testing (UAT) and checked the changes before deployment. Clients continued using the published version during testing.</p>
 <h2>How to validate a reusable measure</h2><p>Take an illustrative margin calculation. For two orders with sales of 100 and 900 and profits of 40 and 90, the combined margin is 130 / 1,000, or 13%. Averaging the two margins gives 25% and overweights the smaller order.</p>
 <pre><code>Gross margin = DIVIDE([Gross profit], [Revenue])</code></pre>
 <p>Check totals, individual slices and zero revenue in each model before publishing. These example figures are synthetic.</p>

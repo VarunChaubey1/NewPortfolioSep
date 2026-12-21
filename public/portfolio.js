@@ -32,7 +32,7 @@
       unit: "rows per run",
       icon: "M4 6h16M4 6c0-4 16-4 16 0v12c0 4-16 4-16 0zM4 12c0 4 16 4 16 0M4 6c0 4 16 4 16 0",
       tag: "02 / Data pipelines",
-      intro: "The CRM model supports over a million records. A sync processes between 60,000 and 700,000 records.",
+      intro: "I connected cloud sources to Power BI for live updates without a third-party database in that connection. I also managed batch imports for the CRM model.",
       items: [
         "Processed 60K–700K records per execution using batch processing.",
         "Implemented retry mechanisms and structured logging for reliability.",
@@ -49,11 +49,11 @@
       unit: "less build time",
       icon: "M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5",
       tag: "03 / Semantic models",
-      intro: "I used the same DAX library and report theme across dashboard builds.",
+      intro: "I used the Meta API to report on live post performance and reused measures across client dashboards.",
       items: [
         "Designed optimized star schemas and composite models for datasets containing 2M+ records.",
         "Built a Git-versioned DAX library and standardized report themes, cutting dashboard build time by 40%.",
-        "Managed Dev/Test/Prod deployment pipelines across six concurrent client accounts.",
+        "Tested changes in UAT while clients kept using the published reports. I managed releases for six accounts.",
       ],
       stack: "Power BI · SQL · DAX · Star Schema · Git",
     },
@@ -66,9 +66,9 @@
       unit: "tickets per month",
       icon: "M3 5h18v5a2 2 0 0 0 0 4v5H3v-5a2 2 0 0 0 0-4zM14 8v1m0 2v2m0 2v1",
       tag: "04 / Governed reporting",
-      intro: "The Payroll Advisory and Reward team needed to track backlog, resolution time and SLA adherence.",
+      intro: "EIM and Payroll needed current ticket status for international clients, including backlog, resolution time and SLA adherence.",
       items: [
-        "Built dashboards tracking volume, status, priority and ageing across 50+ monthly client tickets.",
+        "Built near-real-time dashboards tracking volume, status, priority and ageing across 50+ monthly client tickets.",
         "Defined ticket KPIs for self-service tracking of resolution time, backlog and SLA adherence for 10 stakeholders.",
         "Implemented Row-Level Security and data validation to restrict access to authorized client data.",
       ],
@@ -87,7 +87,7 @@
   const dialog = $("#case");
   const goals = [
     "Reduce the three-minute wait for 80+ people opening the executive dashboard.",
-    "Move CRM batches of up to 700,000 records into PostgreSQL and make failed runs traceable.",
+    "Keep the live report up to date and make failed CRM imports traceable.",
     "Keep metrics consistent across six client accounts while reducing delivery time.",
     "Give payroll teams a current view of overdue tickets while protecting confidential records.",
   ];

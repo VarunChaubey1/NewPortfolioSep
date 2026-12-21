@@ -206,7 +206,7 @@ import { enquiryCheck } from "./enquiry-check.js";
       if (location.hash === "#course") open("client", "Online training & mentorship");
       else if (location.hash === "#project-brief") {
         const services=new Map([
-          ["migration","Single dashboard"],["dashboard","Power BI dashboards"],
+          ["live","Live data integration"],["migration","Single dashboard"],["dashboard","Power BI dashboards"],
           ["social","Social media analytics"],["automation","Full BI solution"],["audit","Dashboard audit"]
         ]);
         open("client",services.get(new URLSearchParams(location.search).get("service"))||"Other / Help me decide");
