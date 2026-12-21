@@ -40,3 +40,14 @@ main pre {white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%;font-size:1
 .power-grid {align-items:start}
 @media(min-width:1120px){.showcase .power-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}}
 @media(max-width:500px){#ga-choice {max-height:50dvh}}
+
+.showcase .power-cover {aspect-ratio:16/9}
+.showcase .power-cover img {height:100%;object-fit:contain}
+.showcase .power-card {align-self:stretch;scroll-margin-top:24px}
+.showcase .power-card:has(.walkthrough[open]) {align-self:start}
+.showcase .power-card:target {border-color:#ff976c}
+.showcase .power-card .walkthrough {line-height:1.45}
+.showcase .power-card .walkthrough ol {font-size:16px}
+.showcase .power-card small {font-size:12px}
+.showcase .power-actions {gap:6px 12px;font-size:14px}
+.showcase .power-actions button {padding:10px 13px;font-size:14px}

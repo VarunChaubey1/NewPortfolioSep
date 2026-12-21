@@ -16,6 +16,8 @@ const actions = [
   "food",
   "education",
   "barbecues",
+  "spotify",
+  "ola",
   "email",
   "dax",
 ];

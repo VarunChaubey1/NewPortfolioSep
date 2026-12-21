@@ -73,7 +73,8 @@
       // Match the existing report counters. Never send the Microsoft sharing URL.
       const report = el.closest(".power-card");
       if (report) {
-        const action = { "report-atm": "atm", "report-elections": "election",
+        const action = { "report-spotify": "spotify", "report-ola": "ola",
+          "report-barbeque": "barbecues", "report-atm": "atm", "report-elections": "election",
           "report-zomato": "food", "report-education": "education" }[report.id];
         if (action) return send(action);
       }

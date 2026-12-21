@@ -5,6 +5,7 @@
   if (!root) return;
   for (const tour of root.querySelectorAll(".walkthrough")) {
     const video = tour.querySelector("video");
+    if (!video) continue;
     tour.ontoggle = () => { if (!tour.open) video.pause(); };
     video.onplay = () => root.querySelectorAll("video").forEach(other => {
       if (other !== video) other.pause();
@@ -37,8 +38,11 @@
   });
   const preview = matchMedia("(max-width: 800px), (max-height: 500px)");
   const snapshots = {
+    "report-spotify": ["789 distinct songs by 342 artists", "Average popularity score of 89.62", "Monthly average peaked at 92.5 in January"],
+    "report-ola": ["Open Vehicle Type for this comparison", "Seven vehicle categories", "Prime Sedan booking value was 8.06M, of which 5.07M was successful"],
+    "report-barbeque": ["Open EBITDA Analysis from the report menu", "EBITDA of 239.11M at a 30% margin", "Estimated expenses of 557.92M"],
     "report-atm": ["94.8% average uptime", "5.39K average monthly transactions", "60.2% gross profit margin"],
-    "report-education": ["£676,000 commission earned", "£41,750 unpaid", "Referral enquiries converted at 13%"],
+    "report-education": ["£676,000 commission earned", "£41,750 unpaid", "261 enrolments from 3,200 enquiries"],
     "report-zomato": ["8,652 restaurants", "165 cuisines", "28% offered online delivery"]
   };
   function showPreview(card, title) {

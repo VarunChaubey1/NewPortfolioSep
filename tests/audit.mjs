@@ -6,11 +6,14 @@ const headers = { "Content-Type": "application/json", "X-Portfolio": "1" };
 const post = (path, data, extra = {}) => fetch(origin + "/api/" + path, {
   method: "POST", headers: {...headers, ...extra}, body: JSON.stringify(data),
 });
-// Pin the three existing public gallery URLs. No automatic embeds or client report links.
+// Only explicitly selected public reports. Keep embeds click-to-load.
 const reports = [
-  "3bfd71d5ff95a5ddbfed2523da1f1013a1dd4e96ae6076b56254054c579906d1",
-  "814a505e365d36e7b32d0e1b105d3572bd4c77429a6aba89480f349f57f98293",
-  "0b788aee23de4a73020f8b80e97a00fd5b6e1642659027f4601afe95239efb0d",
+  "d543d5595c84720c806aa6e32bfe181b57ca56a0566c9c0f72820b5b31463a20", // education
+  "3bfd71d5ff95a5ddbfed2523da1f1013a1dd4e96ae6076b56254054c579906d1", // atm
+  "75f75aeccbf62c0f62e8ceeb8abaeceb105959f660dd5f9c1cea0be2caaffc6e", // spotify
+  "851879a674794d51b9f0af33514b25655a4cc3760e8094271ac43c1359cf114e", // barbeque
+  "bca2cc02eff310584a4b7222893f19131bbae492790baa7e7fdbb782457723bd", // ola
+  "814a505e365d36e7b32d0e1b105d3572bd4c77429a6aba89480f349f57f98293", // zomato
 ];
 const files = readdirSync("dist");
 const pages = files.filter(f => f.endsWith(".html"));
@@ -19,8 +22,8 @@ for (const file of pages) {
   const links = [...html.matchAll(/<a [^>]*href="(https:\/\/app\.powerbi\.com\/view\?r=[^"]+)"[^>]*>/g)];
   const expected = file === "projects.html"
     ? reports.flatMap(hash => [hash,hash])
-    : ({"atm-analytics.html":[reports[0]],"restaurant-analytics.html":[reports[1]],"education-recruitment.html":[reports[2]]}[file] || []);
-  assert.deepEqual(links.map(([,href])=>createHash("sha256").update(href).digest("hex")),expected,file);
+    : ({"atm-analytics.html":[reports[1]],"restaurant-analytics.html":[reports[5]],"education-recruitment.html":[reports[0]]}[file] || []);
+  assert.deepEqual(links.map(([,href])=>createHash("sha256").update(href.replaceAll("&amp;","&")).digest("hex")),expected,file);
   assert.equal((html.match(/app\.powerbi\.com/gi)||[]).length,links.length,file);
   for(const [tag] of links) assert.match(tag,/target="_blank" rel="noopener noreferrer"/);
   assert.doesNotMatch(html, /<iframe|channelplay|absolute barbecues|\sonerror=/i, file);
@@ -62,10 +65,14 @@ const worker = home.match(/data-worker="(\/static\/scene-[a-f0-9]+\.js)"/);
 assert.ok(worker && readFileSync("dist" + worker[1]).length, "3D worker missing");
 assert.match(home, /href="#work">Projects</);
 const gallery = html => [...html.matchAll(/<article data-kind="(demo|case)" data-viz="([^"]+)">\s*<a data-case href="([^"]+)"/g)].map(m=>m.slice(1));
-const entries = gallery(home);
-assert.deepEqual(entries, gallery(readFileSync("dist/projects.html","utf8")));
+const projects = readFileSync("dist/projects.html","utf8");
+const entries = gallery(projects);
+const featured = [...home.matchAll(/href="\/projects#(report-[a-z]+)"/g)].map(m=>m[1]);
+assert.deepEqual(featured, ["report-education","report-atm","report-spotify"]);
+for (const id of featured) assert.ok(projects.includes('id="'+id+'"'),id);
+assert.equal((projects.match(/data-kind="live" id="report-/g)||[]).length, reports.length);
 assert.equal(new Set(entries.map(([,viz])=>viz)).size,6);
 assert.equal(entries.filter(([type])=>type==="demo").length,3);
 for (const [,,url] of entries) assert.ok(pages.includes(url.slice(1)+".html"), url);
 assert.doesNotMatch(readFileSync("dist/gallery.js","utf8"),/fetch\(|sendBeacon|srcdoc/);
-console.log("Gallery links, four public reports, sample charts and 3D assets passed.");
+console.log("Gallery links, six public reports, sample charts and 3D assets passed.");
