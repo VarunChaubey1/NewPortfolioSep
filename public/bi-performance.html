@@ -11,12 +11,14 @@
 <link href="/ga.css" rel="stylesheet"><script src="/ga.js" defer></script><script src="/measure.js" defer></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "name": "Power BI Performance Tuning with DAX and Fabric | Varun Chaubey", "description": "A practical walkthrough of slow Power BI reports, DAX timing, Direct Lake and a repeatable performance test.", "url": "https://www.analystvarun.com/bi-performance", "author": {"@type": "Person", "name": "Varun Chaubey", "url": "https://www.analystvarun.com/"}}</script>
 <style>.notes{max-width:960px}.notes article{margin:2rem 0;padding-block:1.6rem;border-top:1px solid var(--line)}.notes h2{margin:.6rem 0 1rem}.notes p{max-width:68ch;margin:.7rem 0 1rem;font-size:1.1rem}.notes pre{background:#211a15;padding:18px;border-radius:12px}.notes .pill{background:#ff8758;color:#16120f;white-space:normal}.notes h1{overflow-wrap:anywhere}.notes a:focus-visible{outline:2px solid white}</style>
-</head><body><main class="desk notes">
+<link rel="stylesheet" href="/guide.css"></head><body><main class="desk notes">
 <nav><a href="/">← Varun Chaubey</a><a href="/library">Power BI field notes</a></nav>
 
 <small>Field notes / Power BI performance</small><h1>Where did the <em>three minutes</em> go?</h1>
 <p>At Gleuhr Wellness I worked on an executive dashboard used by more than 80 people. Load time dropped from three minutes to under 30 seconds after model changes, DAX rewrites and moving workloads to Direct Lake in Microsoft Fabric. The combined result does not isolate the gain from any one change.</p>
-<article><small>01 / Baseline</small><h2>Time one interaction.</h2><p>In Performance Analyzer, start recording and refresh the visuals. Pick the slowest visual, record its DAX query time and display time separately, then copy the query. Repeat with the same filters and keep cold and warm runs separate. A slow visual with a fast query points toward rendering work.</p></article>
+<div class="evidence-grid"><div><small>Before</small><b>180 seconds</b>Executive dashboard load</div><div><small>After</small><b>Under 30 seconds</b>Over 83% less waiting</div></div>
+<p>Report opening and report delivery were separate problems. I also automated publishing and distribution with Power BI Service and paginated reports. That reduced reporting turnaround from a full day to under 30 minutes.</p>
+<p>These are project outcomes. The following worked example uses sample data to demonstrate the checks.</p><article><small>01 / Baseline</small><h2>Time one interaction.</h2><p>In Performance Analyzer, start recording and refresh the visuals. Pick the slowest visual, record its DAX query time and display time separately, then copy the query. Repeat with the same filters and keep cold and warm runs separate. A slow visual with a fast query points toward rendering work.</p></article>
 <article><small>02 / DAX</small><h2>Check the denominator first.</h2><p>Suppose two outlets serve 10 and 90 guests and earn 2,000 and 9,000 respectively. Averaging their per-guest values produces 150. The combined value is 11,000 divided by 100, or 110. A faster measure that returns 150 would still fail the review.</p>
 <pre>Spend per Guest =
 DIVIDE(

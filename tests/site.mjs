@@ -7,7 +7,7 @@ const pages = new Map(readdirSync("dist").filter(f => f.endsWith(".html")).map(f
   [f === "index.html" ? "/" : "/" + f.slice(0,-5), read(f)]));
 const sitemap = [...read("sitemap.xml").matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);
 const indexable = [], titles = new Set(), downloads = new Set();
-const formRoutes = ["#course", "#project-brief", "#enquiry"];
+const formRoutes = ["#hire", "#course", "#project-brief", "#enquiry"];
 let links = 0;
 for (const [route, html] of pages) {
   const here = base + route;

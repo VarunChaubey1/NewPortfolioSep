@@ -3,70 +3,25 @@
   // Screenshots are local. Contact Microsoft only after a visitor opens a report.
   const root = document.querySelector(".showcase");
   if (!root) return;
+  for (const tour of root.querySelectorAll(".walkthrough")) {
+    const video = tour.querySelector("video");
+    tour.ontoggle = () => { if (!tour.open) video.pause(); };
+    video.onplay = () => root.querySelectorAll("video").forEach(other => {
+      if (other !== video) other.pause();
+    });
+  }
   const cards = [...root.querySelectorAll("article")];
   const tabs = root.querySelector(".project-tabs");
-  const picker = root.querySelector("#mobile-filter");
+
   const filterButtons = [...tabs.querySelectorAll("button")];
-  // Only the homepage uses a scrolling row. /projects keeps the full grid.
-  const strip = root.querySelector("#project-strip");
-  const pager = root.querySelector(".project-pager");
   const position = root.querySelector("[role=status]");
-  const [previous, next] = pager ? pager.querySelectorAll("button") : [];
-  let visible = cards;
-  function range() {
-    const stride = visible[0].getBoundingClientRect().width + parseFloat(getComputedStyle(strip).columnGap);
-    const size = stride > 0 ? Math.max(1, Math.round(strip.clientWidth / stride)) : 1;
-    const last = Math.max(0, visible.length - size);
-    const first = stride > 0 ? Math.max(0, Math.min(last, Math.round(strip.scrollLeft / stride))) : 0;
-    return { stride, first, size, last };
-  }
-  function sync() {
-    const { first, size, last } = range();
-    const end = Math.min(first + size, visible.length);
-    const label = (size > 1 ? (first + 1) + "–" + end : String(first + 1)) + " / " + visible.length;
-    if (position.textContent !== label) position.textContent = label;
-    previous.disabled = first === 0;
-    next.disabled = first === last;
-  }
-  if (strip) {
-    const move = direction => {
-      const { stride, first, size, last } = range();
-      const target = Math.max(0, Math.min(last, first + direction * size));
-      strip.scrollTo({ left: target * stride, behavior: "auto" });
-    };
-    previous.onclick = () => move(-1);
-    next.onclick = () => move(1);
-    strip.addEventListener("keydown", event => {
-      if (event.target !== strip || event.altKey || event.ctrlKey || event.metaKey) return;
-      if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
-      event.preventDefault();
-      move(event.key === "ArrowRight" ? 1 : -1);
-    });
-    strip.addEventListener("scroll", sync, { passive: true });
-    new ResizeObserver(sync).observe(strip);
-    pager.hidden = false;
-  }
-  if (picker) {
-    for (const button of filterButtons) picker.add(new Option(button.textContent, button.dataset.kind));
-    picker.onchange = () => filter(picker.value);
-    picker.hidden = false;
-  }
   function filter(kind) {
-    if (picker) picker.value = kind;
-    for (const card of cards) {
-      card.hidden = kind !== "all" && card.dataset.kind !== kind;
-    }
-    root.querySelector(".power-grid").hidden = !["all", "live"].includes(kind);
+    root.querySelectorAll("video").forEach(video => video.pause());
+    for (const card of cards) card.hidden = kind !== "all" && card.dataset.kind !== kind;
+    root.querySelector(".power-grid").hidden = !["all","live"].includes(kind);
     root.querySelector(".gallery-grid").hidden = kind === "live";
-    for (const button of filterButtons)
-      button.setAttribute("aria-pressed", String(button.dataset.kind === kind));
-    visible = cards.filter(card => !card.hidden);
-    if (strip) {
-      if (strip.scrollLeft) strip.scrollTo({left:0, behavior:"instant"});
-      sync();
-    } else {
-      position.textContent = visible.length + " of " + cards.length + " projects";
-    }
+    for (const button of filterButtons) button.setAttribute("aria-pressed", String(button.dataset.kind === kind));
+    position.textContent = cards.filter(c=>!c.hidden).length + " of " + cards.length + " projects";
   }
   for (const button of filterButtons) button.onclick = () => filter(button.dataset.kind);
   filter("all");
@@ -80,6 +35,40 @@
     screen.replaceChildren();
     external.removeAttribute("href");
   });
+  const preview = matchMedia("(max-width: 800px), (max-height: 500px)");
+  const snapshots = {
+    "report-atm": ["94.8% average uptime", "5.39K average monthly transactions", "60.2% gross profit margin"],
+    "report-education": ["£676,000 commission earned", "£41,750 unpaid", "Referral enquiries converted at 13%"],
+    "report-zomato": ["8,652 restaurants", "165 cuisines", "28% offered online delivery"]
+  };
+  function showPreview(card, title) {
+    const list = document.createElement("ul");
+    const label = document.createElement("strong");
+    label.textContent = "Snapshot from this report";
+    for (const fact of snapshots[card.id]) {
+      const li = document.createElement("li");
+      li.textContent = fact;
+      list.append(li);
+    }
+    const frame = document.createElement("div");
+    frame.className = "zoom-window";
+    frame.setAttribute("aria-label",title + " preview");
+    frame.tabIndex = 0;
+    const image = document.createElement("img");
+    image.src = card.querySelector("img").src.replace("-small.webp",".webp");
+    image.alt = title;
+    frame.append(image);
+    const zoom = document.createElement("button");
+    zoom.type = "button";
+    zoom.className = "pill";
+    zoom.textContent = "Zoom in";
+    zoom.onclick = () => {
+      const expanded = frame.classList.toggle("expanded");
+      zoom.textContent = expanded ? "Fit to screen" : "Zoom in";
+      if (expanded) frame.focus({preventScroll:true});
+    };
+    screen.replaceChildren(frame,zoom,label,list);
+  }
   for (const card of root.querySelectorAll(".power-card")) {
     const cover = card.querySelector(".power-cover");
     const link = card.querySelector(".power-actions a");
@@ -88,14 +77,23 @@
     if (!viewer.showModal || link.origin !== "https://app.powerbi.com" ||
         link.pathname !== "/view" || link.href !== cover.href) continue;
     open.hidden = false;
+    function nameButton() {
+      open.textContent = preview.matches ? "Guided preview" : "View dashboard";
+      open.setAttribute("aria-label",open.textContent + " for " + title);
+    }
+    nameButton();
+    preview.addEventListener("change",nameButton);
     open.onclick = () => {
+      viewer.querySelector("#power-title").textContent = title;
+      external.href = link.href;
+      screen.classList.toggle("snapshot",preview.matches);
+      viewer.showModal();
+      viewer.scrollTop = 0;
+      if (preview.matches) return showPreview(card,title);
       const frame = document.createElement("iframe");
       frame.title = title;
       frame.referrerPolicy = "no-referrer";
       frame.allowFullscreen = true;
-      viewer.querySelector("#power-title").textContent = title;
-      external.href = link.href;
-      viewer.showModal();
       frame.src = link.href;
       screen.replaceChildren(frame);
     };
@@ -146,6 +144,7 @@
 
   for (const card of root.querySelectorAll("[data-viz]")) {
     const data = views[card.dataset.viz];
+    if (!data) continue;
     const panel = document.createElement("div");
     panel.className = "viz-panel";
     const chart = document.createElement("div");

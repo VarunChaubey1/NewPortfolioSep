@@ -195,16 +195,17 @@ import { enquiryCheck } from "./enquiry-check.js";
     active = null;
     find("#summary").textContent = "";
     for (const link of dialog.querySelectorAll("#send-chat, #send-mail")) link.onclick = null;
-    if (["#enquiry","#course","#project-brief"].includes(location.hash)) {
+    if (["#enquiry","#hire","#course","#project-brief"].includes(location.hash)) {
       history.replaceState(history.state, "", location.pathname + location.search + "#contact");
       document.querySelector("#contact [data-enquiry]").focus();
     }
   });
   function route() {
-    if (["#enquiry","#course","#project-brief"].includes(location.hash)) {
+    if (["#enquiry","#hire","#course","#project-brief"].includes(location.hash)) {
       document.querySelector("#contact").scrollIntoView({ behavior: "instant" });
       if (location.hash === "#course") open("client", "Online training & mentorship");
       else if (location.hash === "#project-brief") open("client", "Other / Help me decide");
+      else if (location.hash === "#hire") open("hire");
       else open("general");
     } else if (dialog.open && !pending) dialog.close();
   }

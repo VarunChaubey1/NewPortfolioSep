@@ -6,10 +6,9 @@ const headers = { "Content-Type": "application/json", "X-Portfolio": "1" };
 const post = (path, data, extra = {}) => fetch(origin + "/api/" + path, {
   method: "POST", headers: {...headers, ...extra}, body: JSON.stringify(data),
 });
-// Pin the four existing public gallery URLs. No automatic embeds or client report links.
+// Pin the three existing public gallery URLs. No automatic embeds or client report links.
 const reports = [
   "3bfd71d5ff95a5ddbfed2523da1f1013a1dd4e96ae6076b56254054c579906d1",
-  "40fee9d933699ad3f75c58d61cd80303e7ae23ed58d1dfcf8344142ea6408c01",
   "814a505e365d36e7b32d0e1b105d3572bd4c77429a6aba89480f349f57f98293",
   "0b788aee23de4a73020f8b80e97a00fd5b6e1642659027f4601afe95239efb0d",
 ];
@@ -18,9 +17,9 @@ const pages = files.filter(f => f.endsWith(".html"));
 for (const file of pages) {
   const html = readFileSync("dist/" + file, "utf8");
   const links = [...html.matchAll(/<a [^>]*href="(https:\/\/app\.powerbi\.com\/view\?r=[^"]+)"[^>]*>/g)];
-  const expected = ["index.html","projects.html"].includes(file)
+  const expected = file === "projects.html"
     ? reports.flatMap(hash => [hash,hash])
-    : ({"atm-analytics.html":[reports[0]],"restaurant-analytics.html":[reports[2]],"education-recruitment.html":[reports[3]]}[file] || []);
+    : ({"atm-analytics.html":[reports[0]],"restaurant-analytics.html":[reports[1]],"education-recruitment.html":[reports[2]]}[file] || []);
   assert.deepEqual(links.map(([,href])=>createHash("sha256").update(href).digest("hex")),expected,file);
   assert.equal((html.match(/app\.powerbi\.com/gi)||[]).length,links.length,file);
   for(const [tag] of links) assert.match(tag,/target="_blank" rel="noopener noreferrer"/);

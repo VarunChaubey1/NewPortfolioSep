@@ -1,0 +1,6 @@
+// Create each measure separately on the orders table.
+Revenue = SUM(orders[amount])
+
+Order count = DISTINCTCOUNT(orders[order_id])
+
+Average order value = DIVIDE([Revenue], [Order count])

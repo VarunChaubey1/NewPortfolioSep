@@ -24,7 +24,7 @@
 .crm article h2{font-size:1.6rem;margin:12px 0}
 .crm a:hover{text-decoration:underline}
 @media(max-width:760px){.crm ol,.crm article{grid-template-columns:1fr}.crm article{gap:0}.crm li{padding:10px 0}.crm li+li:before{content:"↓";left:0;top:-32px}}
-</style></head>
+</style><link rel="stylesheet" href="/guide.css"></head>
 <body><main class="desk crm">
 <nav><a href="/#work">← Selected work</a><a href="/#contact">Contact Varun →</a></nav>
 <small>Gleuhr Wellness / CRM analytics</small>
@@ -41,5 +41,12 @@
 <p>Each run processed <strong>60,000 to 700,000 records</strong>. The Power BI model held <strong>over one million records</strong> across runs.</p></div></article>
 <article><h2>What if a sync failed?</h2><p>I split writes into smaller batches, added retries for temporary failures and used structured logs to trace failed runs. That gave me a place to start when a report looked out of date.</p></article>
 <article><h2>What could the team decide?</h2><p>When revenue rose, the team could check ad spend and fulfilment alongside it. That helped them distinguish a rise in orders from a rise in completed deliveries.</p></article>
-<nav><a href="/bi-performance">How I reduced dashboard load time →</a><a href="/#project-brief">Discuss a project →</a></nav>
+<h2>What should a retry change?</h2><p>Try this synthetic batch. The first load contains orders A and B for ₹400 and ₹600. A retry sends the same two records. The next batch corrects B to ₹650. The expected result is two orders worth ₹1,050. Appending every row would inflate revenue.</p>
+<pre><code>INSERT INTO orders (order_id, amount, updated_at)
+VALUES ($1, $2, $3)
+ON CONFLICT (order_id) DO UPDATE
+SET amount = EXCLUDED.amount,
+    updated_at = EXCLUDED.updated_at
+WHERE orders.updated_at &lt; EXCLUDED.updated_at;</code></pre>
+<p>Illustrative PostgreSQL with a unique order ID and non-null source timestamps. Commit the batch before advancing its checkpoint. Reconcile unique IDs and totals after a retry.</p><nav><a href="/bi-performance">How I reduced dashboard load time →</a><a href="/#project-brief">Discuss a project →</a></nav>
 <button id="ga-settings" type="button">Cookie settings</button></main></body></html>

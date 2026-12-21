@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Automating weekly reporting with Python and SQL | Varun Chaubey</title><meta name="description" content="How scheduled data imports and shared KPI definitions saved 15+ hours each month for reporting teams at Varahe Analytics.">
+<link rel="canonical" href="https://www.analystvarun.com/reporting-automation">
+<meta property="og:url" content="https://www.analystvarun.com/reporting-automation">
+<meta property="og:title" content="Automating weekly reporting with Python and SQL | Varun Chaubey"><meta property="og:description" content="How scheduled data imports and shared KPI definitions saved 15+ hours each month for reporting teams at Varahe Analytics.">
+<meta property="og:image" content="https://www.analystvarun.com/share.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/portfolio.css"><link rel="stylesheet" href="/studio.css"><link rel="stylesheet" href="/focus.css"><link rel="stylesheet" href="/ga.css"><link rel="stylesheet" href="/guide.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Automating weekly reporting with Python and SQL","url":"https://www.analystvarun.com/reporting-automation","description":"How scheduled data imports and shared KPI definitions saved 15+ hours each month for reporting teams at Varahe Analytics.","author":{"@type":"Person","name":"Varun Chaubey","url":"https://www.analystvarun.com/"}}</script>
+<script defer src="/measure.js"></script><script defer src="/ga.js"></script></head>
+<body><main class="desk brief sheet">
+<nav><a href="/">← Varun Chaubey</a><a href="/projects">All projects ↗</a></nav>
+<small>Varahe Analytics · Business Intelligence Consultant</small>
+<h1>15+ hours <em>saved monthly.</em></h1>
+<p>Five or more internal teams needed campaign reports. Recurring manual data pulls cost time and teams escalated discrepancies. I built eight dashboards across Power BI and Looker Studio and automated the recurring imports.</p>
+<h2>How reporting worked</h2>
+<ol class="flow"><li>Supermetrics, Microsoft Graph and marketing APIs</li><li>Scheduled Python imports</li><li>SQL views and star schemas</li><li>Team dashboards with row-level access</li></ol>
+<p>Shared SQL views kept the KPI definitions consistent. Row-level security limited each team to its own campaigns. The time saving refers to manual work per month across the workflow.</p>
+<h2>Why the denominator matters</h2>
+<p>Consider two fictional campaigns. One gets 10 clicks from 100 impressions and the other gets 18 from 900. The correct combined click-through rate is 28 ÷ 1,000, or 2.8%. An average of the two rates would give 6%.</p>
+<pre><code>SELECT team_id, campaign_date,
+       100.0 * SUM(clicks) /
+       NULLIF(SUM(impressions), 0) AS ctr_pct
+FROM campaign_daily
+GROUP BY team_id, campaign_date;</code></pre>
+<p>Illustrative SQL using synthetic data. To check this view, compare totals with source counts, test a zero-impression day and verify that a team account cannot see another team's campaigns.</p>
+<a href="/bi-lab#practice" class="pill">Explore SQL and DAX →</a>
+<nav><a href="/#hire">Share a job opening →</a><a href="/#project-brief">Discuss a project →</a></nav>
+<button id="ga-settings" type="button">Cookie settings</button></main></body></html>

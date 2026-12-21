@@ -5,7 +5,7 @@
   const page = document.querySelector('link[rel="canonical"]').href;
   const path = new URL(page).pathname;
   const policy = path.startsWith("/privacy");
-  const projects = ["/atm-analytics", "/restaurant-analytics", "/education-recruitment", "/bi-performance", "/semantic-modeling", "/crm-automation"];
+  const projects = ["/atm-analytics", "/restaurant-analytics", "/education-recruitment", "/bi-performance", "/semantic-modeling", "/crm-automation","/reporting-automation","/marketing-analytics"];
   let active = false;
   function read() {
     try { return localStorage.getItem(key); } catch { return null; }
@@ -31,10 +31,18 @@
       allow_enhanced_conversions: false, cookie_expires: 15552000
     });
     project(path, "brief");
+    if (path === "/recruiter") tag("event", "recruiter_view_open");
+    if (projects.includes(path)) tag("event", "case_study_open");
+    document.addEventListener("av:saved", () => tag("event","contact_submit"));
+    document.addEventListener("av:case", () => tag("event","case_study_open"));
     document.addEventListener("av:saved", () => tag("event", "generate_lead"));
     document.addEventListener("click", e => {
       const el = e.target.closest("a,button");
       if (!el) return;
+      if (el.hasAttribute("data-recruiter")) tag("event","recruiter_view_open");
+      if (el.matches('a[href^="https://www.linkedin.com/"]')) tag("event","linkedin_click");
+      if (el.matches('.power-actions button,a[href^="https://app.powerbi.com/view"]')) tag("event","dashboard_open");
+      if (el.matches('[data-enquiry="client"],a[href="/#project-brief"]')) tag("event","quote_request");
       if (el.matches('a[download][href$="Varun-Chaubey-Resume.pdf"]')) tag("event","resume_download");
       if (el.matches('#send-mail,#draft,a[href^="mailto:"]')) tag("event","email_click");
       if (el.matches('#send-chat,#chat,a[href^="https://wa.me/"]')) tag("event","whatsapp_click");

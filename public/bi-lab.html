@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="/ga.css"><link rel="stylesheet" href="/focus.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Sales calculator for revenue and gross margin", "description": "Try a browser-based calculator for revenue, orders, gross margin and average order value. Filter by region, channel and quarter.", "url": "https://www.analystvarun.com/bi-lab", "author": {"@type": "Person", "name": "Varun Chaubey", "url": "https://www.analystvarun.com/"}}</script>
 <script src="/lab.js" defer></script>
-</head><body>
+<link rel="stylesheet" href="/guide.css"><script defer src="/practice.js"></script></head><body>
 <main class="desk brief">
 <nav><a href="/">← Varun Chaubey</a><a href="/library">DAX resources</a></nav>
 <small>BI lab / INR</small><h1>Check your <em>sales metrics.</em></h1>
@@ -84,5 +84,22 @@
           </div></details>
 
 <h2>How the figures work</h2><p>Gross margin divides total gross profit by total revenue. Average order value divides revenue by orders. A dash indicates a zero denominator. Missing months are excluded. Displayed money values are rounded.</p>
-<nav><a href="/projects">All projects →</a><a href="/#project-brief">Discuss a project →</a></nav>
+<section id="practice">
+<h2>SQL playground</h2><p>Use three fictional orders to compare window functions. Choose a calculation and a region to see the query and its expected result.</p>
+<div class="evidence-grid"><label>Calculation<select id="query"><option value="total">Running revenue</option><option value="rank">Rank by amount</option></select></label>
+<label>Region<select id="area"><option>All</option><option>East</option><option>West</option></select></label></div>
+<pre id="query-code"></pre>
+<table><thead><tr><th>Order</th><th>Region</th><th>Amount</th><th id="metric">Total</th></tr></thead><tbody id="result"></tbody></table>
+<h2>DAX totals</h2><p>Order A contributes ₹40 profit on ₹100 revenue. Order B contributes ₹90 on ₹900. Compare the two ways of aggregating margins.</p>
+<div class="flow"><button type="button" id="average" aria-pressed="false">Average by order</button><button type="button" id="weighted" aria-pressed="true">Revenue weighted</button></div>
+<pre id="formula"></pre><output id="explain"></output>
+<h2>Reporting hours saved</h2><p>Estimate monthly capacity released by automation. Include ongoing checks in the remaining time. This estimate excludes one-time setup costs.</p>
+<div class="evidence-grid"><label>Manual hours per month<input id="hours" type="number" min="0" max="100000" step="any" value="20"></label>
+<label>Hours still needed<input id="left" type="number" min="0" max="100000" step="any" value="5"></label>
+<label>Cost per hour (₹)<input id="rate" type="number" min="0" max="1000000" step="any" value="70"></label></div>
+<output id="savings"></output><a href="/#project-brief" class="pill hot">Discuss automation →</a>
+<h2>From source to report</h2><p>Select a stage to see the check that protects the next step.</p>
+<div class="flow" id="stages"><button type="button">01 · Source APIs</button><button type="button">02 · Python ETL</button><button type="button">03 · PostgreSQL</button><button type="button">04 · Power BI</button></div>
+<output id="stage-note"></output><a href="/crm-automation">Read the CRM case study →</a>
+</section><nav><a href="/projects">All projects →</a><a href="/#project-brief">Discuss a project →</a></nav>
 </main></body></html>
