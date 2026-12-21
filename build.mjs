@@ -27,8 +27,11 @@ for (const [i, match] of styles.entries())
 
 // Retain the original script execution order and isolate the form and analytics.
 const scripts = [...html.matchAll(/<script[^>]* src="\/?([^"?]+\.js)(?:\?[^"]*)?"[^>]*><\/script>/g)];
-const group = scripts.filter(m => ["portfolio.js","analytics.js","report.js","cinema.js","recruiter.js"].includes(m[1]));
+const group = scripts.filter(m => ["portfolio.js","scene.js","gallery.js","analytics.js","report.js","cinema.js","recruiter.js"].includes(m[1]));
 const options = { write: false, bundle: true, minify: true, target: "es2020", format: "iife" };
+const worker = await build({ ...options, entryPoints: ["public/scene-worker.js"] });
+const workerPath = await asset("scene", "js", worker.outputFiles[0].contents);
+html = html.replace('data-worker="/scene-worker.js"', 'data-worker="' + workerPath + '"');
 for (const match of scripts) {
   const [tag, name] = match;
   if (group.includes(match) && match !== group[0]) {

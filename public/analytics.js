@@ -3,6 +3,17 @@
   const $ = (s) => document.querySelector(s),
     $$ = (s) => [...document.querySelectorAll(s)];
   const motion = () => document.documentElement.classList.contains("motion-off");
+  if (!motion() && !location.hash && scrollY < 10) {
+    const intro = $("#intro-v3");
+    intro.classList.add("play");
+    const clear = () => intro.classList.remove("play");
+    intro.addEventListener("animationend", (e) => {
+      if (e.animationName === "intro-out") clear();
+    });
+    addEventListener("scroll", clear, { once: true, passive: true });
+    addEventListener("pointerdown", clear, { once: true });
+    addEventListener("keydown", clear, { once: true });
+  }
   const stack = [
     [
       "SQL",

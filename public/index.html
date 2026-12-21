@@ -45,6 +45,8 @@
     <link rel="stylesheet" href="portfolio.css" />
     <link rel="stylesheet" href="enhancements.css" />
     <script defer src="portfolio.js"></script>
+    <script type="module" src="scene.js"></script>
+    <script defer src="gallery.js"></script>
 
     <script defer src="analytics.js"></script>
     <script defer src="report.js?v=draft1"></script>
@@ -90,11 +92,18 @@
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
+    <div aria-hidden="true" class="intro-v3" id="intro-v3">
+      <div class="intro-content">
+        <div>VC / INTELLIGENCE IN MOTION</div>
+        <strong>Varun<br />Chaubey.</strong>
+        <div class="intro-line"></div>
+      </div>
+    </div>
     <header class="nav">
       <div class="shell nav-inner">
         <a class="brand" href="#home"><span class="mark">VC</span> Varun Chaubey</a>
         <nav aria-label="Main navigation" class="navlinks" id="navlinks">
-          <a href="#work">Work</a><a href="#experience">Experience</a><a href="#skills">Skills</a>
+          <a href="#work">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a>
           <a href="/power-bi-services">Services</a><a href="/bi-lab">BI lab</a><a href="/library">Resources</a>
           <button type="button" data-recruiter aria-haspopup="dialog" aria-controls="recruiter">
             Recruiter Quick View
@@ -122,25 +131,68 @@
           <div class="shell stage-inner">
             <div class="hero-copy" id="hero-copy">
               <div class="status"><i></i> <span data-edit="availability">Open to BI roles · Immediate joining</span></div>
-              <h1>Power BI Developer<br><em>&amp; BI Engineer</em></h1>
-              <p class="hero-desc">I’m Varun Chaubey. I build reporting systems with Microsoft Fabric, SQL, DAX and Python. I’ve spent 3+ years turning manual reports into dashboards teams can use every day.</p>
+              <h1>Varun<br /><em>Chaubey.</em></h1>
+              <p class="hero-role">Power BI Developer · BI Engineer</p>
+              <p class="hero-desc">
+                I build dashboards with Fabric, SQL and DAX. At Gleuhr, I cut report load time from 3 minutes to under 30 seconds for 80+ users.</p>
               <div class="hero-actions">
-                <a class="pill hot" href="#work">View projects <i class="diagonal down" aria-hidden="true"></i></a>
-                <a class="pill" href="/Varun-Chaubey-Resume.pdf" download>Download résumé</a>
-                <a class="hire-link" href="#services">Hire for a project →</a>
+                <a class="pill hot" href="#work"
+                  >View projects <i aria-hidden="true" class="diagonal down"></i></a
+                ><a class="pill" href="#contact">Contact me <i aria-hidden="true" class="diagonal"></i></a>
+                <a class="download" href="Varun-Chaubey-Resume.pdf" download
+                  >Download résumé <small>PDF</small></a
+                >
               </div>
             </div>
-            <aside class="impact" aria-label="Gleuhr Wellness performance case study">
-              <div class="kicker">Gleuhr Wellness · 80+ users</div>
-              <h2>Dashboard load time</h2>
-              <div class="bar-caption">Before <strong>3 min</strong></div><div class="track"><i></i></div>
-              <div class="bar-caption">After <strong>Under 30 sec</strong></div><div class="track fast"><i></i></div>
-              <p>The second bar shows the 30-second upper bound.</p>
-              <a data-case href="/bi-performance">See how I tuned the report →</a>
-            </aside>
+            <div class="scene" id="scene">
+              <canvas
+                aria-label="Animated 3D data sculpture; moves with pointer and scroll"
+                id="gl" data-worker="/scene-worker.js"
+                role="img"
+              ></canvas>
+              <div aria-hidden="true" class="fallback-orb"></div>
+            </div>
+            <div class="scene-note">
+              <b>● DATA SCULPTURE</b><br />01 / SEMANTIC CORE<br />MOVE TO EXPLORE
+            </div>
+            <div aria-hidden="true" class="chapter" id="chapter">
+              <div class="kicker">01 / Reporting at scale</div>
+              <h2>Behind<br /><em>the reports.</em></h2>
+              <p>At AGL I modelled over two million rows. At Gleuhr, more than 80 people used the executive dashboard.</p>
+              <div class="mini">
+                <div><strong>2M+</strong><span>Records modeled</span></div>
+                <div><strong>700K</strong><span>Peak rows / run</span></div>
+                <div><strong>80+</strong><span>Business users</span></div>
+              </div>
+            </div>
+            <div aria-hidden="true" class="chapter chapter-third" id="chapter3">
+              <div class="kicker">02 / Gleuhr Wellness</div>
+              <h2>3 min<br /><em>to under</em><br />30 sec.</h2>
+              <p>
+                I rebuilt the semantic model, rewrote DAX measures and moved workloads to Direct Lake.
+              </p>
+            </div>
+            <div class="stage-footer">
+              <span class="scroll-line"><i></i> Scroll to explore</span
+              ><span class="desktop-only">Kolkata, West Bengal · India</span
+              ><span id="scene-index">01 — 03</span>
+            </div>
           </div>
         </div>
       </section>
+      <div
+        role="group"
+        aria-label="Core technologies: Power BI, Microsoft Fabric, SQL, DAX, Python, semantic models and ETL / ELT"
+        class="ticker"
+      >
+        <div aria-hidden="true" class="ticker-track">
+          <span>POWER BI</span><b>✳</b><span>MICROSOFT FABRIC</span><b>✳</b><span>SQL</span><b>✳</b
+          ><span>DAX</span><b>✳</b><span>PYTHON</span><b>✳</b><span>SEMANTIC MODELS</span><b>✳</b
+          ><span>ETL / ELT</span><b>✳</b><span>POWER BI</span><b>✳</b><span>MICROSOFT FABRIC</span><b>✳</b
+          ><span>SQL</span><b>✳</b><span>DAX</span><b>✳</b><span>PYTHON</span><b>✳</b
+          ><span>SEMANTIC MODELS</span><b>✳</b><span>ETL / ELT</span><b>✳</b>
+        </div>
+      </div>
       <section class="paper" id="work">
         <canvas class="art-horizon" data-art="horizon" aria-hidden="true"></canvas>
         <div class="shell section">
@@ -149,14 +201,37 @@
               <div class="kicker">01 / Selected work</div>
               <h2>Power BI <em>projects.</em></h2>
             </div>
-            <p>Explore the engineering decisions behind each result. The examples use sample data and keep client records private.</p>
+            <p>Switch metrics in the sample dashboards, or read how I built faster reports and automated data pipelines.</p>
           </div>
-          <div class="feature-grid">
-            <a href="/bi-performance" data-case><small>01 / Microsoft Fabric</small><strong>&lt;30 sec</strong><h3>Dashboard performance</h3><p>Why 80+ people had to wait three minutes to open one report.</p><span>Read the walkthrough →</span></a>
-            <a href="/crm-automation" data-case><small>02 / Python + SQL</small><strong>60K–700K</strong><h3>CRM rows per run</h3><p>How I handled incremental loads, failures and retries in PostgreSQL.</p><span>Trace the pipeline →</span></a>
-            <a href="/semantic-modeling" data-case><small>03 / DAX + Git</small><strong>10 → 6 days</strong><h3>Reusable reporting models</h3><p>How six accounts benefited from consistent measures and themes.</p><span>Explore the model →</span></a>
+          <div class="showcase">
+            <div class="project-tabs" role="group" aria-label="Filter projects" hidden>
+              <button type="button" aria-pressed="true" data-kind="all">All projects</button>
+              <button type="button" aria-pressed="false" data-kind="demo">Dashboards</button>
+              <button type="button" aria-pressed="false" data-kind="case">Case studies</button>
+              <span role="status"></span>
+            </div>
+            <div class="gallery-grid">
+              <article data-kind="demo" data-viz="atm">
+                <a data-case href="/atm-analytics"><small>Banking · Sample data</small><h3>ATM operating costs</h3><p>Two machines cost the same to maintain. Why is one three times as expensive per transaction?</p><span>Explore the calculation</span></a>
+              </article>
+              <article data-kind="demo" data-viz="education">
+                <a data-case href="/education-recruitment"><small>Education · Sample data</small><h3>Student recruitment</h3><p>Compare enrolment rates and total enrolments across referrals and paid search.</p><span>Explore the funnel</span></a>
+              </article>
+              <article data-kind="demo" data-viz="food">
+                <a data-case href="/restaurant-analytics"><small>Restaurants · Sample data</small><h3>Cuisine coverage</h3><p>Count unique cuisines across two markets without counting shared cuisines twice.</p><span>Explore the model</span></a>
+              </article>
+              <article data-kind="case" data-viz="speed">
+                <a data-case href="/bi-performance"><small>Gleuhr Wellness · Fabric</small><h3>Dashboard performance</h3><p>How model changes, DAX rewrites and Direct Lake cut the wait for 80+ users.</p><span>Read case study</span></a>
+              </article>
+              <article data-kind="case" data-viz="crm">
+                <a data-case href="/crm-automation"><small>Gleuhr Wellness · Python</small><h3>CRM data pipeline</h3><p>Follow orders from an API into PostgreSQL and see how failed batches are retried.</p><span>Read case study</span></a>
+              </article>
+              <article data-kind="case" data-viz="dax">
+                <a data-case href="/semantic-modeling"><small>Adglobal360 · DAX</small><h3>Reusable reporting models</h3><p>How a shared DAX library and a report theme saved four build days per dashboard.</p><span>Read case study</span></a>
+              </article>
+            </div>
           </div>
-          <div class="case-links"><a href="/projects" class="pill hot">All projects</a><a href="/power-bi-case-studies.pdf" download>Download 5 case studies (PDF) ↓</a><a href="/bi-lab">Try the sales calculator →</a></div>
+          <div class="case-links"><a href="/projects" class="pill hot">Full project gallery</a><a href="/power-bi-case-studies.pdf" download>Download 5 case studies (PDF) ↓</a><a href="/bi-lab">Try the sales calculator →</a></div>
 <details class="fold"><summary>Quick summaries and payroll reporting</summary>
           <div class="work-grid" id="work-grid"></div>
 
@@ -316,7 +391,7 @@
             </div>
             <p>I work directly with clients from the first requirements meeting through data modelling, user acceptance testing and deployment.</p>
           </div>
-<details class="fold"><summary>Interactive skills map and tools</summary>
+<details class="fold" open><summary>Interactive skills map and tools</summary>
           <div class="ecosystem" id="ecosystem">
             <div class="eco-stage" id="eco-stage">
               <canvas class="art-core" data-art="core" aria-hidden="true"></canvas>
@@ -474,7 +549,7 @@
               <a class="pill" data-enquiry="client" data-plan="Full BI solution" href="#contact">Get an estimate <i aria-hidden="true" class="diagonal"></i></a>
             </article>
           </div>
-<details class="fold"><summary>Browse technical services</summary>
+<details class="fold" open><summary>Browse technical services</summary>
           <div class="service-grid">
             <article id="power-bi-dashboards" class="service-card reveal">
               <span class="tiny">01 / SERVICE</span>

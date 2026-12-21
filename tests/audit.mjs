@@ -41,3 +41,16 @@ const Cookie = login.headers.get("set-cookie").split(";")[0];
 assert.equal((await post("private/content",{field:"client0",value:"old"},{Cookie})).status,400);
 assert.equal((await post("private/logout",{},{Cookie})).status,200);
 console.log("Portfolio, headers, redirects and enquiry checks passed for",pages.length,"pages.");
+
+const home = readFileSync("dist/index.html","utf8");
+const worker = home.match(/data-worker="(\/static\/scene-[a-f0-9]+\.js)"/);
+assert.ok(worker && readFileSync("dist" + worker[1]).length, "3D worker missing");
+assert.match(home, /href="#work">Projects</);
+const gallery = html => [...html.matchAll(/<article data-kind="(demo|case)" data-viz="([^"]+)">\s*<a data-case href="([^"]+)"/g)].map(m=>m.slice(1));
+const entries = gallery(home);
+assert.deepEqual(entries, gallery(readFileSync("dist/projects.html","utf8")));
+assert.equal(new Set(entries.map(([,viz])=>viz)).size,6);
+assert.equal(entries.filter(([type])=>type==="demo").length,3);
+for (const [,,url] of entries) assert.ok(pages.includes(url.slice(1)+".html"), url);
+assert.doesNotMatch(readFileSync("dist/gallery.js","utf8"),/fetch\(|sendBeacon|app\.powerbi\.com/);
+console.log("Gallery links, sample-only charts and 3D assets passed.");
