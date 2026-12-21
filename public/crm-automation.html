@@ -24,7 +24,18 @@
 .crm article h2{font-size:1.6rem;margin:12px 0}
 .crm a:hover{text-decoration:underline}
 @media(max-width:760px){.crm ol,.crm article{grid-template-columns:1fr}.crm article{gap:0}.crm li{padding:10px 0}.crm li+li:before{content:"↓";left:0;top:-32px}}
-</style><link rel="stylesheet" href="/guide.css"></head>
+#data-accuracy{scroll-margin-top:18px;border-top:1px solid var(--line);padding-top:24px}
+#order-demo{background:linear-gradient(120deg,#342117,#181615 65%);border:1px solid #ff99664d;border-radius:16px;padding:clamp(15px,3vw,28px);margin:18px 0}
+#order-demo .sample-actions{display:flex;flex-wrap:wrap;gap:8px}
+#order-demo button{min-height:44px;background:#171512;border:1px solid #a5775e;color:#ffe9db;padding:9px 16px;border-radius:32px;font-size:15px;font-weight:550}
+#order-demo button:hover,#order-demo button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#160f0a}
+#order-demo dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:14px;margin:22px 0 12px}
+#order-demo dt{color:#e2d5cb;font-size:14px}
+#order-demo dd{margin:3px 0 0;font-size:clamp(24px,3vw,36px);line-height:1.1;font-weight:630;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+#order-demo dl div:last-child dd{color:#ffa172}
+#order-demo p{font-size:16px;margin-bottom:0}
+@media(max-width:460px){#order-demo dl{grid-template-columns:1fr 1fr}#order-demo button{font-size:14px;padding:8px 12px}}
+</style><link rel="stylesheet" href="/guide.css"><script defer src="/order-check.js"></script></head>
 <body><main class="desk crm">
 <nav><a href="/#work">← Selected work</a><a href="/#contact">Contact Varun →</a></nav>
 <small>Gleuhr Wellness / CRM analytics</small>
@@ -43,7 +54,21 @@
 <p>Each run processed <strong>60,000 to 700,000 records</strong>. The Power BI model held <strong>over one million records</strong> across runs.</p></div></article>
 <article><h2>What if a sync failed?</h2><p>I split writes into smaller batches, added retries for temporary failures and used structured logs to trace failed runs. That gave me a place to start when a report looked out of date.</p></article>
 <article><h2>What could the team decide?</h2><p>When revenue rose, the team could check ad spend and fulfilment alongside it. That helped them distinguish a rise in orders from a rise in completed deliveries.</p></article>
-<h2>What should a retry change?</h2><p>Try this synthetic batch. The first load contains orders A and B for ₹400 and ₹600. A retry sends the same two records. The next batch corrects B to ₹650. The expected result is two orders worth ₹1,050. Appending every row would inflate revenue.</p>
+<section id="data-accuracy" aria-labelledby="accuracy-title">
+<small>Data accuracy · Sample orders</small>
+<h2 id="accuracy-title">What if the same order arrives twice?</h2>
+<p>Two fictional orders start at ₹400 and ₹600. A retry sends both again. Later, a correction changes order B to ₹650. The report should count two orders throughout and increase revenue only when the correction arrives.</p>
+<div id="order-demo" hidden>
+<div class="sample-actions" role="group" aria-label="Choose an import step">
+<button type="button" aria-pressed="true">1. First import</button>
+<button type="button" aria-pressed="false">2. Retry batch</button>
+<button type="button" aria-pressed="false">3. Correct order B</button>
+</div>
+<div aria-live="polite" aria-atomic="true">
+<dl><div><dt>Order A</dt><dd id="sample-a"></dd></div><div><dt>Order B</dt><dd id="sample-b"></dd></div><div><dt>Unique orders</dt><dd id="unique-count"></dd></div><div><dt>Revenue</dt><dd id="sample-total"></dd></div></dl>
+<p id="sample-explanation"></p>
+</div></div>
+<p>The sample SQL below keeps one row per order ID and accepts a correction only when the source timestamp is newer.</p></section>
 <pre><code>INSERT INTO orders (order_id, amount, updated_at)
 VALUES ($1, $2, $3)
 ON CONFLICT (order_id) DO UPDATE
