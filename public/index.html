@@ -101,7 +101,7 @@
     </div>
     <header class="nav">
       <div class="shell nav-inner">
-        <a class="brand" href="#home"><span class="mark">VC</span> Varun Chaubey</a>
+        <a class="brand" href="#home" aria-label="Varun Chaubey, back to top"><span class="mark">VC</span> Varun Chaubey</a>
         <nav aria-label="Main navigation" class="navlinks" id="navlinks">
           <a href="#work">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a>
           <a href="/power-bi-services">Services</a><a href="/bi-lab">BI lab</a><a href="/library">Resources</a>
@@ -201,7 +201,7 @@
               <div class="kicker">01 / Selected work</div>
               <h2>Power BI <em>dashboards.</em></h2>
             </div>
-            <p>Scroll sideways to explore four Power BI reports, sample calculations and case studies.</p>
+            <p>Swipe or use the arrows to browse four reports, examples and case studies.</p>
           </div>
           <div class="showcase">
             <div class="project-tools-row">
@@ -211,6 +211,7 @@
                 <button type="button" aria-pressed="false" data-kind="demo">Examples</button>
                 <button type="button" aria-pressed="false" data-kind="case">Case studies</button>
               </div>
+              <select id="mobile-filter" aria-label="Filter projects" hidden></select>
               <div class="project-pager" hidden>
                 <span role="status" aria-atomic="true"></span>
                 <button type="button" aria-label="Previous projects" aria-controls="project-strip" disabled>
@@ -342,7 +343,7 @@
             <details class="job" open>
               <summary>
                 <div>
-                  <img loading="lazy" alt="" class="employer" src="images/marks/tcs.svg" />
+                  <img loading="lazy" alt="" class="employer" width="106" height="32" src="images/marks/tcs.svg" />
                   <time>SEP 2026 – NOV 2026 · KOLKATA</time>
                   <h3>Tata Consultancy Services</h3>
                   <div class="role" data-edit="role0">Senior Associate</div>
@@ -358,7 +359,7 @@
             <details class="job">
               <summary>
                 <div>
-                  <img loading="lazy" alt="" class="employer" src="images/marks/gleuhr.svg" />
+                  <img loading="lazy" alt="" class="employer" width="106" height="32" src="images/marks/gleuhr.svg" />
                   <time>SEP 2025 – APR 2026 · CHANDIGARH</time>
                   <h3>Gleuhr Wellness Pvt Ltd.</h3>
                   <div class="role" data-edit="role1">Power BI Developer</div>
@@ -373,7 +374,7 @@
             <details class="job">
               <summary>
                 <div>
-                  <img loading="lazy" alt="" class="employer" src="images/marks/agl.png" />
+                  <img loading="lazy" alt="" class="employer" width="106" height="32" src="images/marks/agl.png" />
                   <time>APR 2024 – JUL 2025 · GURUGRAM</time>
                   <h3>AGL – Hakuhodo</h3>
                   <div class="role" data-edit="role2">Power BI Developer</div>
@@ -388,7 +389,7 @@
             <details class="job">
               <summary>
                 <div>
-                  <img loading="lazy" alt="" class="employer" src="images/marks/varahe.png" />
+                  <img loading="lazy" alt="" class="employer" width="106" height="32" src="images/marks/varahe.png" />
                   <time>JUN 2023 – APR 2024 · NOIDA</time>
                   <h3>Varahe Analytics Private Limited</h3>
                   <div class="role" data-edit="role3">Business Intelligence Consultant</div>
@@ -478,15 +479,15 @@
               <div class="eco-grid"></div>
               <canvas aria-hidden="true" class="eco-canvas" id="eco-canvas"></canvas
               ><button aria-pressed="true" class="eco-node" data-eco="0">
-                <img src="images/marks/sql.svg" loading="lazy" alt="" />SQL</button
+                <img width="32" height="32" src="images/marks/sql.svg" loading="lazy" alt="" />SQL</button
               ><button aria-pressed="false" class="eco-node" data-eco="1">
-                <img src="images/marks/python.svg" loading="lazy" alt="" />Python / ETL</button
+                <img width="32" height="32" src="images/marks/python.svg" loading="lazy" alt="" />Python / ETL</button
               ><button aria-pressed="false" class="eco-node" data-eco="2">
-                <img src="images/marks/fabric.png" loading="lazy" alt="" />Fabric</button
+                <img width="32" height="32" src="images/marks/fabric.png" loading="lazy" alt="" />Fabric</button
               ><button aria-pressed="false" class="eco-node" data-eco="3">
-                <img src="images/marks/dax.svg" loading="lazy" alt="" />DAX</button
+                <img width="32" height="32" src="images/marks/dax.svg" loading="lazy" alt="" />DAX</button
               ><button aria-pressed="false" class="eco-node" data-eco="4">
-                <img src="images/marks/bi.svg" loading="lazy" alt="" />Power BI</button
+                <img width="32" height="32" src="images/marks/bi.svg" loading="lazy" alt="" />Power BI</button
               ><button aria-pressed="false" class="eco-node" data-eco="5">
                 <svg
                   width="24"
@@ -816,7 +817,8 @@
             ></a>
           </div>
           <div class="foot">
-            <span><a href="/library">DAX library &amp; notes →</a> · <a href="/privacy">Privacy</a> · <button id="ga-settings" type="button">Cookie settings</button> · © 2026 Varun Chaubey · BI Engineering</span><a href="#home">Back to top ↑</a>
+            <nav aria-label="Footer"><a href="/library">DAX library</a><a href="#faq">FAQ</a><a href="/privacy">Privacy</a><button id="ga-settings" type="button">Cookie settings</button></nav>
+            <span>© 2026 Varun Chaubey</span><a href="#home">Back to top ↑</a>
           </div>
         </div>
       </section>
@@ -868,6 +870,8 @@
             >Email address<input
               name="email"
               type="email"
+              pattern=".+@.+[.].+"
+              title="Include the full email address, for example name@company.com"
               autocomplete="email"
               required
               maxlength="120"

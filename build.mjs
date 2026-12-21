@@ -1,5 +1,5 @@
 // Keep public/ usable for local development. Only dist/ is deployed.
-import { cp, mkdir, readFile, writeFile, rm } from "node:fs/promises";
+import { cp, mkdir, readdir, readFile, writeFile, rm } from "node:fs/promises";
 import { createHash } from "node:crypto";
 import { build, transform } from "esbuild";
 import sharp from "sharp";
@@ -53,3 +53,17 @@ for (const name of ["varahe", "agl"]) {
   html = html.replace(src, await asset(name, "webp", image));
 }
 await writeFile(new URL("index.html", output), html);
+
+// Shared branding and social previews for static entry points, including legacy pages.
+for (const name of (await readdir(output)).filter(f => f.endsWith(".html"))) {
+  let page = await read(name);
+  const tags = [];
+  if (!page.includes('rel="icon"')) tags.push('<link rel="icon" href="/apple-touch-icon.png">');
+  if (page.includes('property="og:image"')) {
+    if (!page.includes('property="og:type"')) tags.push('<meta property="og:type" content="website">');
+    if (!page.includes('name="twitter:card"')) tags.push('<meta name="twitter:card" content="summary_large_image">');
+    if (!page.includes('property="og:image:alt"'))
+      tags.push('<meta property="og:image:alt" content="Varun Chaubey, Power BI Developer and BI Engineer">');
+  }
+  if (tags.length) await writeFile(new URL(name, output), page.replace(/<title>/i, tags.join("\n") + "\n<title>"));
+}

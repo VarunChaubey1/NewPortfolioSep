@@ -31,7 +31,6 @@
       allow_enhanced_conversions: false, cookie_expires: 15552000
     });
     project(path, "brief");
-    document.addEventListener("av:report", e => project(e.detail, "viewer"));
     document.addEventListener("av:saved", () => tag("event", "generate_lead"));
     document.addEventListener("click", e => {
       const el = e.target.closest("a,button");
@@ -63,11 +62,11 @@
   const box = document.createElement("aside");
   box.id = "ga-choice";
   box.setAttribute("aria-label","Analytics cookies");
-  box.innerHTML = '<strong>Google Analytics cookies</strong><p>Allow Google Analytics? You can change the separate portfolio statistics setting below at any time. <a href="/privacy" target="_blank" rel="noopener">Privacy policy</a></p><div><button type="button">Decline Google</button><button type="button">Allow Google</button></div>';
+  box.innerHTML = '<strong>Google Analytics cookies</strong><p>Allow Google Analytics to measure visits and clicks? The checkbox below controls separate site statistics. <a href="/privacy" target="_blank" rel="noopener">Privacy policy</a></p><div><button type="button">Decline Google</button><button type="button">Allow Google</button></div>';
   const stats = document.createElement("input");
   stats.type = "checkbox";
   const label = document.createElement("label");
-  label.append(stats, " Count portfolio visits and actions without cookies");
+  label.append(stats, " Count visits and actions without cookies");
   box.querySelector("div").before(label);
   const refresh = () => {
     try { stats.checked = localStorage.getItem("av.stats.off") !== "1"; }
@@ -80,7 +79,22 @@
   };
   document.body.append(box);
   box.hidden = policy || !!read();
+  let returnFocus = false;
+  settings.setAttribute("aria-controls", box.id);
+  settings.setAttribute("aria-expanded", String(!box.hidden));
+  function dismiss() {
+    box.hidden = true;
+    settings.setAttribute("aria-expanded", "false");
+    if (returnFocus) settings.focus({preventScroll:true});
+    returnFocus = false;
+  }
+  box.addEventListener("keydown", event => {
+    if (event.key === "Escape") dismiss();
+  });
   settings.onclick = () => {
+    if (returnFocus && !box.hidden) return dismiss();
+    returnFocus = true;
+    settings.setAttribute("aria-expanded", "true");
     refresh();
     box.hidden = false;
     box.querySelector("button").focus();
@@ -89,7 +103,7 @@
     button.onclick = () => {
       const choice = i ? "yes" : "no";
       try { localStorage.setItem(key, choice); } catch {}
-      box.hidden = true;
+      dismiss();
       window["ga-disable-" + id] = !i;
       apply(choice);
     };
@@ -98,6 +112,7 @@
     if (e.key === "av.stats.off") { window.portfolioOptOut = e.newValue === "1"; refresh(); }
     if (e.key === key || !e.key) {
       box.hidden = policy || !!read();
+      settings.setAttribute("aria-expanded", String(!box.hidden));
       window["ga-disable-" + id] = read() !== "yes";
       apply(read());
     }

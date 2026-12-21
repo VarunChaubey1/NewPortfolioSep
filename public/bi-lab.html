@@ -19,7 +19,7 @@
 <details class="lab importer" open><summary>Analyse your own sales data <span>Region · Channel · Quarter</span></summary>
 <p>Enter aggregated figures only. Do not paste confidential data or personal information. This tool runs in your tab. Refresh or clear the form to discard your data.</p>
 <div class="case-links"><button class="pill" type="button" id="sample">Load sample data</button><a href="/sales-template.tsv" download>Download Excel-compatible template ↓</a></div>
-<form id="paste" autocomplete="off"><label for="rows">Paste six columns from Excel, one row per monthly total for a single year. Use plain numbers in INR, without a header. Each month, region and channel combination must be unique. Orders and revenue must be non-negative. Gross profit can be negative.</label>
+<form id="paste" autocomplete="off"><label for="rows">Paste six columns from Excel, one row per monthly total for a single year. Use plain numbers in INR, without a header. Each month, region and channel combination must be unique. Region and channel names ignore capitalisation. Orders and revenue must be non-negative. Gross profit can be negative.</label>
 <p>Month (1–12) · Region · Channel · Orders · Revenue · Gross profit</p><textarea id="rows" rows="3" required maxlength="100000" placeholder="Paste tab-separated rows here"></textarea>
 <button class="pill hot">Calculate</button> <button class="pill" type="reset">Clear data</button>
 <p role="status" id="hint">Values stay in this browser tab.</p></form><div id="calculated" hidden>
@@ -45,7 +45,7 @@
                   </select></label
                 ><label
                   >Period<select id="lab-period">
-                    <option value="all">Full year</option>
+                    <option value="all">All months</option>
                     <option value="0">Q1</option>
                     <option value="1">Q2</option>
                     <option value="2">Q3</option>

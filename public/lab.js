@@ -25,20 +25,23 @@
     ev.preventDefault()
     resetData()
     const rows=$("#rows").value.trim().split(/\r?\n/)
-    const seen = new Set();
+    const seen = new Set(), regions = new Map(), channels = new Map();
     for(let i=0;i<rows.length;i++){
       const parts=rows[i].split("\t").map(s=>s.trim())
       const [month,r,c,ord,rev,prof]=parts
       if(parts.length!==6||parts.some(s=>!s)||!/^([1-9]|1[0-2])$/.test(month)||![r,c].every(s=>/^[\p{L}\p{N} ._&-]{1,36}$/u.test(s))||!/^\d+$/.test(ord)||![ord,rev,prof].every(n=>/^-?\d+(\.\d+)?$/.test(n)&&Math.abs(+n)<1e14)||+rev<0){
         $("#hint").textContent="Check row "+(i+1)+". Use six tab-separated columns, month 1–12 and plain numeric amounts.";return
       }
+      // Match duplicate detection and grouping while preserving the first spelling.
+      if (!regions.has(r.toLowerCase())) regions.set(r.toLowerCase(), r);
+      if (!channels.has(c.toLowerCase())) channels.set(c.toLowerCase(), c);
       const key = [month, r, c].join("|").toLowerCase();
       if (seen.has(key)) {
         $("#hint").textContent = "Duplicate month, region and channel at row " + (i + 1) + ". Combine matching rows first.";
         return;
       }
       seen.add(key);
-      data.push({m:+month-1,r,c,orders:+ord,revenue:+rev,profit:+prof})
+      data.push({m:+month-1,r:regions.get(r.toLowerCase()),c:channels.get(c.toLowerCase()),orders:+ord,revenue:+rev,profit:+prof})
     }
     const populate=(id,key,title)=>{
       const items=[...new Set(data.map(x=>x[key]))]
@@ -80,7 +83,7 @@
     $("#k-orders").textContent = fmt(ord);
     $("#k-margin").textContent = rev?((100*pr)/rev).toFixed(1)+"%":"—";
     $("#k-aov").textContent = ord?money(rev/ord):"—";
-    $("#lab-rows").textContent = rows.length + " rows included";
+    $("#lab-rows").textContent = rows.length === 1 ? "1 row included" : rows.length + " rows included";
     const ms = months
       .map((label, m) => ({
         label,

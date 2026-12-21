@@ -18,3 +18,6 @@ main > #ga-settings {display:block;margin:24px auto;font-size:14px}
 #ga-choice label {display:flex;align-items:center;gap:10px;min-height:44px;margin:0 0 12px;cursor:pointer}
 #ga-choice input {flex:none;width:20px;height:20px;accent-color:#ff8655}
 #ga-choice button {min-height:44px}
+
+#ga-settings {min-height:44px}
+#ga-choice:focus-within {outline:1px solid #ac6644}

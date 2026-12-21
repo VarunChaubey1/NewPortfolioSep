@@ -148,7 +148,7 @@ const dashboard = (() => {
           })),
         ),
         bars(
-          "Earlier report clicks",
+          "Power BI gallery clicks",
           list({ atm: "ATM", election: "Election", food: "Zomato", education: "Education", barbecues: "Archived project" }),
         ),
         bars("Device width", data.devices),

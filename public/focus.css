@@ -90,7 +90,6 @@ main .head h2,#work .head h2,#experience .head h2,#skills h2,#about h2,#clients 
   .brief .lab-chart {padding:12px}
   .brief pre {white-space:pre-wrap;overflow-wrap:anywhere}
   .brief .lab-breakdown .line-label {flex-wrap:wrap;overflow-wrap:anywhere}
-  .totop:not([hidden]) {bottom:calc(68px + env(safe-area-inset-bottom))}
 }
 
 /* The scene stays behind the text on desktop, below the actions on phones. */
@@ -100,6 +99,7 @@ main .head h2,#work .head h2,#experience .head h2,#skills h2,#about h2,#clients 
 #home .hero-role {color:#f8e6d9}
 #home .status {font-size:12px;letter-spacing:.06em}
 .navlinks a[href="#work"] {font-weight:650;color:#ff9e77}
+.navlinks a.active {text-decoration:underline;text-underline-offset:5px}
 .intro-v3.play {animation-delay:.67s;animation-duration:.51s}
 .intro-v3 .intro-line {animation-duration:.68s}
 .intro-v3 strong {animation-duration:.56s}
@@ -296,10 +296,38 @@ body:has(#power-viewer[open]) {overflow:hidden}
   #project-strip .power-actions button {padding-inline:12px}
   #project-strip .power-actions a {font-size:14px}
 }
+#mobile-filter {display:none}
 @media(max-width:580px) {
-  .project-tools-row {gap:6px}
-  .project-tools-row .project-tabs {width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
-  .project-tools-row .project-tabs[hidden] {display:none}
-  .project-pager {width:100%}
-  .project-pager [role=status] {margin-right:auto}
+  #work .section {padding-top:24px}
+  #work .head {gap:12px}
+  #work .head p {line-height:1.4}
+  .project-tools-row {gap:6px;flex-wrap:nowrap}
+  .project-tools-row .project-tabs {display:none}
+  #mobile-filter:not([hidden]) {
+    display:block;min-width:0;max-width:180px;flex:1;min-height:44px;
+    border-radius:12px;border:1px solid #886047;padding:0 6px;
+    background:#231e1b;color:var(--ink);font:500 16px system-ui,sans-serif
+  }
+  .project-pager {gap:6px;flex:none}
+  .project-pager [role=status] {margin-right:0;font-size:13px}
+}
+@media (max-width:360px) {
+  .project-pager [role=status] {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+}
+@media (min-width:1021px) {
+  .navlinks {align-items:center;font-size:14px;gap:clamp(12px,1.45vw,25px)}
+  .navlinks :is(a,button) {display:flex;align-items:center;min-height:44px}
+}
+.nav-inner .brand {min-height:44px}
+#contact .foot {margin-top:clamp(32px,5vw,72px);align-items:center;gap:6px 22px;font:14px/1.5 Geist,system-ui,sans-serif;text-transform:none;color:#cac4bd}
+#contact .foot nav {display:flex;flex-wrap:wrap;gap:0 20px}
+#contact .foot :is(a,button),#contact a.email {display:inline-flex;align-items:center;min-height:44px}
+#contact .foot :is(a,button):hover {color:var(--accent)}
+#contact .pill {min-height:44px;font-size:14px}
+@media (max-width:800px) {
+  .totop:not([hidden]) {display:none}
+  #contact .foot nav {gap:0 16px}
+  #contact a.email {font-size:clamp(16px,5.4vw,26px)}
+  #contact .pill {margin-top:10px}
+  #work .case-links a,.profile-copy .download,.case-flow a,#video-case a {min-height:44px;display:inline-flex;align-items:center}
 }

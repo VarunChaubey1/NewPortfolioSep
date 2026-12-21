@@ -5,11 +5,13 @@
   if (!root) return;
   const cards = [...root.querySelectorAll("article")];
   const tabs = root.querySelector(".project-tabs");
+  const picker = root.querySelector("#mobile-filter");
   const filterButtons = [...tabs.querySelectorAll("button")];
   // Only the homepage uses a scrolling row. /projects keeps the full grid.
   const strip = root.querySelector("#project-strip");
   const pager = root.querySelector(".project-pager");
-  const position = root.querySelector(".project-pager [role=status], .project-tabs [role=status]");
+  const position = root.querySelector("[role=status]");
+  const [previous, next] = pager ? pager.querySelectorAll("button") : [];
   let visible = cards;
   function range() {
     const stride = visible[0].getBoundingClientRect().width + parseFloat(getComputedStyle(strip).columnGap);
@@ -23,7 +25,6 @@
     const end = Math.min(first + size, visible.length);
     const label = (size > 1 ? (first + 1) + "–" + end : String(first + 1)) + " / " + visible.length;
     if (position.textContent !== label) position.textContent = label;
-    const [previous, next] = pager.querySelectorAll("button");
     previous.disabled = first === 0;
     next.disabled = first === last;
   }
@@ -33,7 +34,6 @@
       const target = Math.max(0, Math.min(last, first + direction * size));
       strip.scrollTo({ left: target * stride, behavior: "auto" });
     };
-    const [previous, next] = pager.querySelectorAll("button");
     previous.onclick = () => move(-1);
     next.onclick = () => move(1);
     strip.addEventListener("keydown", event => {
@@ -46,7 +46,13 @@
     new ResizeObserver(sync).observe(strip);
     pager.hidden = false;
   }
+  if (picker) {
+    for (const button of filterButtons) picker.add(new Option(button.textContent, button.dataset.kind));
+    picker.onchange = () => filter(picker.value);
+    picker.hidden = false;
+  }
   function filter(kind) {
+    if (picker) picker.value = kind;
     for (const card of cards) {
       card.hidden = kind !== "all" && card.dataset.kind !== kind;
     }
@@ -56,7 +62,7 @@
       button.setAttribute("aria-pressed", String(button.dataset.kind === kind));
     visible = cards.filter(card => !card.hidden);
     if (strip) {
-      strip.scrollLeft = 0;
+      if (strip.scrollLeft) strip.scrollTo({left:0, behavior:"instant"});
       sync();
     } else {
       position.textContent = visible.length + " of " + cards.length + " projects";

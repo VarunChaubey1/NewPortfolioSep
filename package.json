@@ -6,7 +6,7 @@
     "dev": "wrangler dev",
     "deploy": "wrangler deploy",
     "migrate": "wrangler d1 migrations apply DB --remote",
-    "check": "npm run build && node tests/owner.mjs && node tests/stats.mjs && node tests/notifications.mjs && node tests/instant.mjs && node tests/turnstile.mjs",
+    "check": "npm run build && node tests/site.mjs && node tests/owner.mjs && node tests/stats.mjs && node tests/notifications.mjs && node tests/instant.mjs && node tests/turnstile.mjs",
     "check:local": "node --env-file=.dev.vars tests/inbox.mjs && node --env-file=.dev.vars tests/preflight.mjs && node --env-file=.dev.vars tests/audit.mjs"
   },
   "devDependencies": {

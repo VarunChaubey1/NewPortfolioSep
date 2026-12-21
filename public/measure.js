@@ -70,6 +70,13 @@
     (event) => {
       const el = event.target.closest("a,button");
       if (!el) return;
+      // Match the existing report counters. Never send the Microsoft sharing URL.
+      const report = el.closest(".power-card");
+      if (report) {
+        const action = { "report-atm": "atm", "report-elections": "election",
+          "report-zomato": "food", "report-education": "education" }[report.id];
+        if (action) return send(action);
+      }
       if (el.matches("#draft,#send-mail")) return send("email");
       if (el.matches("#chat,#send-chat")) return send("whatsapp");
       if (el.matches('a[download][href$="Varun-Chaubey-Resume.pdf"]')) return send("download");

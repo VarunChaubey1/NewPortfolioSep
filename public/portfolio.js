@@ -144,6 +144,13 @@
         $("#menu").setAttribute("aria-expanded", "false");
       }),
   );
+  // Do not leave the mobile menu covering the next focused control.
+  document.addEventListener("focusin", (event) => {
+    if ($("#navlinks").classList.contains("open") && !event.target.closest("#menu,#navlinks")) {
+      $("#navlinks").classList.remove("open");
+      $("#menu").setAttribute("aria-expanded", "false");
+    }
+  });
   $("#copy").onclick = async () => {
     const address = $("#contact .email").href.slice("mailto:".length);
     try {
@@ -255,7 +262,13 @@
     }
     let active = "";
     for (const s of $$("main section[id]")) if (s.getBoundingClientRect().top < 150) active = s.id;
-    $$(".navlinks a").forEach((a) => a.classList.toggle("active", a.hash === "#" + active));
+    $$(".navlinks a").forEach((a) => {
+      const current = a.hash === "#" + active;
+      if (current === a.classList.contains("active")) return;
+      a.classList.toggle("active", current);
+      if (current) a.setAttribute("aria-current", "location");
+      else a.removeAttribute("aria-current");
+    });
   }
   let pending = false;
   addEventListener(
