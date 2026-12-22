@@ -2,8 +2,7 @@
 (() => {
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   const canPoint = matchMedia("(any-hover: hover) and (any-pointer: fine)");
-  const off = () => document.documentElement.classList.contains("motion-off") ||
-    (reduced.matches && !document.querySelector("#motion"));
+  const off = () => reduced.matches || document.documentElement.classList.contains("motion-off");
   const cards = [...document.querySelectorAll(
     ".report-picks a,.case-grid .impact,.power-card,.gallery-grid article,.evidence-grid a,.service-card"
   )];

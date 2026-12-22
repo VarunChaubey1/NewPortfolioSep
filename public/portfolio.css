@@ -1796,20 +1796,6 @@ html.motion-off {
   transform-origin: left;
   transform: scaleX(0);
 }
-#motion::before {
-  content: "";
-  width: 4px;
-  height: 11px;
-  border-inline: 2px solid currentColor;
-}
-.motion-off #motion::before {
-  width: 0;
-  height: 0;
-  border: 6px solid transparent;
-  border-right: none;
-  border-left: 9px solid currentColor;
-  margin-left: 2px;
-}
 .diagonal {
   display: inline-block;
   position: relative;

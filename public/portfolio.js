@@ -2,8 +2,8 @@
   "use strict";
   const $ = (s) => document.querySelector(s),
     $$ = (s) => Array.from(document.querySelectorAll(s));
-  let paused = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const sceneState = window.portfolioScene = {paused, progress:0};
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  const sceneState = window.portfolioScene = {paused: reduced.matches, progress:0};
   const stage = $("#scene");
   const projects = [
     {
@@ -162,10 +162,8 @@
     setTimeout(() => ($("#copy").textContent = "Copy email"), 2200);
   };
   function setMotion() {
-    sceneState.paused = paused;
-    document.documentElement.classList.toggle("motion-off", paused);
-    $("#motion").setAttribute("aria-label", paused ? "Resume animation" : "Pause animation");
-    $("#motion").title = paused ? "Resume animation" : "Pause animation";
+    sceneState.paused = reduced.matches;
+    document.documentElement.classList.toggle("motion-off", reduced.matches);
     window.dispatchEvent(new Event("motionchange"));
   }
   document.addEventListener("keydown", (e) => {
@@ -177,10 +175,6 @@
   document.addEventListener("click", (e) => {
     if (!e.target.closest("#navlinks,#menu") && $("#navlinks").classList.contains("open")) $("#menu").click();
   });
-  $("#motion").onclick = () => {
-    paused = !paused;
-    setMotion();
-  };
   function scroll() {
     const box = stage.getBoundingClientRect();
     sceneState.progress = Math.min(.54, Math.max(0, (100 - box.top) / Math.max(box.height,1) * .53));
@@ -227,7 +221,6 @@
   }
   addEventListener("hashchange", revealTarget);
   revealTarget();
-  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-  reduced.addEventListener("change", e => { paused = e.matches; setMotion(); });
+  reduced.addEventListener("change", setMotion);
   setMotion();
 })();
