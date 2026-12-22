@@ -49,7 +49,7 @@
       unit: "less build time",
       icon: "M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5",
       tag: "03 / Semantic models",
-      intro: "I used the Meta API to report on live post performance and reused measures across client dashboards.",
+      intro: "I built live dashboards so clients could compare posts without waiting for the social team to send an update.",
       items: [
         "Designed optimized star schemas and composite models for datasets containing 2M+ records.",
         "Built a Git-versioned DAX library and standardized report themes, cutting dashboard build time by 40%.",

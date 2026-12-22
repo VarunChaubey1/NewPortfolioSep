@@ -5,8 +5,8 @@
  display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);grid-template-rows:1fr auto;
  gap:22px clamp(24px,5vw,92px);border-top:1px solid var(--line);margin:38px 0 25px;
  padding:clamp(28px,4vw,54px) 0 6px;scroll-margin-top:8px}
-#work #live-title {font-size:clamp(36px,3.7vw,60px);letter-spacing:-.05em;line-height:1.06;margin:12px 0 18px}
-#live-title em {color:var(--accent);font-style:normal}
+#main #work #live-title {font-size:clamp(30px,3.55vw,59px);letter-spacing:-.05em;line-height:1.06;margin:12px 0 18px}
+#live-title em {display:block;color:var(--accent);font-style:normal}
 #live-reporting p {font-size:16px;color:#d9cfc6;margin:0;line-height:1.55}
 #live-reporting .source-list:not([hidden]) {display:grid;grid-template-columns:1fr 1fr;margin-top:19px;gap:0 16px}
 .source-list button {border:0;background:none;text-align:left;padding:12px 0;font-size:clamp(14px,1.2vw,18px);font-weight:590;border-bottom:1px solid #ffffff2b;line-height:1.35}

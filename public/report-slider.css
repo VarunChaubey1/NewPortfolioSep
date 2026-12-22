@@ -12,8 +12,6 @@
   transition:transform .2s ease,background .2s ease,color .2s ease}
 .report-slider .slide-tools button svg {width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;
   stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
-.report-slider .slide-tools button.slide-play {border-color:#ffffff32;color:#eee6df;background:transparent}
-.report-slider .slide-play svg {width:18px;height:18px}
 .report-slider .slide-tools button.slide-next {background:var(--accent);color:#14110e}
 .report-slider .slide-tools button:is(:hover,:focus-visible) {background:#ffe1ce;color:#1e110b;transform:translateY(-2px)}
 .report-slider .slide-tools button:active {transform:scale(.94)}
@@ -26,21 +24,42 @@
   grid-auto-columns:calc((100% + var(--gap)) / var(--per-view) - var(--gap));
   gap:var(--gap);overflow-x:auto;scroll-snap-type:x mandatory;
   overscroll-behavior-x:contain;scrollbar-width:none;scroll-padding-inline:12px;
-  padding:20px 12px 24px;margin:0 -12px;position:relative;
+  padding:24px 12px 30px;margin:0 -12px;position:relative;
 }
 .slide-track::-webkit-scrollbar {display:none}
-.slide-track > * {scroll-snap-align:start;min-width:0}
+.slide-track > .slide-cell {scroll-snap-align:start;display:grid;grid-template-columns:minmax(0,1fr);min-width:0}
 .slide-track img {-webkit-user-drag:none;user-select:none}
 .slide-track.dragging {scroll-snap-type:none!important;cursor:grabbing;user-select:none}
 .slide-track.dragging * {cursor:grabbing;user-select:none}
 .slide-track.dragging .depth-card {transform:none!important}
 .showcase .slide-track .power-card {scroll-margin-top:65px}
-.slide-track .power-card .power-cover img {transition:transform .45s}
-@media(hover:hover) and (prefers-reduced-motion:no-preference) {
-  html:not(.motion-off) #work .report-slider .report-picks a:hover img {transform:translateZ(12px) scale(1.012)}
-  #work .report-slider .report-picks img {transition:transform .35s}
-  #work .report-slider .report-picks a:hover span {color:#ffab81}
-  .report-slider .power-card:hover .power-cover img {transform:scale(1.035)}
+/* Keep the entire preview visible. The rim, screen and caption sit at different depths. */
+:is(#work,.showcase) .report-slider .slide-cell > .depth-card {
+  position:relative;
+  transform-style:preserve-3d;
+  background:radial-gradient(ellipse at var(--light-x,28%) var(--light-y,-20%),#f58e5340,transparent 68%),
+    linear-gradient(150deg,#322820,#1d1917 65%,#1a1714);
+  border-color:#ffc49642;
+  box-shadow:inset 0 1px 0 #fff2,0 2px 0 #71442e,0 5px 0 #392519,0 6px 0 #9c5f393d,0 14px 18px -8px #000c;
+}
+:is(#work,.showcase) .slide-track :is(.report-picks a > img,.power-cover) {
+  box-shadow:0 0 0 1px #fff2,0 2px 0 #090807,0 5px 10px #0007;
+  transition:transform .32s ease-out,box-shadow .32s;
+}
+.showcase .report-slider .power-card .power-cover img {transform:none}
+#work .report-picks span,.showcase .power-caption {transition:transform .32s ease-out,color .25s}
+@media(any-hover:hover) and (any-pointer:fine) and (prefers-reduced-motion:no-preference) {
+  html:not(.motion-off) :is(#work,.showcase) .report-slider .slide-track:not(.dragging) .depth-card.tilting {
+    transform:perspective(1050px) translateY(-6px) rotateX(var(--pitch-card)) rotateY(var(--yaw-card));
+    border-color:#ffa274bc;
+    box-shadow:inset 0 1px #ffdfb899,0 2px 0 #ae6640,0 6px 0 #633923,0 7px 0 #be6e434a,0 19px 24px -10px #000d;
+  }
+  #work .report-picks a.tilting img,.showcase .slide-track .tilting .power-cover {
+    transform:translateZ(25px);
+    box-shadow:0 0 0 1px #ffcf9966,0 2px 0 #34241a,0 9px 15px #0009;
+  }
+  #work .report-picks a.tilting span {transform:translateZ(33px);color:#ffb082}
+  .showcase .slide-track .tilting .power-caption {transform:translateZ(10px)}
 }
 @media(max-width:1119px) {.report-slider {--per-view:2;--gap:22px}}
 @media(max-width:760px) {

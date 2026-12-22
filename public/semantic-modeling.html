@@ -22,7 +22,7 @@
 <div class="bar-caption">After <strong>6 days</strong></div><div class="track" aria-hidden="true"><i style="width:60%"></i></div>
 </div>
 <h2>Live post performance</h2>
-<p>I connected the Meta API to Power BI so clients could follow post performance as it changed. A shared set of measures helped me keep the definitions consistent across reports.</p>
+<p>Clients could compare posts side by side in Power BI as the numbers changed. I used the same definitions across reports so teams could discuss which posts worked without first reconciling different totals.</p>
 <h2>A model for two million records</h2><p>I used a star schema and a composite model. I kept reusable DAX in Git and managed the release from development to production. I applied feedback in user acceptance testing (UAT) and checked the changes before deployment. Clients continued using the published version during testing.</p>
 <h2>How to validate a reusable measure</h2><p>Take an illustrative margin calculation. For two orders with sales of 100 and 900 and profits of 40 and 90, the combined margin is 130 / 1,000, or 13%. Averaging the two margins gives 25% and overweights the smaller order.</p>
 <pre><code>Gross margin = DIVIDE([Gross profit], [Revenue])</code></pre>

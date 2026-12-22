@@ -2,6 +2,13 @@
 for (const slider of document.querySelectorAll(".report-slider")) {
   const track = slider.firstElementChild;
   const cards = [...track.children];
+  // Snap to a stationary grid cell so tilting the card never moves the scroll position.
+  for (const card of cards) {
+    const cell = document.createElement("div");
+    cell.className = "slide-cell";
+    card.replaceWith(cell);
+    cell.append(card);
+  }
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   const off = () => reduced.matches || document.documentElement.classList.contains("motion-off");
   const tools = document.createElement("div");
@@ -21,7 +28,6 @@ for (const slider of document.querySelectorAll(".report-slider")) {
     tools.lastElementChild.append(el);
     return el;
   }
-  const play = button("Pause slideshow","slide-play","M8 5v14M16 5v14");
   const prev = button("Previous report","slide-prev","M20 12H4m7-7-7 7 7 7");
   const next = button("Next report","slide-next","M4 12h16m-7-7 7 7-7 7");
   const progress = document.createElement("div");
@@ -34,7 +40,7 @@ for (const slider of document.querySelectorAll(".report-slider")) {
   track.classList.add("slide-track");
   slider.classList.add("ready");
 
-  let timer, visible = false, hover = false, paused = false, drag, blockedClick = false;
+  let timer, visible = false, hover = false, linked = false, drag, blockedClick = false;
   let step = 1, limit = 0, count = 1, requested = null;
   const current = () => Math.min(limit,Math.max(0,Math.round(track.scrollLeft / step)));
   function update() {
@@ -46,7 +52,7 @@ for (const slider of document.querySelectorAll(".report-slider")) {
   }
   function schedule() {
     clearTimeout(timer);
-    if (!visible || !limit || hover || drag || paused || off() || document.hidden ||
+    if (!visible || !limit || hover || drag || linked || off() || document.hidden ||
         track.matches(":focus-within") || slider.querySelector("details[open]") ||
         document.querySelector("dialog[open]")) return;
     timer = setTimeout(() => {
@@ -74,22 +80,12 @@ for (const slider of document.querySelectorAll(".report-slider")) {
   }
   function linkedCard() {
     const index = cards.findIndex(c=>c.id && "#"+c.id === location.hash);
-    if (index<0) return;
+    linked = index >= 0;
+    if (!linked) return schedule();
     if (slider.hidden) slider.parentElement.querySelector('button[data-kind="live"]').click();
     layout();
     goto(index,true);
-    paused = true;
-    sync();
   }
-  function sync() {
-    play.hidden = off();
-    const label = paused ? "Play slideshow" : "Pause slideshow";
-    play.title = label;
-    play.setAttribute("aria-label",label);
-    play.innerHTML = icon(paused ? "M6 4l13 8-13 8z" : "M8 5v14M16 5v14");
-    schedule();
-  }
-  play.onclick = () => { paused = !paused; sync(); };
   next.onclick = () => shift(1);
   prev.onclick = () => shift(-1);
   slider.addEventListener("keydown",e=>{
@@ -112,8 +108,8 @@ for (const slider of document.querySelectorAll(".report-slider")) {
   slider.addEventListener("toggle",schedule,true);
   document.addEventListener("close",schedule,true);
   document.addEventListener("visibilitychange",schedule);
-  addEventListener("motionchange",sync);
-  reduced.addEventListener("change",sync);
+  addEventListener("motionchange",schedule);
+  reduced.addEventListener("change",schedule);
   addEventListener("hashchange",linkedCard);
   track.addEventListener("scroll",()=>{update();schedule();},{passive:true});
   track.addEventListener("scrollend",()=>{
@@ -171,5 +167,4 @@ for (const slider of document.querySelectorAll(".report-slider")) {
   },{threshold:[0,.35]}).observe(slider);
   layout();
   linkedCard();
-  sync();
 }

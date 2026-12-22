@@ -40,7 +40,7 @@
       const unit = v => Math.min(1, Math.max(0, v));
       const x = unit((point.clientX - r.left) / r.width);
       const y = unit((point.clientY - r.top) / r.height);
-      const range = card.matches(".power-card") ? 7 : 12;
+      const range = card.matches(".power-card") ? 11 : card.closest(".report-picks") ? 17 : 12;
       card.classList.add("tilting");
       card.style.setProperty("--pitch-card", (0.5-y)*range + "deg");
       card.style.setProperty("--yaw-card", (x-0.5)*range + "deg");
