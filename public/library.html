@@ -56,9 +56,9 @@
 </script>
   <main class="desk">
     <nav>
-      <a href="/#services">← Studio</a><a download href="dax-cheatsheet.pdf">Download 10 DAX measures ↓</a>
+      <a href="/#services">← Services</a><a download href="dax-cheatsheet.pdf">Download 10 DAX measures ↓</a>
     </nav>
-    <h1>Power BI <em>field notes.</em></h1><a href="/power-bi-case-studies.pdf" download>Download five case studies (PDF) ↓</a>
+    <h1>Power BI <em>field notes.</em></h1><p><a href="#sales-measures">Try the sales measures ↓</a> · No email required for downloads. <a href="/privacy">Privacy policy</a></p><a href="/power-bi-case-studies.pdf" download>Download five case studies (PDF) ↓</a>
     <article class="panel"><small>Ecommerce / Power Query</small><h2>Export WooCommerce to Power BI</h2><p>Filter two days of orders, check a partial refund and download the sample CSV.</p><a href="/woocommerce-power-bi">WooCommerce to Power BI guide →</a></article>
     <article class="panel"><small>Planning / BI</small><h2>Choose a dashboard and a tool</h2><p><a href="/power-bi-dashboard-examples">Four Power BI dashboard examples →</a></p><a href="/bi-platform-comparison">Compare Power BI, Tableau and Looker Studio →</a></article>
     <article class="panel"><small>Performance / Fabric</small><h2>Three minutes to under 30 seconds</h2><p>A guide to timing visuals, testing DAX totals and checking Direct Lake models.</p><a href="/bi-performance">Read the walkthrough →</a></article>
@@ -87,7 +87,21 @@ DIVIDE ( SUM ( Posts[Interactions] ) * 1000, SUM ( Posts[Views] ) )</pre>
 Prior Week Views =
 CALCULATE ( SUM ( Posts[Views] ), DATEADD ( 'Date'[Date], -7, DAY ) )</pre>
     </article>
-    <nav class="related" aria-label="Related Power BI work">
+    <article class="panel" id="sales-measures"><small>03 / Retail sales · Sample data</small>
+<h2>Three Power BI measures for sales reports</h2>
+<p>Use one row per order line. GrossAmount is the line value before refunds. RefundAmount is a positive amount recorded against that line. Exclude cancelled sales and blank order IDs first.</p>
+<pre style="white-space:pre-wrap;overflow-wrap:anywhere">Net Sales =
+SUM ( Sales[GrossAmount] ) - SUM ( Sales[RefundAmount] )
+
+Orders =
+DISTINCTCOUNT ( Sales[OrderID] )
+
+Average Order Value =
+DIVIDE ( [Net Sales], [Orders] )</pre>
+<p>Check your result with two orders. The first has two lines worth ₹400 and ₹200. The second is ₹500 with ₹100 refunded. Net sales should be ₹1,000 across two orders, so the average is ₹500. Counting rows would give ₹333.33.</p>
+<p>For refunds posted on a different day, <a href="/woocommerce-power-bi">compare the order and refund dates →</a></p>
+<p><a href="/power-bi-services">Work with a Power BI freelancer in India →</a></p></article>
+<nav class="related" aria-label="Related Power BI work">
       <small>Explore more Power BI work</small>
       <a href="/atm-analytics">ATM costs and transactions →</a>
       <a href="/semantic-modeling">Reusable DAX and semantic models →</a>

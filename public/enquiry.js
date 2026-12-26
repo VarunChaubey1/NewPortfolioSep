@@ -32,6 +32,7 @@ import { enquiryCheck } from "./enquiry-check.js";
     fields.message.setCustomValidity("");
   }
   function display(review) {
+    find("#save-error").textContent = "";
     find("#receipt").hidden = true;
     find("#consent").checked = false;
     find("#save-error").textContent = "";
@@ -78,6 +79,8 @@ import { enquiryCheck } from "./enquiry-check.js";
       }
     }
     const data = Object.fromEntries([...new FormData(form)].map(([k, v]) => [k, v.trim()]));
+    const currency = find("#currency").value;
+    if (active === "client" && currency) data.budget = (currency + " " + data.budget).trim();
     const details = {
       hire: [
         ["Company", data.company],
@@ -86,7 +89,7 @@ import { enquiryCheck } from "./enquiry-check.js";
       ],
       client: [
         ["Service", data.service],
-        ["Budget", data.budget],
+        ["Currency / budget", data.budget],
         ["Timeline", data.timeline],
       ],
       general: [["Topic", data.topic]],

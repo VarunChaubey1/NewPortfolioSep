@@ -208,3 +208,6 @@ html:not(.motion-off) #enquiry[open] {
 }
 #submit-enquiry { grid-template-columns: minmax(0, 1fr); }
 #verification:empty, #verification-status:empty, #retry-check[hidden] { display: none; }
+
+#save-error:empty{display:none}
+#contact a.email.pill{font-size:1rem;letter-spacing:normal;margin:12px auto;display:inline-flex}

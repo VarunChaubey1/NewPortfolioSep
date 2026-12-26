@@ -1,7 +1,8 @@
 // Keep the cards in document order so deep links, tabbing and touch scrolling work natively.
 for (const slider of document.querySelectorAll(".report-slider")) {
   const track = slider.firstElementChild;
-  const cards = [...track.children];
+  const allCards = [...track.children];
+  let cards = allCards;
   // Snap to a stationary grid cell so tilting the card never moves the scroll position.
   for (const card of cards) {
     const cell = document.createElement("div");
@@ -69,16 +70,32 @@ for (const slider of document.querySelectorAll(".report-slider")) {
     goto((i+delta+limit+1)%(limit+1));
   }
   function layout() {
-    if (!track.clientWidth) return;
+    if (!cards.length || !track.clientWidth) return;
     const old = current();
-    count = Number(getComputedStyle(slider).getPropertyValue("--per-view"));
+    count = Math.min(cards.length,Number(getComputedStyle(slider).getPropertyValue("--per-view")));
     limit = cards.length - count;
+    prev.disabled=next.disabled=!limit;
     step = (track.scrollWidth-track.clientWidth) / Math.max(1,limit);
     if (step < 1) step = 1;
     goto(old,true);
     update();
   }
+  slider.addEventListener("reportfilter", () => {
+    clearTimeout(timer);
+    cards = allCards.filter(c => !c.hidden);
+    for (const card of allCards) card.parentElement.hidden = card.hidden;
+    tools.querySelector(".slide-readout").lastChild.textContent = " / " + String(cards.length).padStart(2,"0");
+    slider.style.setProperty("--total",Math.max(1,cards.length));
+    limit=0;
+    if (slider.hidden) return;
+    layout();
+    goto(0,true);
+    update();
+    prev.disabled=next.disabled=!limit;
+  });
   function linkedCard() {
+    if (allCards.some(c=>c.hidden && c.id && "#"+c.id===location.hash))
+      document.getElementById("clear-projects")?.click();
     const index = cards.findIndex(c=>c.id && "#"+c.id === location.hash);
     linked = index >= 0;
     if (!linked) return schedule();

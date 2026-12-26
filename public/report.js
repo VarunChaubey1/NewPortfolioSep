@@ -18,7 +18,7 @@
     $("#brief").value.trim(),
   ].filter(Boolean).join("\n\n");
 
-  $("#chat").onclick = () => window.open("https://wa.me/919473733774?text=" +
+  $("#chat").onclick = () => window.open(document.querySelector("[data-whatsapp]").href + "?text=" +
     encodeURIComponent(compose()), "_blank", "noopener,noreferrer");
   $("#draft").onclick = () => {
     $("#quote-to").textContent = recipient;

@@ -14,17 +14,32 @@
   const cards = [...root.querySelectorAll("article")];
   const tabs = root.querySelector(".project-tabs");
 
-  const filterButtons = [...tabs.querySelectorAll("button")];
+  const filterButtons = [...tabs.querySelectorAll("button[data-kind]")];
   const position = root.querySelector("[role=status]");
+  const search = root.querySelector("#find-project");
+  const clear = root.querySelector("#clear-projects");
+  const slider = root.querySelector("#dashboards");
+  let selected = "all";
   function filter(kind) {
+    selected = kind;
+    const term = search.value.trim().toLowerCase();
     root.querySelectorAll("video").forEach(video => video.pause());
-    for (const card of cards) card.hidden = kind !== "all" && card.dataset.kind !== kind;
-    root.querySelector("#dashboards").hidden = !["all","live"].includes(kind);
-    root.querySelector(".gallery-grid").hidden = kind === "live";
+    for (const card of cards) {
+      const label = [...card.querySelectorAll("h3, small, p")].map(el=>el.textContent).join(" ");
+      card.hidden = (kind !== "all" && card.dataset.kind !== kind) ||
+        !((card.id + " " + label).toLowerCase().includes(term));
+    }
+    const shown = cards.filter(c=>!c.hidden);
+    slider.hidden = !shown.some(c=>c.dataset.kind==="live");
+    slider.dispatchEvent(new Event("reportfilter"));
+    root.querySelector(".gallery-grid").hidden = !shown.some(c=>c.dataset.kind!=="live");
     for (const button of filterButtons) button.setAttribute("aria-pressed", String(button.dataset.kind === kind));
-    position.textContent = cards.filter(c=>!c.hidden).length + " of " + cards.length + " projects";
+    clear.hidden = kind==="all" && !search.value;
+    position.textContent = shown.length ? shown.length + " of " + cards.length + " projects" : "No matching projects. Clear filters or try another search.";
   }
   for (const button of filterButtons) button.onclick = () => filter(button.dataset.kind);
+  clear.onclick = () => { search.value = ""; filter("all"); search.focus(); };
+  search.oninput = () => filter(selected);
   filter("all");
   tabs.hidden = false;
 
@@ -99,7 +114,12 @@
       frame.referrerPolicy = "no-referrer";
       frame.allowFullscreen = true;
       frame.src = link.href;
-      screen.replaceChildren(frame);
+      const status = document.createElement("span");
+      status.className = "report-loading";
+      status.setAttribute("role","status");
+      status.textContent = "Loading Power BI…";
+      frame.onload = () => status.remove();
+      screen.replaceChildren(status,frame);
     };
   }
 

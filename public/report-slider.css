@@ -78,3 +78,8 @@
   .report-slider .slide-label {font-size:15px}
 }
 @media(prefers-reduced-motion:reduce) {.report-slider * {transition:none!important}}
+
+#dash-stage,.power-screen{position:relative}
+.report-loading{position:absolute;top:12px;left:12px;background:#221e1b;color:white;border-radius:9px;padding:10px 15px;z-index:2;pointer-events:none}
+.report-note{font-size:15px;line-height:1.55;color:#d2cbc4;margin:22px 0 8px;max-width:76ch}
+.slide-buttons button:disabled{opacity:.38;cursor:default}

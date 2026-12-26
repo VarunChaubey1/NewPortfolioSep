@@ -70,14 +70,14 @@
   let current=0;
   function display(index){
     current=(index+cards.length)%cards.length;
-    const card=cards[current], id=card.hash.slice(1), url=links[id];
+    const card=cards[current], id=card.dataset.reportId, url=links[id];
     const [question,fact,related]=details[id];
     const title=card.textContent.replace("→","").trim();
     $("#dash-title").textContent=title;
     $("#dash-count").textContent="POWER BI   /   0"+(current+1)+" OF 0"+cards.length;
     $("#dash-question").textContent=question;
     $("#dash-fact").textContent=fact;
-    $("#dash-case").href=related||card.href;
+    $("#dash-case").href=related||"/projects#"+id;
     $("#dash-case").textContent=related?"Related case study →":"Report walkthrough →";
     $("#dash-full").href=url;
     const frame=document.createElement("iframe");
@@ -87,16 +87,39 @@
     frame.src=url;
     const stage=$("#dash-stage");
     stage.style.backgroundImage='url("'+card.querySelector("img").src+'")';
-    stage.replaceChildren(frame);
+    const status=document.createElement("span");
+    status.className="report-loading";
+    status.setAttribute("role","status");
+    status.textContent="Loading Power BI…";
+    frame.onload=()=>status.remove();
+    stage.replaceChildren(status,frame);
     if(!dialog.open) dialog.showModal();
     dialog.scrollTop=0;
     document.dispatchEvent(new CustomEvent("av:dashboard",{detail:id}));
   }
   cards.forEach((card,i)=>{
     if(!links[card.hash.slice(1)]||!details[card.hash.slice(1)])return;
-    card.setAttribute("aria-haspopup","dialog");
+    const mobile=matchMedia("(max-width:800px), (max-height:500px)");
+    const id=card.hash.slice(1);
+    card.dataset.reportId=id;
+    const local=card.href;
+    const updateLink=()=>{
+      card.href=mobile.matches?links[id]:local;
+      if(mobile.matches){
+        card.target="_blank";
+        card.rel="noopener noreferrer";
+        card.removeAttribute("aria-haspopup");
+        card.setAttribute("aria-label",card.textContent.trim()+" Open Power BI in a new tab");
+      }else{
+        card.removeAttribute("target");
+        card.removeAttribute("aria-label");
+        card.setAttribute("aria-haspopup","dialog");
+      }
+    };
+    updateLink();
+    mobile.addEventListener("change",updateLink);
     card.addEventListener("click",e=>{
-      if(e.defaultPrevented||e.ctrlKey||e.shiftKey||e.metaKey||e.altKey)return;
+      if(mobile.matches||e.defaultPrevented||e.ctrlKey||e.shiftKey||e.metaKey||e.altKey)return;
       e.preventDefault();
       display(i);
     });
